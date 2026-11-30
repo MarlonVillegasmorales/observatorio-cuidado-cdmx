@@ -31,11 +31,15 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump();
-      expect(find.text('Datos del mapa y del directorio'), findsOneWidget);
-      expect(find.text('Datos de las demostraciones'), findsOneWidget);
-      final documento = find.text('Documentación del piloto');
-      await tester.scrollUntilVisible(documento, 250, scrollable: find.byType(Scrollable).last);
-      expect(find.textContaining('Versión 1.0'), findsOneWidget);
+      expect(find.text('Privacidad al visitar esta app'), findsOneWidget);
+      for (final titulo in ['Datos del mapa y del directorio', 'Datos de las demostraciones']) {
+        final bloque = find.text(titulo);
+        await tester.scrollUntilVisible(bloque, 200, scrollable: find.byType(Scrollable).last);
+        expect(bloque, findsOneWidget);
+      }
+      final version = find.textContaining('Versión 1.1');
+      await tester.scrollUntilVisible(version, 250, scrollable: find.byType(Scrollable).last);
+      expect(version, findsOneWidget);
       await tester.pageBack();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -48,7 +52,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump();
-      expect(find.text('Datos del mapa y del directorio'), findsOneWidget);
+      expect(find.text('Privacidad al visitar esta app'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

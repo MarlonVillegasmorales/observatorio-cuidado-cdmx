@@ -1,0 +1,75 @@
+{
+  "fecha": "2026-11-30",
+  "base_commit": "59959c819add9299a193829555b73459eab03986",
+  "python": {
+    "comando": ".venv/bin/python -m pytest -q --junitxml=/tmp/observatorio-privacidad-pytest.xml",
+    "exit_code": 0,
+    "tests": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "alcance": "Suite existente más consistencia de inventario y pantalla de privacidad; no demuestra anonimización ni reproducibilidad completa desde fuentes ausentes"
+  },
+  "navegador": {
+    "motor": "Chromium / Playwright",
+    "plataforma": "Streamlit local",
+    "viewports": [
+      390,
+      1440
+    ],
+    "comprobaciones": [
+      "Entrada desde Inicio",
+      "Tarjeta de visitantes y fecha de versión visibles",
+      "Descarga de ambos PDF idéntica por SHA-256 a los artefactos del checkout"
+    ],
+    "descargas": [
+      {
+        "viewport": 390,
+        "documento": "aviso.pdf",
+        "sha256": "3075d79d2fd19e91b1b39d2325a66005edbfafca2d7560b5021d2bcffba099f3",
+        "descarga": "correcta"
+      },
+      {
+        "viewport": 390,
+        "documento": "informe.pdf",
+        "sha256": "b76cce158d216fce34d9d18f823e20342b0a40df1e1314eced90a4bb54f2e87d",
+        "descarga": "correcta"
+      },
+      {
+        "viewport": 1440,
+        "documento": "aviso.pdf",
+        "sha256": "3075d79d2fd19e91b1b39d2325a66005edbfafca2d7560b5021d2bcffba099f3",
+        "descarga": "correcta"
+      },
+      {
+        "viewport": 1440,
+        "documento": "informe.pdf",
+        "sha256": "b76cce158d216fce34d9d18f823e20342b0a40df1e1314eced90a4bb54f2e87d",
+        "descarga": "correcta"
+      }
+    ]
+  },
+  "pdf": {
+    "herramienta": "ReportLab 4.4.9",
+    "inspeccion": "Render de aviso página 1 e informe página 5; tablas legibles, sin recortes observados en las páginas inspeccionadas"
+  },
+  "no_ejecutado": [
+    "flutter analyze",
+    "flutter test",
+    "flutter build web",
+    "Despliegue Firebase Hosting",
+    "Comprobación de documentos de producción",
+    "Auditoría de consolas y políticas de alojamiento",
+    "Cotejo normativo oficial vigente"
+  ],
+  "hashes_sha256": {
+    "cliente_flutter/assets/privacidad/aviso.pdf": "3075d79d2fd19e91b1b39d2325a66005edbfafca2d7560b5021d2bcffba099f3",
+    "cliente_flutter/assets/privacidad/informe.pdf": "b76cce158d216fce34d9d18f823e20342b0a40df1e1314eced90a4bb54f2e87d",
+    "cliente_flutter/assets/privacidad/aviso.json": "7915ee539873c1c6664c5252cb59c93190d0b9bf5be4e5b22c7d277750b12535",
+    "cliente_flutter/assets/privacidad/inventario.json": "55bb226aefbeafbc072c88e565c1c89bd739c9f0f5d9626c67ac1681082790e7",
+    "docs/privacidad/aviso-v1.1.md": "9be51f3b7596bc4ec2ca943851adc4b10b49f2777c3d4b2d20c8f672165efbf9",
+    "docs/privacidad/informe-v1.1.md": "2624acb3a6cc1be7ed146163a115823ecb433a76f017276094c4e588f6250901",
+    "docs/privacidad/originales/aviso-v1.0.pdf": "a668e948b55d7c9ef3c2c8b46ebbc4260e6e5492af280fa3d230a572d0c06761",
+    "docs/privacidad/originales/informe-v1.0.pdf": "501ffc842f15dc93984674000ceb7e76e0d172ab6b7a2f08ee752bedc349572a"
+  }
+}

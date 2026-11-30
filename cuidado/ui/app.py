@@ -574,14 +574,24 @@ def _render_privacidad():
     carpeta = Path(__file__).resolve().parents[2] / "cliente_flutter/assets/privacidad"
     aviso = json.loads((carpeta / "aviso.json").read_text(encoding="utf-8"))
     st.header("Privacidad y uso de datos")
+    with st.container(border=True):
+        st.subheader("Privacidad al visitar esta app")
+        st.write(aviso["visitas"]["comun"])
+        st.write(aviso["visitas"]["streamlit"])
+        st.caption(aviso["visitas"]["estado"])
     for bloque in aviso["bloques"]:
         with st.container(border=True):
             st.subheader(bloque["titulo"])
             st.write(bloque["texto"])
     st.markdown(f"**{aviso['titulo']}**")
     st.caption(f"Versión {aviso['version']} · {aviso['estado']}")
+    st.caption(f"Fecha: {aviso['fecha']}")
+    st.write(aviso["cambios"])
     st.download_button("Descargar aviso (PDF)", (carpeta / aviso["archivo"]).read_bytes(),
                        file_name=aviso["archivo"], mime="application/pdf")
+    st.download_button("Descargar informe corregido (PDF)",
+                       (carpeta / aviso["informe"]).read_bytes(),
+                       file_name=aviso["informe"], mime="application/pdf")
 
 
 def main():

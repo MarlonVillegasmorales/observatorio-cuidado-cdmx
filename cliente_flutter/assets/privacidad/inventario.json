@@ -1,0 +1,37 @@
+[
+  {
+    "campo": "Folio",
+    "clasificacion": "Identificador vinculado a una solicitud",
+    "finalidad": "Tramitar y cerrar la orientación",
+    "destinatario": "Personal de orientación autorizado",
+    "conservacion": "Hasta 30 días naturales después del cierre"
+  },
+  {
+    "campo": "Alcaldía o zona aproximada",
+    "clasificacion": "Dato personal si se vincula a la solicitud",
+    "finalidad": "Seleccionar opciones territoriales; sin domicilio ni coordenadas familiares",
+    "destinatario": "Personal de orientación autorizado",
+    "conservacion": "Hasta 30 días naturales después del cierre"
+  },
+  {
+    "campo": "Rango de edad, tipo de servicio, días y franja horaria requerida",
+    "clasificacion": "Datos de necesidades de cuidado; especial protección por referirse a menores",
+    "finalidad": "Comparar criterios con servicios publicados, sin verificar admisión",
+    "destinatario": "Personal de orientación autorizado",
+    "conservacion": "Hasta 30 días naturales después del cierre"
+  },
+  {
+    "campo": "Un medio de contacto, solo si se solicita respuesta",
+    "clasificacion": "Dato personal de contacto de la persona adulta",
+    "finalidad": "Responder y atender aclaraciones",
+    "destinatario": "Personal de orientación; proveedor encargado solo bajo instrucciones",
+    "conservacion": "Hasta 30 días naturales después del cierre"
+  },
+  {
+    "campo": "Expediente mínimo de derechos ARCO o revocación",
+    "clasificacion": "Datos de identidad y representación, cuando sean indispensables",
+    "finalidad": "Acreditar legitimación y resolver la solicitud de derechos",
+    "destinatario": "Enlace de privacidad autorizado",
+    "conservacion": "Durante el trámite; después solo lo exigido por obligación legal identificada, con bloqueo y fecha de revisión"
+  }
+]

@@ -1,4 +1,7 @@
 # Protección de datos en el Observatorio del Cuidado
+
+**Revisión vigente: 1.1, 30 de noviembre de 2026.** La respuesta a la retroalimentación, el inventario común y los pendientes verificables están en [privacidad/RETROALIMENTACION.md](privacidad/RETROALIMENTACION.md). El [informe corregido](privacidad/informe-v1.1.md) y el [aviso corregido](privacidad/aviso-v1.1.md) sustituyen sus versiones 1.0 para la entrega académica; los originales se conservan en `privacidad/originales/`. Las pantallas comparten `aviso.json` y ofrecen ambos PDF. El escenario es privado e hipotético, sin captación real de datos. La información de esta guía sobre un eventual piloto se interpreta conforme a esa revisión.
+
 Guía de revisión docente · Grupo 702 · 18 de noviembre de 2026
 
 **Qué demostrar en pantalla.** Abrir el mapa y seleccionar Iztapalapa. Se pueden consultar 42 centros y 37 horarios documentados sin introducir datos de una familia. Abrir una ficha y distinguir la dirección del centro, el año del horario y la fecha de disponibilidad. El mapa usa coordenadas institucionales. Las cifras de INEGI describen México en 2022.

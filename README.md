@@ -53,6 +53,7 @@ La configuración del intérprete local está en
 
 ## Documentación relacionada
 
+- [Privacidad: corrección 1.1 y respuesta a retroalimentación](docs/privacidad/RETROALIMENTACION.md)
 - [Créditos y procedencia](CREDITOS.md)
 - [Integración consolidada](docs/INTEGRACION_CONSOLIDADA.md)
 - [Análisis del problema prototípico](docs/ANALISIS_PROBLEMA_PROTOTIPICO.md)
