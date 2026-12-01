@@ -25,11 +25,13 @@ Se corrigió una agrupación de semántica en la tarjeta Flutter del directorio 
 
 Los documentos académicos, los originales de privacidad, el mapa, los simuladores existentes y el motor de recomendaciones se conservan. No se incorporaron registros de familias, diagnósticos ni nuevos servicios de pago.
 
-## Estado de publicación comprobado después de enviar el código
+## Publicación final comprobada
 
-Código de funciones: `2ee217c`, rama de trabajo `work`, enviado a `main`.
+Código de funciones: `2ee217c`, rama de trabajo `work`, enviado a `main`. Los commits posteriores documentan las comprobaciones, sin cambiar las funciones publicadas.
 
-- Firebase: la CLI rechazó credenciales y solicita `login --reauth`. Esta revisión no fue publicada. La URL del nuevo JSON de calidad devuelve el HTML de fallback; no se confunde un HTTP 200 con la presencia del archivo. Se solicitó renovar la sesión mediante el script existente.
-- Streamlit: la web pública ya muestra calidad/auditoría y cobertura; esas tareas pasaron a 360 px. Alianza no incluye todavía el apartado nuevo de umbral de empresas, incluso en sesión nueva. Se solicitó reinicio desde la cuenta administradora para terminar la actualización. Los recorridos locales completos a ambos anchos sí están registrados.
+- Firebase: https://proyecto-cuidado-21dcb.web.app/ — despliegue correcto tras renovar la sesión. Navegador público a 360 y 1440 px: Proyecto, privacidad y regreso, tres escenarios, umbral de empresas, CSV, cobertura, comparación y calidad documental. JS, dos JSON y cuatro CSV públicos descargados e idénticos a la compilación revisada.
+- Streamlit: https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/ — revisión completa comprobada tras Reboot app. A 360 y 1440 px pasaron las cinco tareas: auditoría, cobertura, umbral, simulador y privacidad. Se verificaron los CSV de auditoría, adverso y cálculo empresarial.
 
-La publicación de funciones nuevas queda pendiente de esas dos acciones del propietario. No se vuelven a solicitar participantes: la alternativa acordada fue el recorrido técnico con casos institucionales publicados, con sus límites explícitos.
+Los intentos anteriores encontraron credenciales inválidas y una carga parcial de módulos en Streamlit; ambos pendientes quedaron resueltos con renovación de sesión y reinicio. La automatización espera a que termine cada ejecución antes de navegar. Los resultados finales sustituyen los estados pendientes en RESULTADOS_RECORRIDO_TECNICO.csv y VALIDACION.json.
+
+Hay 20 registros técnicos: cinco tareas por dos anchos en local y en la web de Streamlit. No representan 20 personas. No hubo participantes humanos, encuesta, piloto ni evaluación de impacto. La alternativa acordada fue un recorrido técnico con casos institucionales publicados, con esos límites explícitos.

@@ -32,10 +32,13 @@ def registrar(ancho, tarea, criterio, observado):
 
 
 def nav(app, label):
+    app.get_by_test_id('stStatusWidget').wait_for(state='hidden',timeout=60000)
     opciones=app.get_by_role('button',name=re.compile(label+'$'))
     if not [b for b in opciones.all() if b.is_visible()]:
         app.get_by_role('button',name='Menú',exact=True).click()
-    opciones.first.wait_for(state='visible',timeout=15000);opciones.first.click()
+    opciones.first.wait_for(state='visible',timeout=15000)
+    app.get_by_test_id('stStatusWidget').wait_for(state='hidden',timeout=60000)
+    opciones.first.click()
 
 
 def numero(app,label,valor):
@@ -54,7 +57,7 @@ def ejecutar():
     ARTIFACTS.mkdir(exist_ok=True)
     with sync_playwright() as p:
         navegador=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'],proxy=proxy)
-        for ancho in (360,1440):
+        for ancho in [int(x) for x in os.environ.get('CIERRE_ANCHOS','360,1440').split(',')]:
             pagina=navegador.new_page(viewport={'width':ancho,'height':1000},accept_downloads=True)
             pagina.goto(SITE.rstrip('/')+'/?seccion=mapa',wait_until='domcontentloaded')
             if MODO=='publico':
@@ -79,7 +82,7 @@ def ejecutar():
             expect(app.locator('.datos-grupo').first).to_contain_text('10.7%')
             registrar(ancho,'T2','Cobertura y simulación separadas','Se muestran 5.5% y 10.7% con población 0–2 y periodo 2023; el costo se identifica como estimación.')
             nav(app,'Alianza público privada')
-            expect(app.get_by_role('heading',name='¿Cómo podrían participar las empresas?',exact=True)).to_be_visible(timeout=30000)
+            expect(app.get_by_role('heading',name='¿Cómo podrían participar las empresas?',exact=True)).to_be_visible(timeout=60000)
             app.get_by_test_id('stSelectbox').filter(has_text='Escenario de demostración').locator('input').click()
             app.get_by_role('option',name='Adverso',exact=True).click()
             expect(app.get_by_text('Faltan aproximadamente $4.02 millones',exact=False)).to_be_visible()
@@ -92,7 +95,7 @@ def ejecutar():
             registrar(ancho,'T3','Faltante y umbral de empresas','4.02 millones; umbral 64 frente a 20 empresas supuestas, 44 adicionales; CSV contiene ambos umbrales.')
             pagina.screenshot(path=str(ARTIFACTS/f'cierre-{MODO}-umbral-{ancho}.png'))
             nav(app,'Simuladores')
-            expect(app.get_by_role('heading',name='Simuladores B2B y B2G',exact=True)).to_be_visible(timeout=30000)
+            expect(app.get_by_role('heading',name='Simuladores B2B y B2G',exact=True)).to_be_visible(timeout=60000)
             app.get_by_text('Tengo un costo anual de intervención',exact=True).click()
             numero(app,'Costo anual de la intervención para la empresa (MXN)',10000)
             numero(app,'Reducción de rotación (%)',20)

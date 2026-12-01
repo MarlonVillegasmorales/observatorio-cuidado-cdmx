@@ -27,15 +27,60 @@
   "auditoria": "Cinco fichas de una misma fuente histórica; cotejo de nombre, domicilio y horario. No operación, capacidad actual, edades o vacantes.",
   "publicacion": {
     "Firebase": {
-      "estado": "Bloqueada: la CLI rechazó las credenciales",
-      "mensaje": "Your credentials are no longer valid. Please run firebase login --reauth",
-      "accion": "Se solicitó renovar sesión con el script existente. No se publicó esta revisión; se conserva la última versión pública.",
-      "comprobacion": "El recurso calidad_directorio.json devolvió HTML de fallback, por lo que la revisión nueva no está alojada."
+      "estado": "Publicado y verificado tras renovar la sesión",
+      "url": "https://proyecto-cuidado-21dcb.web.app/",
+      "anchos": [
+        360,
+        1440
+      ],
+      "navegador": "Proyecto, privacidad interna y regreso, tres escenarios y solicitudes del CSV seleccionado, umbral de 64 empresas, coberturas, comparación y calidad documental de Iztapalapa comprobados.",
+      "archivos": [
+        {
+          "archivo": "main.dart.js",
+          "sha256": "45e5f0b2cc0ca829c8ac20cbc46559aede931e28ad9daf13ebfef027fd716aab",
+          "tipo": "text/javascript; charset=utf-8"
+        },
+        {
+          "archivo": "assets/assets/data/redisenio.json",
+          "sha256": "1889f63cb4170be9a91568246ddb0c051b47b00ddf34407896999f03cd4526f6",
+          "tipo": "application/json"
+        },
+        {
+          "archivo": "assets/assets/data/calidad_directorio.json",
+          "sha256": "7bc1b354a3256e2be796f0c1945416836558f1a62a4c620904c7a3783507b185",
+          "tipo": "application/json"
+        },
+        {
+          "archivo": "entrega/ESCENARIO_FAVORABLE.csv",
+          "sha256": "c98d9913c0de2a36c1f5e1a06594481adc93b779cb9a19184f7c5585c2255943",
+          "tipo": "text/csv; charset=utf-8"
+        },
+        {
+          "archivo": "entrega/ESCENARIO_CENTRAL.csv",
+          "sha256": "4aab031cd06432d0f312c9241b8eda7694052cf41c3e6c5a36e34f373fe869cd",
+          "tipo": "text/csv; charset=utf-8"
+        },
+        {
+          "archivo": "entrega/ESCENARIO_ADVERSO.csv",
+          "sha256": "64037def074916e6402449227c318abd5eac592592e74843a6d5e78c1fe04b18",
+          "tipo": "text/csv; charset=utf-8"
+        },
+        {
+          "archivo": "entrega/AUDITORIA_CINCO_FICHAS.csv",
+          "sha256": "3c5936915ff02a35df6b944294d6102ca223c987439f8de3f7e180f90452ec17",
+          "tipo": "text/csv; charset=utf-8"
+        }
+      ]
     },
     "Streamlit": {
-      "estado": "Actualización parcial comprobada",
-      "observado": "Pasaron T1 y T2 públicas a 360 px: auditoría y cobertura. T3 quedó pendiente: no aparece la explicación nueva de umbral de empresas. Una sesión nueva en Alianza confirmó la ausencia.",
-      "accion": "Se solicitó Reboot app desde la administración del propietario para recargar la revisión completa. No se afirma validación pública de T3–T5."
+      "estado": "Publicado y verificado tras Reboot app",
+      "url": "https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/",
+      "anchos": [
+        360,
+        1440
+      ],
+      "navegador": "Cinco tareas técnicas completas: auditoría y CSV, cobertura, umbral y CSV, costo/neto/equilibrio/alerta y CSV, privacidad y regreso.",
+      "nota": "La automatización espera a que finalice cada ejecución antes de navegar en el alojamiento gratuito."
     }
   },
   "sha256": {
@@ -46,9 +91,31 @@
     "cliente_flutter/assets/data/calidad_directorio.json": "7bc1b354a3256e2be796f0c1945416836558f1a62a4c620904c7a3783507b185",
     "data/auditoria/cotejo_cinco_fichas.json": "b48381871cb8cf40efb56408543bb1e6827a10d5b28bed2748d09accde52d3a8",
     "data/auditoria/casos_institucionales.json": "d8ab1e6c5eb219e51f238dc838c8c1a07e096543ef801acf743a1253f76b7da3",
-    "docs/entrega/cierre_final/RESULTADOS_RECORRIDO_TECNICO.csv": "3e30685a0fd0f0fe4ab7a998a2bca26c0a80b640d6952127a95594025956c290"
+    "docs/entrega/cierre_final/RESULTADOS_RECORRIDO_TECNICO.csv": "ea7a5f92958dd351c19a233dbcefc660ec037cb4643e9ac08adfae955f0cb0e5"
   },
   "codigo": "2ee217c",
   "rama_trabajo": "work",
-  "rama_remota": "main"
+  "rama_remota": "main",
+  "recorridos_publicos": {
+    "Streamlit": {
+      "tareas_por_ancho": 5,
+      "anchos": [
+        360,
+        1440
+      ],
+      "resultado": "Todos los criterios técnicos observables comprobados"
+    },
+    "Flutter": {
+      "anchos": [
+        360,
+        1440
+      ],
+      "resultado": "Recorrido funcional completo y nuevos umbrales/calidad comprobados"
+    }
+  },
+  "incidencias_resueltas": [
+    "La sesión de Firebase se renovó y el despliegue terminó correctamente.",
+    "Streamlit cargó la revisión completa después de Reboot app.",
+    "Se sincronizó el guion automático con el fin de ejecución de Streamlit para evitar navegar durante una actualización."
+  ]
 }
