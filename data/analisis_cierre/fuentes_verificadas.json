@@ -1,0 +1,88 @@
+[
+  {
+    "id": "evalua_cuidados",
+    "institucion": "Evalúa CDMX",
+    "titulo": "Evaluación diagnóstica y de diseño del Sistema de Cuidados en la Ciudad de México 2023. Informe final",
+    "url": "https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf",
+    "estado": "PDF descargado y contenido cotejado en esta revisión",
+    "sha256_pdf": "b4b4f4ac1b14d3104533f12378dc35c3fb4906650b7210aa166fa1df45c62441",
+    "paginas": [
+      {
+        "pdf": 101,
+        "impresa": "99",
+        "localizador": "Cuadro 3.8; Iztapalapa y total CDMX",
+        "datos": "2023; CACI públicos de jornada completa; 0–2 años; 48 establecimientos, matrícula 3,164, población 57,907, cobertura 5.5%; total CDMX 10.7%."
+      },
+      {
+        "pdf": 146,
+        "impresa": "144",
+        "localizador": "Cuadro 3.28 y párrafo anterior",
+        "datos": "Iztapalapa: 41 nuevos centros propuestos, 67,146 población potencial 0–5 años, 562.58 MDP/año; centro tipo 117 plazas; precios 2024; no incluye obra."
+      }
+    ]
+  },
+  {
+    "id": "evalua_presupuesto",
+    "institucion": "Evalúa CDMX",
+    "titulo": "Opinión técnica derivada de la evaluación sobre la orientación y distribución del gasto público y del Presupuesto de Egresos de la Ciudad de México 2024–2025",
+    "url": "https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/opinion-de-presupuesto-para-2024-2025.pdf",
+    "estado": "PDF descargado y contenido cotejado en esta revisión",
+    "sha256_pdf": "5d2e943945184a6d1dc40c5d392ed6240af713ad5f058c499dba7c05b10bb193",
+    "paginas": [
+      {
+        "pdf": 34,
+        "impresa": "34",
+        "localizador": "Cuadro 2.6; Iztapalapa",
+        "datos": "Corrobora 41 espacios y 562.58 MDP operativos anuales; no es presupuesto autorizado."
+      }
+    ]
+  },
+  {
+    "id": "inpc_dic_2024",
+    "institucion": "INEGI",
+    "titulo": "INPC diciembre de 2024; boletín 7/25, publicado 9 enero 2025",
+    "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/inpc/inpc_2q2025_01.pdf",
+    "estado": "PDF descargado y contenido cotejado en esta revisión",
+    "sha256_pdf": "76b296a4a424e143dff96197f1c3cb15e40fe56decd4fabd6fa29679abc317e4",
+    "paginas": [
+      {
+        "pdf": 1,
+        "impresa": "1/6",
+        "localizador": "Párrafo posterior a definición del INPC",
+        "datos": "Nivel INPC diciembre 2024: 137.949 puntos."
+      }
+    ]
+  },
+  {
+    "id": "inpc_oct_2026",
+    "institucion": "INEGI",
+    "titulo": "INPC octubre de 2026; boletín 684/26, publicado 9 noviembre 2026",
+    "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf",
+    "estado": "PDF descargado y contenido cotejado en esta revisión",
+    "sha256_pdf": "7e7991be791fb3c78c1df5ad29ffe02379f2a5dca8a0b6913d4429715e9e8c50",
+    "paginas": [
+      {
+        "pdf": 1,
+        "impresa": "1/7",
+        "localizador": "Primer párrafo de resultados",
+        "datos": "Nivel INPC octubre 2026: 147.026 puntos."
+      }
+    ]
+  },
+  {
+    "id": "bmv_2025",
+    "institucion": "Grupo BMV",
+    "titulo": "Informe Anual Integrado 2025",
+    "url": "https://www.bmv.com.mx/docs-pub/informeAnual/Informe%20Anual%20Integrado%20Grupo%20BMV_2025.pdf",
+    "estado": "PDF descargado y contenido cotejado en esta revisión",
+    "sha256_pdf": "4c0f69bf8336850d230f92aa48b326ebcfb920ff871f5bfb334c5518c7612e99",
+    "paginas": [
+      {
+        "pdf": 184,
+        "impresa": "184",
+        "localizador": "Atracción y retención de talento / Nuevas contrataciones",
+        "datos": "127 vacantes cubiertas: 91 contrataciones externas y 36 movimientos internos; costo promedio de contratación $33,934 MXN; sector financiero, CDMX, 2025."
+      }
+    ]
+  }
+]

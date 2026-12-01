@@ -1,14 +1,11 @@
 # Cliente Flutter
 
-Primera fase visual del Observatorio de la Economía del Cuidado CDMX. La
-aplicación contiene cinco destinos navegables: Inicio, Mapa, Comparar,
-Búsqueda demo y Proyecto.
+Cliente publicado del Observatorio de la Economía del Cuidado CDMX. Mantiene Inicio, Mapa, Comparar, Propuesta pública, Alianza y Proyecto, con accesos a búsqueda, simuladores y privacidad. La integración gratuita abre las herramientas Python en Streamlit.
 
 Esta fase usa Material 3, navegación inferior en pantallas estrechas y
 navegación lateral desde 900 px. El mapa consume un archivo JSON estático
 derivado del GeoParquet territorial preparado; no ejecuta ETL, no usa
-Streamlit como API y no recoge datos personales. La búsqueda y comparación
-siguen siendo demostrativas, sin API, persistencia ni reservas.
+Streamlit como API y no solicita registros familiares. Los metadatos de visitantes del alojamiento requieren auditoría aparte. La comparación utiliza datos preparados; la búsqueda trabaja con oferta sintética y no genera reservas. La API opcional se conserva, pero la versión gratuita utiliza enlaces a Streamlit.
 
 ## Regenerar datos territoriales
 
@@ -28,11 +25,9 @@ valida 16 alcaldías únicas y genera
 - Inicio: navegación y presentación del proyecto.
 - Mapa: datos territoriales observados del Censo 2020.
 - Comparar: proporciones observadas 0–14 y 60+ derivadas del Censo 2020.
-- Búsqueda: recorrido de interfaz con resultado fijo predefinido; no realiza
-  matching, consulta disponibilidad ni crea reservas.
+- Búsqueda: abre la herramienta Python en Streamlit en modo gratuito; el matching usa oferta sintética, sin disponibilidad real ni reservas.
 - Proyecto: límites y procedencia.
-- Simuladores: no están implementados en Flutter; no deben presentarse como
-  conectados hasta contar con una API Python validada.
+- Simuladores: acceso gratuito al cálculo Python en Streamlit; la variante HTTP queda disponible para una URL explícita.
 
 ```powershell
 flutter analyze

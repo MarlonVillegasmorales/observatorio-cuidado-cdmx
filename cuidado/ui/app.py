@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 from cuidado.services.simulacion import ejecutar_busqueda
 from cuidado.services.integraciones import INTEGRACIONES
+from cuidado.services.costos import calcular_costos, centavos
 from cuidado.services.simulador_b2b_b2g import (
     cargar_escenarios,
     simular_b2b,
@@ -238,6 +239,7 @@ def _render_navegacion(pagina: str) -> None:
 
 
 def _render_propuesta_publica() -> None:
+    costos = calcular_costos()
     st.markdown('<div class="section-kicker">Piloto territorial · Iztapalapa</div>', unsafe_allow_html=True)
     st.header("Propuesta pública de cuidado infantil")
     st.info(
@@ -295,7 +297,7 @@ def _render_propuesta_publica() -> None:
 
     st.subheader("Costo anual de operación por centro")
     costos = pd.DataFrame(
-        {"Millones de MXN": [13.72, 14.62]},
+        {"Millones de MXN": [float(costos["costo_base_centro"] / 1_000_000), float(costos["costo_actualizado_centro"] / 1_000_000)]},
         index=["Referencia a precios de 2024", "Actualización indicativa a oct. 2026"],
     )
     st.bar_chart(costos, y="Millones de MXN", use_container_width=True)
@@ -305,12 +307,13 @@ def _render_propuesta_publica() -> None:
         "es $14.62 millones por centro/año y $124,994 por plaza/año a ocupación plena. "
         "Usa el INPC general; no es cotización, presupuesto aprobado ni costo total con obra."
     )
+    st.caption("Trazabilidad: Evalúa, cuadro 3.28, p. impresa 144 / PDF 146; INPC diciembre 2024 (137.949) y octubre 2026 (147.026), p. 1 de cada boletín. Diciembre de 2024 es la convención del ejercicio: la fuente de costos no especifica mes base.")
 
     with st.expander("Fuentes y límites"):
         st.markdown(
-            "- [Evalúa CDMX · evaluación del sistema de cuidados](https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf)\\n"
-            "- [Evalúa CDMX · opinión técnica de presupuesto 2024–2025](https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/opinion-de-presupuesto-para-2024-2025.pdf)\\n"
-            "- [INEGI · INPC octubre de 2026](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf)\\n"
+            "- [Evalúa CDMX · evaluación del sistema de cuidados](https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf)\n"
+            "- [Evalúa CDMX · opinión técnica de presupuesto 2024–2025](https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/opinion-de-presupuesto-para-2024-2025.pdf)\n"
+            "- [INEGI · INPC octubre de 2026](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_11.pdf)\n"
             "- [INEGI · INPC diciembre de 2024](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/inpc/inpc_2q2025_01.pdf)"
         )
         st.warning(
@@ -322,8 +325,9 @@ def _render_propuesta_publica() -> None:
 def _render_alianza_publico_privada() -> None:
     import matplotlib.pyplot as plt
 
-    costo = 14_624_331.31
-    costo_contratacion = 33_934
+    costos = calcular_costos()
+    costo = float(centavos(costos["costo_actualizado_centro"]))
+    costo_contratacion = float(costos["costo_contratacion_referencia"])
     st.markdown('<div class="section-kicker">Modelo de coparticipación · Iztapalapa</div>', unsafe_allow_html=True)
     st.header("Alianza público privada")
     st.info(
@@ -395,6 +399,7 @@ def _render_alianza_publico_privada() -> None:
             "(91 externas). Es una referencia parcial, no el costo completo de reemplazo. "
             "La equivalencia no indica cuántas salidas ocurren o se evitarían."
         )
+        st.caption("Fuente: Informe Anual Integrado Grupo BMV 2025, p. 184. El costo de contratación pertenece a ese sector y periodo; no se homologa automáticamente con el costo operativo indicativo de 2026.")
 
     st.subheader("Aporte por empresa según tamaño del consorcio")
     cantidades = [10, 20, 40]
@@ -464,14 +469,14 @@ def _render_alianza_publico_privada() -> None:
 
     with st.expander("Fuentes y límites"):
         st.markdown(
-            "- [Evalúa CDMX · costo y propuesta territorial](https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf)\\n"
-            "- [IMSS · acuerdo de CECI en Empresa, 2026](https://sidof.segob.gob.mx/notas/docFuente/5784757)\\n"
-            "- [Secretaría de Economía · modelo CECI en Empresa](https://www.gob.mx/se/prensa/economia-el-bid-y-la-cepal-impulsan-la-construccion-de-infraestructura-de-cuidados-en-empresas-y-parques-industriales?idiom=es-MX)\\n"
-            "- [Grupo BMV · Informe Anual Integrado 2025](https://www.bmv.com.mx/docs-pub/informeAnual/Informe%20Anual%20Integrado%20Grupo%20BMV_2025.pdf)\\n"
-            "- [INEGI · Censos Económicos 2024, CDMX](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/ce/CE_2024_Def_CdMx.pdf)\\n"
-            "- [Data México · comercio minorista](https://www.economia.gob.mx/datamexico/es/profile/industry/retail-trade) · [hoteles y restaurantes](https://www.economia.gob.mx/datamexico/es/profile/industry/accommodation-and-food-services)\\n"
-            "- [IFC · caso Grupo Coppel](https://www.ifc.org/es/pressroom/2025/ifc-and-grupo-coppel-study)\\n"
-            "- [IFC · políticas empresariales de cuidado y caso Gentera](https://www.ifc.org/content/dam/ifc/doc/2025/family-friendly-policies-in-the-private-sector-in-mexico-en.pdf)\\n"
+            "- [Evalúa CDMX · costo y propuesta territorial](https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf)\n"
+            "- [IMSS · acuerdo de CECI en Empresa, 2026](https://sidof.segob.gob.mx/notas/docFuente/5784757)\n"
+            "- [Secretaría de Economía · modelo CECI en Empresa](https://www.gob.mx/se/prensa/economia-el-bid-y-la-cepal-impulsan-la-construccion-de-infraestructura-de-cuidados-en-empresas-y-parques-industriales?idiom=es-MX)\n"
+            "- [Grupo BMV · Informe Anual Integrado 2025](https://www.bmv.com.mx/docs-pub/informeAnual/Informe%20Anual%20Integrado%20Grupo%20BMV_2025.pdf)\n"
+            "- [INEGI · Censos Económicos 2024, CDMX](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/ce/CE_2024_Def_CdMx.pdf)\n"
+            "- [Data México · comercio minorista](https://www.economia.gob.mx/datamexico/es/profile/industry/retail-trade) · [hoteles y restaurantes](https://www.economia.gob.mx/datamexico/es/profile/industry/accommodation-and-food-services)\n"
+            "- [IFC · caso Grupo Coppel](https://www.ifc.org/es/pressroom/2025/ifc-and-grupo-coppel-study)\n"
+            "- [IFC · políticas empresariales de cuidado y caso Gentera](https://www.ifc.org/content/dam/ifc/doc/2025/family-friendly-policies-in-the-private-sector-in-mexico-en.pdf)\n"
             "- [Data México · hoteles y restaurantes](https://www.economia.gob.mx/datamexico/es/profile/industry/accommodation-and-food-services)"
         )
 
@@ -555,6 +560,11 @@ def _render_proyecto():
     st.markdown('<div class="section-kicker">Sobre este proyecto</div>', unsafe_allow_html=True)
     st.header("Información del proyecto")
     st.caption("Una lectura breve del propósito, alcance y límites del observatorio.")
+    st.subheader("Cierre académico")
+    st.write("Tres hallazgos con decisiones, ficha del programa social propuesto, fuentes y fórmulas de costos, y evaluación sintética del algoritmo.")
+    informe = Path(__file__).resolve().parents[2] / "docs/entrega/CIERRE_ACADEMICO.pdf"
+    st.download_button("Descargar cierre académico (PDF)", informe.read_bytes(),
+                       file_name="CIERRE_ACADEMICO.pdf", mime="application/pdf")
     bloques = [
         ("Para qué sirve", "Convertir datos de cuidado en evidencia para decisiones y explorar la vinculación con centros comunitarios."),
         ("Qué puedes hacer", "Consultar indicadores de las 16 alcaldías, comparar zonas, ejecutar matching sintético y calcular escenarios B2B/B2G."),

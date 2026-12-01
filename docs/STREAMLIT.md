@@ -1,5 +1,13 @@
 # Despliegue en Streamlit Community Cloud
 
+## Estado actual
+
+Aplicación publicada y comprobada: https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/. Firebase está publicado en https://proyecto-cuidado-21dcb.web.app/. La evidencia de privacidad registra descargas y cálculos de la revisión publicada. El cierre metodológico está en `entrega/CIERRE_ACADEMICO.md`; los cambios nuevos requieren verificar su publicación por separado.
+
+Streamlit ejecuta las herramientas Python y acepta enlaces `?seccion=busqueda` y `?seccion=simuladores`. Flutter gratuito abre esos enlaces, sin usar Streamlit como API ni enviar cifras por la URL. No se vinculó facturación. El servicio puede dormir por inactividad o pausarse por cuotas.
+
+La documentación de ramas y pruebas de navegación que sigue es un antecedente histórico; no sustituye el estado y evidencia actuales.
+
 ## Repositorios y permisos
 
 El repositorio de trabajo para esta copia es
@@ -127,7 +135,7 @@ registro duradero. No introducir credenciales en requirements, Git o el PR.
 - Falta dataset: ejecutar `python -m cuidado.pipelines.preparar` localmente
   y publicar data/processed/observatorio.parquet y sus JSON.
 - Error al instalar: revisar log y Python 3.12 antes de cambiar versiones.
-- Sin entrega B2B/B2G: estado previsto, no error de despliegue.
+- Los simuladores B2B/B2G ya están integrados. Si falla su carga, revisar el CSV canónico y el mensaje del validador; su ausencia no es el estado previsto actual.
 
 ## Fuentes oficiales consultadas el 27 de octubre de 2026
 
@@ -135,6 +143,5 @@ https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-y
 https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy
 https://docs.github.com/account-and-profile/concepts/personal-repository-access-and-collaboration
 
-No se ha creado una aplicación ni configurado una cuenta de Streamlit desde
-esta migración. El error anterior de Google Cloud no fue diagnosticado porque
+La migración inicial no había creado la aplicación; ese límite histórico quedó superado con la publicación y comprobación registradas. El error anterior de Google Cloud no fue diagnosticado porque
 no se dispone de su mensaje ni sus logs.

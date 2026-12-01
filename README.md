@@ -14,20 +14,33 @@ caso didáctico de lo que ya está implementado en este repositorio.
 
 ## Alcance comprobado
 
-- **Actual:** cuatro tareas en Streamlit: conocer la zona, comparar zonas,
-  probar una búsqueda sintética y consultar información del proyecto.
+- **Actual:** mapa y directorio documental, comparación, propuesta pública,
+  alianza público privada, búsqueda sintética, simuladores, proyecto y privacidad.
+  Flutter mantiene consulta territorial y abre las herramientas Python en Streamlit gratuito.
 - **Datos:** ETL reproducible y GeoParquet preparado para 16 alcaldías, con
   metadata y reporte de calidad.
 - **Vinculación:** matching explicable por tipo, días, horario, distancia
   geográfica y cupo; las ofertas y solicitudes de la demostración son
   sintéticas.
 - **Límites:** no hay centros verificados, personas participantes, convenio,
-  confirmación pública, impacto social medido ni despliegue comprobado.
+  confirmación operativa ni impacto social medido. Las aplicaciones sí están publicadas.
 
 El estado verificable, los criterios de aceptación y los bloqueos están en
 [Requisitos y avances](docs/REQUISITOS_Y_AVANCES.md). El propósito, la
 arquitectura y las responsabilidades están en
 [CONTEXTO_PROYECTO.md](CONTEXTO_PROYECTO.md).
+
+## Entrega y publicación
+
+- [Cierre académico completo (PDF)](docs/entrega/CIERRE_ACADEMICO.pdf) y [fuentes editables](docs/entrega/CIERRE_ACADEMICO.md).
+- [Tres hallazgos y decisiones](docs/entrega/HALLAZGOS_Y_DECISIONES.md).
+- [Ficha del programa social propuesto](docs/entrega/FICHA_PROGRAMA_SOCIAL.md).
+- [Fuentes, páginas y reconstrucción de costos](docs/entrega/TRAZABILIDAD_COSTOS.md).
+- [Evaluación sintética del algoritmo](docs/entrega/EVALUACION_ALGORITMO.md): 114 casos, 100 permutaciones y referencia de máxima cardinalidad.
+
+Sitios publicados: https://proyecto-cuidado-21dcb.web.app/ y https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/. La evidencia de publicación registra la revisión que se comprobó; cambios locales posteriores no implican despliegue automático de Flutter. Se utilizan recursos gratuitos existentes, sin facturación vinculada y sujetos a cuotas/inactividad.
+
+Reconstruir análisis desde la raíz: `python -m scripts.construir_cierre_academico`. Para renderizar PDF, `python scripts/generar_informe_cierre.py` con ReportLab 4.4.9 y fuentes DejaVu. No se modifica el motor de recomendación; se documentan sus límites.
 
 ## Ejecución local (Python 3.12)
 
@@ -71,5 +84,5 @@ El repositorio activo es
 [MarlonVillegasmorales/observatorio-cuidado-cdmx](https://github.com/MarlonVillegasmorales/observatorio-cuidado-cdmx).
 Conserva el historial y los créditos del repositorio original
 [KarlaKsanova/ECONOMIA-DEL-CUIDADO](https://github.com/KarlaKsanova/ECONOMIA-DEL-CUIDADO),
-documentado como `upstream`. El despliegue, si se autoriza y verifica, puede
-administrarlo Marlon desde la cuenta propietaria del repositorio activo.
+documentado como `upstream`. Marlon administra el repositorio activo; la publicación
+existente y sus comprobaciones están registradas en la evidencia de privacidad.

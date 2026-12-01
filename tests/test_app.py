@@ -53,6 +53,7 @@ def test_task_navigation_and_project_page():
     app.button(key="menu_proyecto").click().run()
     assert app.session_state["seccion_activa"] == "Proyecto"
     assert any("Información del proyecto" in element.value for element in app.header)
+    assert any(button.label == "Descargar cierre académico (PDF)" for button in app.get("download_button"))
 
 
 def test_public_proposal_displays_territorial_evidence_and_cost():

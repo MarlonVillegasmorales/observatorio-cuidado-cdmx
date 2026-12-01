@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'costos_referencia.dart';
 
 const _purple = Color(0xFF7036C4);
 const _purpleDark = Color(0xFF4C1D95);
@@ -6,8 +7,8 @@ const _purpleSoft = Color(0xFFEDE9FE);
 const _ink = Color(0xFF19152F);
 const _muted = Color(0xFF475569);
 const _border = Color(0xFFD9D3E6);
-const _annualCost = 14624331.31;
-const _bmvHiringCost = 33934.0;
+const _annualCost = costoAnualCentroReferencia;
+const _bmvHiringCost = costoContratacionBmvReferencia;
 
 String _money(double value) {
   final digits = value.round().toString();

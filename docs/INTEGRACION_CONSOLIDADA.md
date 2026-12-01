@@ -1,5 +1,13 @@
 # Integración consolidada
 
+## Estado vigente del cierre
+
+Las aplicaciones están publicadas en Firebase Hosting y Streamlit; la evidencia de la revisión publicada está en `privacidad/evidencia-validacion.json`. El modo gratuito de Flutter abre búsqueda y simuladores en Streamlit. La API Python existe como opción explícita, pero no necesita un backend de pago para esta entrega. Se conservan mapa, comparación, propuestas, directorio y privacidad 1.1.
+
+El cierre incorpora tres hallazgos, programa social propuesto, fuentes y fórmulas de costos y 114 casos sintéticos de evaluación: [entrega/CIERRE_ACADEMICO.md](entrega/CIERRE_ACADEMICO.md). Sus cambios posteriores se distinguen de la revisión que ya fue publicada. No se acreditan piloto, convenios, ahorro atribuible ni impacto real.
+
+Las secciones siguientes documentan etapas anteriores de integración; sus restricciones de publicación se interpretan en el momento descrito, no como un bloqueo de la versión gratuita vigente.
+
 ## Rama y commits incorporados
 
 La integración se preparó sobre `integracion/base-consolidada`, creada desde
@@ -47,8 +55,7 @@ explícitos; no se ejecutan ETL ni notebooks durante una visita.
 
 Flutter Web es un cliente independiente. Para esta fase usa archivos estáticos
 preparados, no Streamlit como API y no un servicio HTTP adicional. El matching
-y los simuladores permanecen en Python; una API futura requerirá contrato,
-validación y CORS propios.
+y los simuladores permanecen en Python; la API posteriormente implementada tiene contrato, validación y CORS documentados; el modo gratuito actual usa enlaces a Streamlit.
 
 ## Ejecución local
 
@@ -111,8 +118,7 @@ La comparación usa proporciones observadas derivadas del Censo 2020 para 0–14
 y 60 años o más. La búsqueda conserva filtros, permite retroceder y
 restablecer, y muestra explícitamente que su resultado es un ejemplo fijo
 predefinido, sin consultar disponibilidad ni ejecutar el matching Python.
-No existe una pantalla de simuladores en Flutter ni una API de Python. Un contrato futuro
-para matching y simuladores debe aceptar entradas validadas y devolver errores;
+En esa fase no existían la pantalla de simuladores ni la API Python. Actualmente ambas están implementadas y el modo gratuito abre las herramientas en Streamlit. Cualquier integración HTTP debe aceptar entradas validadas y devolver errores;
 no debe duplicar fórmulas Dart ni usar Streamlit como API.
 
 El notebook vigente es `modulo_b2b_b2g.integracion.ipynb`. Importa la
@@ -124,8 +130,7 @@ histórico de procedencia y no es la versión vigente.
 Firebase Hosting tiene configuración local en `firebase.json`. Usa
 `cliente_flutter/build/web` como directorio público, reescribe rutas a
 `index.html`, evita caché persistente de `index.html` y excluye mapas de código
-fuente. No hay `.firebaserc` ni ID de proyecto configurado: seleccionar proyecto
-Firebase es un paso manual pendiente. No se ha ejecutado `firebase deploy`.
+fuente. En la etapa inicial faltaba seleccionar proyecto. Actualmente `.firebaserc` identifica `proyecto-cuidado-21dcb` y Firebase Hosting tiene publicación verificada.
 
 ## Matriz funcional
 
@@ -134,8 +139,8 @@ Firebase es un paso manual pendiente. No se ha ejecutado `firebase deploy`.
 | Consulta territorial 16 alcaldías | Implementada | Implementada con JSON local | Datos preparados | Verificada localmente |
 | Mapa y selección por lista | Implementada en Streamlit | Geometrías GeoJSON locales con selección | Recurso GeoJSON | Verificada por pruebas |
 | Comparación | Implementada | Implementada con Censo 2020 | Datos preparados | Verificada localmente |
-| Matching sintético | Servicio Python canónico | API Python canónica | Backend HTTP público | Localmente conectado; publicación bloqueada |
-| Simuladores B2B/B2G | Servicio Python canónico y interfaz nueva | API Python canónica | Backend HTTP público | Localmente conectado; publicación bloqueada |
+| Matching sintético | Servicio Python canónico | Enlace a Streamlit; API opcional | Streamlit gratuito existente | Publicación verificada |
+| Simuladores B2B/B2G | Servicio Python canónico | Enlace a Streamlit; API opcional | Streamlit gratuito existente | Publicación verificada |
 | Información y créditos | Implementada | Implementada | Documentación local | Verificada |
 
 ## Publicación y bloqueo del backend
@@ -143,8 +148,7 @@ Firebase es un paso manual pendiente. No se ha ejecutado `firebase deploy`.
 - PR integrado: `MarlonVillegasmorales/observatorio-cuidado-cdmx#7`.
 - SHA de integración: `d8fb528069250d47e968b0dc3480f9730e57d9a7`.
 - Streamlit público registrado: `https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/`.
-- Firebase Flutter sigue sin una versión pública reconstruida con la API: no existe
-  un destino autorizado y verificable para el backend Python.
+- Firebase Flutter está publicado en modo gratuito. La API HTTP no se despliega por defecto: las herramientas se abren en Streamlit, sin transmitir filtros por el enlace.
 - `Dockerfile.api` y `docs/API_OBSERVATORIO.md` preparan el backend, pero no se
   desplegará hasta disponer de una plataforma Python autorizada.
 - La vista previa de Flutter anterior no se considera evidencia de esta
@@ -165,7 +169,7 @@ El último comando requiere iniciar sesión y seleccionar previamente un proyect
 Firebase existente; no se ejecutará desde esta integración. Streamlit conserva
 su alojamiento independiente y no se utiliza como servidor de archivos ni API.
 
-## Destino de revisión previsto
+## Destino de revisión previsto en la etapa anterior
 
 - Proyecto Firebase: `proyecto-cuidado-21dcb`.
 - Sitio Hosting único identificado: `proyecto-cuidado-21dcb`.
@@ -196,6 +200,4 @@ Comprobación manual pendiente en navegador:
   emulados de 360, 390, 768 y 1440 px.
 - Foco por teclado, 200 % de ampliación y estados de carga/error completos.
 
-La búsqueda Flutter es una demostración de interfaz con un ejemplo fijo
-predefinido. No consulta disponibilidad, no ejecuta matching Python y no debe
-presentarse como compatibilidad calculada.
+La búsqueda gratuita de Flutter abre Streamlit, que ejecuta el matching Python con oferta sintética. La variante HTTP se conserva para una API explícita. Ninguna modalidad acredita disponibilidad real ni genera reservas.

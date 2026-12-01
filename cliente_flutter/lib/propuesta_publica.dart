@@ -89,6 +89,7 @@ class PropuestaPublicaScreen extends StatelessWidget {
             const _Notice('\$14.62 millones por centro/año. Aproximadamente \$124,994 por plaza/año a ocupación plena. Actualización indicativa por INPC general; no es cotización ni presupuesto autorizado.'),
             const SizedBox(height: 8),
             const Text('Cálculo: \$562.58 millones ÷ 41 = \$13.72 millones por centro. INPC: 137.949 (dic. 2024) a 147.026 (oct. 2026).', style: TextStyle(color: _muted, fontSize: 12, height: 1.4)),
+            const Text('Evalúa: cuadro 3.28, p. impresa 144 / PDF 146. INPC: p. 1 de cada boletín. Diciembre de 2024 es una convención del ejercicio; la fuente de costos no precisa el mes base.', style: TextStyle(color: _muted, fontSize: 12, height: 1.4)),
           ])),
           const SizedBox(height: 16),
           _heading(context, 'Fuentes y datos pendientes'),

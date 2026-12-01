@@ -1,7 +1,6 @@
 # Arquitectura del segundo avance
 
-Una aplicación desplegada con módulos internos. No requiere servicios
-independientes ni nuevas cuentas de nube para cada módulo.
+Streamlit y Flutter Web están publicados. Flutter consulta datos preparados y, en modo gratuito, abre búsqueda y simuladores en Streamlit mediante enlaces de sección, sin datos familiares o financieros en la URL. Streamlit no se utiliza como API. La API Python opcional se conserva para una configuración explícita y no requiere un despliegue de pago para esta entrega.
 
 | Capa | Ubicación | Regla |
 |---|---|---|
@@ -46,7 +45,7 @@ La oferta debe ser compatible y el centro estar verificado.
 
 El algoritmo greedy asigna por orden de entrada y usa distancia haversiana
 como referencia. No optimiza globalmente ni modela tiempos de transporte.
-Faltan comparación experimental, análisis territorial y validación del piloto.
+Se añadió evaluación sintética de 114 casos y referencia de máxima cardinalidad, sin sustituir el motor. El contraejemplo de orden muestra pérdida de cobertura posible. Faltan validación poblacional, criterios de equidad y evaluación del piloto; véase `entrega/EVALUACION_ALGORITMO.md`.
 
 ## Datos analíticos
 

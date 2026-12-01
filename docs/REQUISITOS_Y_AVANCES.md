@@ -1,61 +1,37 @@
-# Requisitos y avances verificables
+# Requisitos y avances verificables · cierre académico
 
-Esta matriz es la fuente principal del estado documental. Los estados no
-implican despliegue, uso con participantes ni validación docente.
+Estado actual del prototipo. La fuente de resultados analíticos es [el cierre académico](entrega/CIERRE_ACADEMICO.md); la publicación anterior está documentada en [evidencia de privacidad](privacidad/evidencia-validacion.json). Cambios locales posteriores se distinguen de una publicación nueva.
 
-**Estados de implementación:** `pendiente`, `parcial`, `implementado`,
-`propuesta futura`. **Validación:** `pendiente`, `sintética/local` o
-`real/piloto`.
+**Implementación:** implementado, parcial, pendiente o propuesta futura. **Validación:** documental/datos públicos, sintética/local, publicación verificada, diseño académico o pendiente. Se elimina el uso ambiguo de «real/piloto» para datos oficiales o pruebas de interfaz: no hay un piloto con participantes.
 
-| ID | Objetivo | Requisito y origen | Criterio de aceptación comprobable | Implementación | Validación | Responsable | Dependencias o bloqueo | Evidencia | Siguiente trabajo |
-|---|---|---|---|---|---|---|---|---|---|
-| DAT-01 | Integrar fuentes | Dataset para 16 alcaldías (PDF, pp. 3–5) | Cada fuente conserva origen, año, unidad, granularidad y limitaciones | implementado | real/piloto | Marlon / Karla | Validación de publicación y revisión docente | `cuidado/pipelines/mapa_alcaldias.py`, `docs/MAPA_ALCALDIAS.md` | Revisar PR y despliegue |
-| DAT-02 | Analizar brechas | Indicadores interpretables (PDF, pp. 4–5, 16–18) | Toda cifra muestra fuente, año, población, ámbito y unidad | implementado | real/piloto | Marlon / Karla | No interpretar grupos como necesidad de cuidado | `data/processed/mapa_alcaldias/catalogo_indicadores.csv`, `cuidado/ui/mapa_alcaldias.py` | Validar uso académico |
-| DAT-03 | Calidad | Reportar faltantes, duplicados y transformaciones (PDF, p. 17) | El reporte de calidad hace visibles nulos y decisiones del ETL | implementado | real/piloto | Marlon | Teléfono físico y lector pendientes | `data/processed/mapa_alcaldias/calidad_mapa.json` | Mantener controles |
-| ACA-01 | Observatorio | Generar evidencia para decidir (PDF, pp. 3–4) | El observatorio integra datos y visualiza hallazgos, no solo registros | parcial | sintética/local | Marlon | Auditoría analítica y validación de usuarios | `app_dashboard.py`, `cuidado/ui/` | Documentar hallazgos priorizados |
-| ACA-02 | Programa social | Derivar intervención de un hallazgo (PDF, pp. 5, 8–10) | El plan identifica población, necesidad, actores, recursos, riesgos y evaluación | pendiente | pendiente | Equipo | No hay diagnóstico/población real validada | PDF, `docs/ANALISIS_PROBLEMA_PROTOTIPICO.md` | Validar propuesta de Iztapalapa |
-| UI-01 | Interfaz | Mapa por alcaldía y cuatro tareas de consulta | Se puede navegar a las cuatro tareas y consultar una clave territorial | implementado | real/piloto | Marlon | Teléfono físico y lector pendientes | `cuidado/ui/app.py`, `cuidado/ui/mapa_alcaldias.py`, `tests/test_app.py` | Revisar versión pública |
-| UI-02 | Búsqueda | Conservar valores entre pasos | Al volver o avanzar se conservan filtros y respuestas | implementado | sintética/local | Marlon | Ninguno conocido | `_render_busqueda`, `tests/test_app.py` | Probar más combinaciones |
-| UI-03 | Actualización | Marcar resultados obsoletos | Al cambiar filtros, los resultados anteriores aparecen como pendientes de actualizar | implementado | sintética/local | Marlon | Ninguno conocido | `_render_busqueda`, `tests/test_app.py` | Verificar mensajes con usuarios |
-| UI-04 | Accesibilidad | Teclado, foco, contraste, ampliación, alternativas y estados (PDF, pp. 5, 8) | Una evaluación documentada cubre teclado, foco, lector, móvil y estados no cromáticos | pendiente | pendiente | Equipo | No hay evaluación completa | `cuidado/ui/estilos.py`, AppTest parcial | Ejecutar auditoría de accesibilidad |
-| ALG-01 | Vinculación | Matching por servicio, días, horario, distancia y cupo | Cada recomendación expone motivo, distancia geográfica y versión | implementado | sintética/local | Marlon | Falta referencia experimental | `cuidado/domain/centros.py`, `tests/test_matching.py` | Comparar cobertura y errores |
-| ALG-02 | Vinculación | Modelo avanzado validado (PDF, pp. 6, 16–18) | Se reportan métricas, errores, capacidad, cobertura y diferencias territoriales | parcial | pendiente | Marlon / Azael | Datos y método validados pendientes | `docs/ARQUITECTURA.md`, contratos | Definir protocolo de evaluación |
-| ALG-03 | Operación | Separar recomendación de confirmación | Una recomendación nunca se presenta como plaza o atención recibida | implementado | sintética/local | Marlon | Centros institucionalmente verificados | `cuidado/ui/app.py`, `vinculacion.py` | Diseñar flujo autorizado |
-| PRI-01 | Privacidad | Minimización y gobernanza desde diseño (PDF, pp. 13–16) | Existe inventario, finalidad, base jurídica, riesgos, acceso, retención y eliminación | pendiente | pendiente | Equipo / Azael | Revisión jurídica y protocolo | `docs/ARQUITECTURA.md`, PDF | Preparar dictamen y matriz |
-| PRI-02 | Demo | No registrar personas en la demostración | La aplicación pública funciona con datos sintéticos y sin base compartida | implementado | sintética/local | Marlon | No usar datos reales sin autorización | `cuidado/ui/app.py`, `docs/ARQUITECTURA.md` | Mantener separación |
-| OPE-01 | Centros | Directorio verificado con cupos y requisitos | Cada centro tiene verificación, horarios, accesibilidad, cupos y fecha de actualización | propuesta futura | pendiente | Equipo | Centros y procedimiento institucional | `docs/CONTRATOS.md` | Definir contrato y piloto |
-| OPE-02 | Seguimiento | Solicitud, confirmación, cancelación, incidencias y liberación | Cada transición queda autorizada y auditable | parcial | sintética/local | Marlon | Roles, privacidad, PostgreSQL y piloto | `cuidado/services/vinculacion.py`, `tests/test_database.py` | Diseñar operación privada |
-| INT-01 | Integración | Recibir entregas de Karla y Azael por contrato | Cada módulo tiene entradas, salidas, fuentes, pruebas y revisión registrada | implementado | sintética/local | Karla / Azael / Marlon | Revisión independiente de fuentes y publicación | `docs/INTEGRACION_CONSOLIDADA.md`, `cuidado/services/integraciones.py` | Revisar con el equipo |
-| DAT-04 | Movilidad | Movilidad/CONAPO con granularidad y CRS explícitos | Se distingue proyección de observación y no se confunde distancia con viaje | parcial | sintética/local | Karla / Marlon | Fuentes originales y cruce territorial de paradas pendientes | `cuidado/pipelines/entregas.py`, `docs/INTEGRACION_CONSOLIDADA.md` | Validar fuentes y CRS |
-| B2B-01 | Escenarios | B2B/B2G con fuentes, unidades y supuestos | Cada salida incluye resultado, unidad, periodo, supuestos, fuentes y método | parcial | sintética/local | Azael / Marlon | Costo de intervención y fuentes financieras pendientes | `cuidado/services/simulador_b2b_b2g.py`, `docs/INTEGRACION_CONSOLIDADA.md` | Documentar fuentes y completar costos |
-| DEP-01 | Despliegue | Ejecutar Streamlit desde repositorio activo | Existe evidencia de aplicación y configuración verificable | parcial | pendiente | Marlon | Cuenta, configuración y comprobación Cloud | `docs/STREAMLIT.md`, `Dockerfile` | Desplegar solo cuando se autorice |
-| ACA-03 | Entrega | Observatorio, programa, informe, presentación y referencias (PDF, pp. 4–5, 18) | Cada entregable tiene archivo, responsable, revisión y evidencia | parcial | pendiente | Equipo | Integración de UCA y revisión docente | PDF, `docs/`, README | Consolidar informe y presentación |
+| ID | Requisito | Implementación | Validación / evidencia | Pendiente que no se da por resuelto |
+| --- | --- | --- | --- | --- |
+| DAT-01 | Integrar 16 alcaldías | implementado | Datos públicos preparados, catálogo y calidad en `data/processed/mapa_alcaldias/` | Actualización periódica y revisión independiente de todas las fuentes |
+| DAT-02 | Indicadores interpretables | implementado | Fuente, año, población y unidad; tres hallazgos en `docs/entrega/HALLAZGOS_Y_DECISIONES.md` | No extrapolar demanda desde población ni mezclar edades/periodos |
+| DAT-03 | Controles de calidad | implementado | Unicidad, geometrías, rangos y conciliación en `calidad_mapa.json` y pruebas | No equivalen a auditoría semántica, anonimización ni reproducción de originales ausentes |
+| ACA-01 | Evidencia para decidir | implementado como prototipo | Hallazgos de cobertura, volumen demográfico y vacío documental, cada uno con decisión y límite | Comprensión y utilidad con usuarios |
+| ACA-02 | Programa social | implementado como diseño | `docs/entrega/FICHA_PROGRAMA_SOCIAL.md`: población, acceso, actores, recursos y seguimiento | Responsable efectivo, convenios, piloto autorizado y resultados con familias |
+| UI-01 | Consulta y navegación | implementado | Streamlit/Flutter publicados; fuentes de publicación en evidencia 1.1. Accesos conservados a mapa, comparación, propuestas, búsqueda, simuladores y privacidad | Accesibilidad completa y teléfono físico |
+| UI-02 | Conservar valores en búsqueda | implementado | Pruebas de recorrido en Streamlit y Flutter; en modo gratuito Flutter abre Streamlit con solo la sección | Evaluación de comprensión con usuarios |
+| UI-03 | Resultados pendientes | implementado | Reglas de filtros y pruebas sintéticas/locales | Revisión con usuarios |
+| UI-04 | Accesibilidad completa | parcial | Pruebas en anchos emulados y controles de interfaz | Teclado, lector, foco, ampliación y hardware de forma sistemática |
+| ALG-01 | Matching explicable | implementado | `centros-v1`; 114 casos en `data/evaluacion_algoritmo/`; métricas, motivos y restricciones | Disponibilidad y centros verificados para operación |
+| ALG-02 | Evaluar alternativas | parcial | Referencia de máxima cardinalidad y contraejemplo; 100 permutaciones con semilla | Evaluación poblacional, criterios de equidad y cualquier modelo avanzado exigido por rúbrica |
+| ALG-03 | Separar recomendación/confirmación | implementado en demo | Etiquetas y servicios internos separados | Admisión y convenio institucional real |
+| PRI-01 | Gobernanza y aviso | parcial | Informe/aviso 1.1, inventario, responsabilidades, ARCO y conservación como diseño | Cotejo jurídico, contacto efectivo, retención y controles operativos probados |
+| PRI-02 | Demo sin registro familiar | implementado | Datos sintéticos y directorio institucional; enlaces no transportan contactos ni filtros | Auditoría de logs, cookies y proveedores del alojamiento |
+| OPE-01 | Directorio operativo y cupos | parcial | Directorio documental, fuente y periodo por ficha | No equivale a centro verificado para convenio ni garantiza vacantes; Iztapalapa: 0/42 con dato fechado incorporado |
+| OPE-02 | Seguimiento transaccional | parcial | Servicios internos y pruebas SQLite | Roles, canales, PostgreSQL y operación autorizada |
+| INT-01 | Entregas del equipo | implementado localmente | Contratos, loaders, simuladores y créditos de Marlon/Karla/Azael | Revisión independiente de fuentes originales restantes |
+| DAT-04 | Movilidad/CONAPO | parcial | Procesados y validadores; se distinguen proyección y relación ruta-parada | Originales, cruce territorial y tiempos de viaje no disponibles |
+| B2B-01 | Escenarios y costos | parcial | Cinco PDF cotejados, página impresa/PDF, fórmula y 27 escenarios de sensibilidad en `data/analisis_cierre/` | Costo completo de intervención, recursos comprometidos y ahorro atribuible; flujos B2G no son recaudación adicional |
+| DEP-01 | Publicación | implementado | Firebase Hosting y Streamlit públicos verificados en evidencia de publicación | Cambios posteriores requieren verificación de despliegue; cuotas gratuitas pueden pausar |
+| ACA-03 | Entrega académica | parcial | Cierre PDF/Markdown, anexos CSV/JSON y guion de defensa | Revisión docente, presentación del equipo y requisitos de piloto/modelo avanzado si la rúbrica los exige |
 
-## Bloqueos separados
+## Responsabilidades y límites vigentes
 
-1. **Académico:** falta confirmar con docentes las adaptaciones a centros
-   comunitarios, B2B/B2G, alcance de Iztapalapa y criterios de entrega.
-2. **Datos:** falta confirmar procedencia, año, población, comparabilidad y
-   granularidad de cada fuente; las estimaciones no son observaciones.
-3. **Operación:** no hay centros verificados, participantes, convenio,
-   autenticación, roles, protocolo completo ni seguimiento real.
-4. **Algoritmo:** falta evaluación comparativa de cobertura, errores,
-   capacidad, explicabilidad y diferencias territoriales.
-5. **Privacidad:** falta dictamen, inventario de datos, base jurídica, matriz
-   de riesgos, conservación/eliminación y controles de acceso.
-6. **Integración:** las entregas iniciales están incorporadas localmente;
-   permanecen pendientes la revisión de fuentes originales, el CRS de
-   movilidad y la publicación.
-7. **Despliegue:** no hay evidencia de aplicación Cloud, PostgreSQL remoto ni
-   validación con usuarios.
+Marlon: arquitectura, interfaz e integración; Karla: datos/GIS y aportación jurídica; Azael: simuladores y análisis empresarial. Los roles de institución, centro y responsable del piloto son hipotéticos hasta acuerdo efectivo. No se atribuye participación por aparecer como fuente o antecedente.
 
-## Evidencia local disponible
+La capa tecnológica y parte del análisis están preparadas. No se acreditan familias participantes, atención recibida, empleo generado, ahorro observado, impacto causal, certificación ISO ni cumplimiento jurídico integral. Las fuentes verificadas de costos no validan automáticamente cada fuente del repositorio.
 
-La documentación técnica está en
-[docs/ARQUITECTURA.md](ARQUITECTURA.md), [docs/CONTRATOS.md](CONTRATOS.md),
-[docs/INVENTARIO_REPOSITORIO.md](INVENTARIO_REPOSITORIO.md),
-[docs/SEGUNDO_AVANCE.md](SEGUNDO_AVANCE.md) y
-[docs/STREAMLIT.md](STREAMLIT.md). La prueba local previamente reportada es
-evidencia de comportamiento sintético, no de piloto ni de impacto. El PDF
-académico y su interpretación detallada están en
-[ANALISIS_PROBLEMA_PROTOTIPICO.md](ANALISIS_PROBLEMA_PROTOTIPICO.md).
+El cierre separa tres escalas: datos oficiales/documentales, funcionamiento con escenarios sintéticos y operación/impacto real pendiente. Una aplicación publicada no cambia esa distinción.

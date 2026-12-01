@@ -16,6 +16,8 @@ una futura vinculación con centros comunitarios, complementada con escenarios
 B2B/B2G cuando existan datos y métodos validados. La intervención social debe
 derivarse de hallazgos, no de una solución preconcebida (pp. 3–5).
 
+El cierre vigente incorpora tres hallazgos, ficha del programa, trazabilidad de costos y evaluación en [docs/entrega/CIERRE_ACADEMICO.md](docs/entrega/CIERRE_ACADEMICO.md). La evaluación ejecuta 114 casos sintéticos con referencia de máxima cardinalidad; no sustituye un piloto ni cambia el motor. Los costos se reconstruyen desde fuentes con páginas y una convención explícita de mes base.
+
 La secuencia de trabajo es **datos → evidencia → decisión → programa de
 innovación social**. El análisis académico completo está en
 [docs/ANALISIS_PROBLEMA_PROTOTIPICO.md](docs/ANALISIS_PROBLEMA_PROTOTIPICO.md);
@@ -42,7 +44,7 @@ explícitos. Estos son compromisos del equipo, no resultados ya demostrados.
 
 - El observatorio y el ETL cubren las 16 alcaldías de CDMX.
 - Iztapalapa es un piloto territorial propuesto, no un piloto ejecutado.
-- La aplicación actual es una demostración sintética local.
+- Las aplicaciones están publicadas: consulta de datos territoriales/documentales y herramientas sintéticas. El piloto con familias no opera.
 - Un piloto real y una expansión futura requieren centros, participantes,
   autorizaciones, seguimiento y evaluación verificables.
 - No existen en este repositorio pruebas de convenios, centros participantes,
@@ -70,7 +72,7 @@ este proyecto.
 | Mapa por alcaldía | `cuidado/ui/app.py`, `cuidado/ui/mapa_alcaldias.py` | Implementado localmente con límites oficiales y población INEGI 2020; no es evaluación de impacto. |
 | Comparar zonas | `cuidado/ui/app.py` y `mostrar_comparativo_alcaldias` | Implementado con composición 0–4 y 60+ por cada 100 habitantes, referencia ponderada de CDMX y diferencias descriptivas; no es evaluación de impacto. |
 | Probar una búsqueda | `_render_busqueda` en `cuidado/ui/app.py` | Implementada como demo sintética de cuatro pasos; conserva valores y marca resultados pendientes al cambiar filtros. |
-| Información del proyecto | `cuidado/ui/app.py` e `INTEGRACIONES` | Visible; distingue módulos integrados localmente de validación y publicación pendientes. |
+| Información del proyecto | `cuidado/ui/app.py` e `INTEGRACIONES` | Visible; distingue datos públicos, escenarios sintéticos y operación real pendiente. Publicación verificada y cierre metodológico documentados. |
 | ETL y datos preparados | `cuidado/pipelines/`, `data/processed/mapa_alcaldias/` | Código y artefactos reproducibles con fuentes oficiales de cartografía e INEGI 2020; infraestructura histórica excluida. |
 | Matching demostrativo | `cuidado/domain/centros.py`, `cuidado/services/simulacion.py` | Implementado y probado localmente; greedy por orden de solicitudes, no modelo predictivo entrenado. |
 | Persistencia y confirmación interna | `cuidado/database/`, `cuidado/services/vinculacion.py` | Código y pruebas locales; no está expuesto en la interfaz pública ni validado con PostgreSQL o personas reales. |
@@ -146,7 +148,7 @@ La ausencia de un módulo no elimina a su responsable. Las entregas deben
 distinguir recepción, revisión, integración y validación; los contratos están
 en [docs/CONTRATOS.md](docs/CONTRATOS.md). Las entregas iniciales de Karla y Azael fueron recibidas e integradas
 localmente con validadores y límites explícitos; la revisión independiente de
-fuentes originales y la publicación siguen pendientes.
+fuentes originales restantes sigue pendiente; las aplicaciones ya tienen publicación verificada.
 
 El repositorio activo es
 [MarlonVillegasmorales/observatorio-cuidado-cdmx](https://github.com/MarlonVillegasmorales/observatorio-cuidado-cdmx),
@@ -154,7 +156,7 @@ en `D:\git\observatorio-cuidado-cdmx`. Se conservan el origen y créditos de
 [KarlaKsanova/ECONOMIA-DEL-CUIDADO](https://github.com/KarlaKsanova/ECONOMIA-DEL-CUIDADO)
 como `upstream`; los cambios de esta copia se publican en `origin`. Marlon
 puede administrar el despliegue desde la cuenta propietaria del repositorio
-activo; no se afirma que exista una aplicación desplegada. El procedimiento
+activo; las aplicaciones Firebase Hosting y Streamlit están publicadas y verificadas en `docs/privacidad/evidencia-validacion.json`. El procedimiento
 está en [docs/STREAMLIT.md](docs/STREAMLIT.md).
 
 Reglas permanentes: revisar estado Git antes de editar, conservar cambios y

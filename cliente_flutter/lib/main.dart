@@ -5,7 +5,10 @@ import 'privacidad.dart';
 import 'propuesta_publica.dart';
 import 'alianza_publico_privada.dart';
 import 'herramientas_gratuitas.dart';
+import 'herramientas_nativas.dart'
+    if (dart.library.js_interop) 'herramientas_web.dart';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -1385,7 +1388,19 @@ class ProjectScreen extends StatelessWidget {
           const SizedBox(height: 20),
           const _Card(child: Text('Fuentes y metodología', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: _ink))),
           const SizedBox(height: 8),
-          const _Card(child: Text('Se conservan fuentes tabulares y cartográficas del repositorio. ENUT describe CDMX; la distribución proporcional por alcaldía es exploratoria. Flutter usa una API mínima para matching y simuladores; si el backend no está disponible, conserva la consulta territorial local.', style: TextStyle(color: _muted, height: 1.45))),
+          const _Card(child: Text('Se conservan fuentes tabulares y cartográficas con sus periodos y límites. El modo gratuito abre búsqueda y simuladores en Streamlit. La API opcional se conserva para una URL explícita; los indicadores territoriales se consultan con datos preparados.', style: TextStyle(color: _muted, height: 1.45))),
+          const SizedBox(height: 16),
+          const Text('Cierre académico', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+          const Text('Hallazgos y decisiones, ficha del programa propuesto, fuentes y fórmulas de costos y evaluación sintética del algoritmo.'),
+          const SizedBox(height: 8),
+          if (kIsWeb)
+            FilledButton.icon(
+              onPressed: () => abrirHerramienta(Uri.base.resolve('entrega/CIERRE_ACADEMICO.pdf').toString()),
+              icon: const Icon(Icons.picture_as_pdf),
+              label: const Text('Abrir cierre académico (PDF)'),
+            )
+          else
+            const SelectableText('https://proyecto-cuidado-21dcb.web.app/entrega/CIERRE_ACADEMICO.pdf'),
           const SizedBox(height: 16),
           const _Card(child: Text('Limitaciones esenciales', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: _ink))),
           const SizedBox(height: 8),

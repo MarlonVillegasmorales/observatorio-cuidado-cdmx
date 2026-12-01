@@ -1,0 +1,13 @@
+{
+  "costo_base_centro": "13721463.41463414634146341463",
+  "factor_inpc": "1.065799679591733176753727827",
+  "costo_actualizado_centro": "14624331.31084676220922224880",
+  "costo_plaza_ocupacion_plena": "124994.2847080919846942072547",
+  "costo_contratacion_referencia": "33934",
+  "reparto_25_pct_40_empresas": {
+    "aporte_privado": "3656082.8277116905523055622",
+    "aporte_publico": "10968248.48313507165691668660",
+    "aporte_por_empresa": "91402.070692792263807639055"
+  },
+  "advertencia": "Escenario indicativo con insumos redondeados y mes base elegido; no representa ahorro, retorno, presupuesto autorizado ni compromiso empresarial."
+}

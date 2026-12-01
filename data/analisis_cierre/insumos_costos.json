@@ -1,0 +1,26 @@
+{
+  "version": "costos-cierre-v1",
+  "moneda": "MXN",
+  "costo_total_mdp_2024": "562.58",
+  "centros_propuestos": 41,
+  "plazas_por_centro_tipo": 117,
+  "inpc_base_dic_2024": "137.949",
+  "inpc_objetivo_oct_2026": "147.026",
+  "costo_contratacion_bmv_2025": "33934",
+  "convencion_actualizacion": "Se toma diciembre de 2024 como base del ejercicio. Evalúa solo especifica precios de 2024, sin mes; esta elección es una convención analítica, no un mes acreditado por la fuente.",
+  "precision": "La cifra original está redondeada a 0.01 MDP. Los centavos de los resultados son precisión aritmética, no precisión presupuestaria.",
+  "exclusiones": [
+    "Construcción",
+    "Remodelación",
+    "Terreno",
+    "Convenios y cuotas del IMSS",
+    "Ahorros causales no medidos"
+  ],
+  "fuentes": [
+    "evalua_cuidados",
+    "evalua_presupuesto",
+    "inpc_dic_2024",
+    "inpc_oct_2026",
+    "bmv_2025"
+  ]
+}

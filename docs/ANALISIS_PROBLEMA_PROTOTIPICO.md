@@ -17,6 +17,10 @@ identifican como tales. Las referencias a cifras de ENASIC, ENUT o trabajo no
 remunerado se mantienen como fuentes del PDF, no como mediciones propias de
 este repositorio.
 
+## Estado de cierre de la implementación
+
+El análisis del PDF académico se conserva como fundamento. El estado actual se consulta en [entrega/CIERRE_ACADEMICO.md](entrega/CIERRE_ACADEMICO.md): aplicaciones publicadas, tres hallazgos, programa social propuesto, costos con fuentes cotejadas y evaluación sintética del matching. Persisten los requisitos de piloto real y validación poblacional cuando sean exigidos por la rúbrica.
+
 ## B. Problema central
 
 El documento define el cuidado como actividades, relaciones, servicios y
@@ -104,21 +108,21 @@ Su relación con el proyecto es:
 |---|---|---|---|
 | Integrar fuentes pertinentes para CDMX | Dataset territorial trazable para 16 alcaldías | ETL, GeoParquet, metadata y calidad; depende de confirmar procedencia y comparabilidad | No convierte estimaciones en observaciones. |
 | Analizar necesidades y brechas | Indicadores interpretables con fuente, año, población y unidad | `cuidado/services/evidencia.py` y datos preparados; depende de auditoría de indicadores | No prueba causalidad ni abandono laboral. |
-| Ofrecer observatorio accesible | Tareas de consulta en Streamlit para computadora y celular | `cuidado/ui/app.py` y AppTest local; depende de evaluación completa de accesibilidad | No hay validación con usuarios ni despliegue comprobado. |
+| Ofrecer observatorio accesible | Tareas de consulta en Streamlit para computadora y celular | `cuidado/ui/app.py` y AppTest local; depende de evaluación completa de accesibilidad | Publicación verificada; siguen pendientes usabilidad y accesibilidad completas con usuarios. |
 | Explorar vinculación con centros | Recomendaciones explicables y separadas de confirmación | `cuidado/domain/centros.py`, simulación y pruebas; depende de centros verificados y piloto | Es sintético, greedy y usa distancia geográfica. |
 | Diseñar intervención social | Propuesta derivada de un hallazgo priorizado | Programa social del PDF, pp. 5 y 8–10; depende de diagnóstico y actores reales | Iztapalapa es propuesta, no intervención ejecutada. |
 | Definir protección y seguimiento | Protocolo de datos, roles, retención e incidencias | Contratos y requisitos del PDF, pp. 13–15; depende de revisión jurídica e institucional | No se afirma cumplimiento legal completo. |
-| Explorar B2B/B2G | Escenarios con supuestos y fuentes explícitos | Contratos y pendientes de Azael; depende de entregas y métodos validados | No hay resultados financieros verificables. |
+| Explorar B2B/B2G | Escenarios con supuestos y fuentes explícitos | Simuladores integrados y costos trazados en el cierre | Resultados de escenarios, sin ahorro causal ni presupuesto comprometido. |
 
 ## F. Correspondencia entre documento y propuesta
 
 | ID | Planteamiento del PDF | Página | Tipo | Respuesta del proyecto | Evidencia necesaria |
 |---|---|---:|---|---|---|
-| A-01 | Observatorio para integrar necesidades, oferta, demanda y brechas | 3–4 | Requisito académico | ETL, indicadores y cuatro tareas de consulta | Auditoría de fuentes y validación con usuarios |
+| A-01 | Observatorio para integrar necesidades, oferta, demanda y brechas | 3–4 | Requisito académico | ETL, indicadores, directorio y tareas de consulta/propuesta | Auditoría de fuentes y validación con usuarios |
 | A-02 | Vincular cuidado con servicios, personas u organizaciones | 4–5 | Requisito académico | Adaptación hacia centros comunitarios verificados | Contratos, centros, autorización y piloto |
 | A-03 | Perfiles “Necesito cuidado” y “Puedo cuidar” | 5 | Orientación didáctica | Se refleja como necesidad/oferta sintética, no como bolsa laboral | Validación docente y reglas de protección |
 | A-04 | Programa derivado de un hallazgo | 5, 8–10 | Requisito académico | Iztapalapa queda como piloto propuesto | Diagnóstico, población, institución y seguimiento |
-| A-05 | Analítica, matching, predicción u optimización con validación | 16–17 | Orientación técnica | Matching explicable greedy, no entrenado | Comparación experimental, cobertura y errores |
+| A-05 | Analítica, matching, predicción u optimización con validación | 16–17 | Orientación técnica | Matching explicable greedy, no entrenado | Evaluación sintética disponible; falta validación poblacional y de impacto |
 | A-06 | Proteger datos desde diseño y gobernar su ciclo | 13–15 | Requisito académico | Demo sin datos personales; protocolo pendiente | Dictamen, matriz de riesgos y controles |
 | A-07 | Escenarios de valor compartido y decisiones empresariales | 11–13 | Orientación de UCA | B2B/B2G son decisiones de la propuesta, no requisito textual obligatorio | Datos, supuestos, responsables y validación |
 | A-08 | Observar, proteger, analizar, comprender, modelar, intervenir, evaluar y documentar | 18 | Ruta integradora | Estructura documentación y matriz de avance | Entregables de todas las UCA |
@@ -181,5 +185,4 @@ El PDF solicita observatorio documentado, programa social, protocolo de
 protección y gobernanza, piloto de práctica profesional, informe académico,
 presentación y demostración (pp. 4–5, 8–10, 13–16 y 18). El producto final
 resumido es “Observatorio funcional + Programa social basado en la evidencia”
-(p. 18). En este repositorio solo hay evidencia local de partes del
-observatorio y documentación técnica; el resto está pendiente.
+(p. 18). El repositorio contiene aplicaciones publicadas y evidencia de funcionamiento, análisis y escenarios sintéticos; el cierre incluye hallazgos y programa propuesto. El piloto con participantes y la evaluación de impacto siguen pendientes.

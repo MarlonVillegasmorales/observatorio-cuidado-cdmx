@@ -1,0 +1,55 @@
+{
+  "hallazgos": [
+    {
+      "id": "H1",
+      "tipo": "cobertura institucional reportada",
+      "cifra": {
+        "Iztapalapa_pct": 5.5,
+        "CDMX_pct": 10.7,
+        "diferencia_pp": 5.2
+      },
+      "fuente": "Evalúa CDMX, cuadro 3.8, p. impresa 99 / PDF 101",
+      "periodo": "2023 según título del cuadro; fuentes administrativas DIF/SEP indicadas por el autor",
+      "poblacion": "0–2 años, CACI públicos de jornada completa, sin preescolar",
+      "limite": "No mide demanda efectiva ni cobertura de toda modalidad pública/privada; diferencia calculada sobre porcentajes publicados redondeados.",
+      "decision": "Priorizar revisión territorial de cobertura pública en Iztapalapa como caso propuesto, sin declararla la alcaldía con menor cobertura."
+    },
+    {
+      "id": "H2",
+      "tipo": "análisis descriptivo territorial",
+      "cifra": {
+        "poblacion_0_4_Iztapalapa": 103148,
+        "poblacion_0_4_CDMX": 479904,
+        "participacion_pct": 21.493465,
+        "posicion_volumen": 1
+      },
+      "fuente": "INEGI ITER 2020, columna P_0A4, entidad 09, Iztapalapa 09 007; agregado por alcaldía excluyendo LOC=0 para no duplicar totales. Artefactos: alcaldias.json y metadata de mapa_alcaldias. Fuente digital sin página: https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/iter/iter_00_cpv2020_csv.zip",
+      "periodo": "2020",
+      "poblacion": "0–4 años; población residente agregada a 16 alcaldías",
+      "limite": "Volumen demográfico no equivale a demanda, plazas requeridas ni cantidad actual; no se mezcla con el indicador 0–2 de 2023.",
+      "decision": "Elegir Iztapalapa como territorio de alcance potencial amplio para explorar orientación; justificarlo con este criterio separado, sin afirmar prioridad óptima ni necesidad individual."
+    },
+    {
+      "id": "H3",
+      "tipo": "auditoría de información documental",
+      "cifra": {
+        "sedes_documentadas": 42,
+        "con_horario": 37,
+        "horarios_pct": 88.095238,
+        "sin_horario": 5,
+        "con_vacantes_fechadas": 0
+      },
+      "fuente": "directorio_infantil.json; sedes únicas y unidades de Iztapalapa; fuentes institucionales por ficha",
+      "periodo": "Compilación documental multianual: 2020, archivo rotulado 2025 y fuentes sin fecha visible; no es censo actual de establecimientos",
+      "poblacion": "Sedes documentadas en Iztapalapa, no personas ni participantes",
+      "limite": "0 vacantes fechadas significa ausencia de información incorporada; no significa cero plazas. Las 42 sedes no son el mismo universo que los 48 CACI del cuadro de 2023.",
+      "decision": "Priorizar actualización y confirmación fechada de información antes de orientar; mantener separados horario, capacidad y disponibilidad real."
+    }
+  ],
+  "sha256_insumos": {
+    "cliente_flutter/assets/data/alcaldias.json": "1ce5ae7bd142c4cbae877a9745ca5d7d4041b9db36ad6b77704dacf0aa35af12",
+    "cliente_flutter/assets/data/directorio_infantil.json": "40e5d0dd61796f859156d35b586b774af0bac5cbdb016700efd2457c2daae763",
+    "data/processed/mapa_alcaldias/fuentes.json": "fd7663ae26a264aeeb659b926ebc940ed253272ec9a0cb82c24ee1e6177038b8",
+    "data/analisis_cierre/insumos_costos.json": "e68d67c41aeeee5dcae8e87f02823379350fb53a9d51dedc0e6e5382d6b33e9c"
+  }
+}
