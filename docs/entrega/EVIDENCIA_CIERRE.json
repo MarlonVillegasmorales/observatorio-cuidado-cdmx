@@ -114,6 +114,11 @@
     ],
     "financiamiento": "Presupuestos fijos al costo central; 100% público frente a 75% público + aporte por empresa fijo de la referencia 25% / 40.",
     "validacion": "66 pruebas Python, 16 Flutter; análisis sin incidencias y build web correcto; ficha PDF inspeccionada; 14 pruebas documentales/financieras tras la maquetación final.",
-    "publicacion": "Pendiente comprobar el despliegue de esta revisión."
+    "publicacion": {
+      "firebase": "Bloqueada por sesión caducada: Firebase solicita login --reauth. El despliegue falló antes de publicar; se solicitó renovar acceso al propietario.",
+      "streamlit": "La pantalla pública Proyecto todavía muestra una revisión anterior sin la comparación; actualización pública pendiente."
+    },
+    "codigo": "bd6f221, enviado a main",
+    "navegador_local": "Compilación release servida localmente: cambio Central → Adverso y faltante de la alianza de $4,021,691.11 MXN comprobados en Chromium; capturas guardadas."
   }
 }
