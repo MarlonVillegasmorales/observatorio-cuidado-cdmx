@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   for (final width in [360.0, 1440.0]) {
     testWidgets('Privacidad por tarjeta y menú a ${width}px', (tester) async {
-      rootBundle.evict('assets/privacidad/aviso.json');
+      rootBundle.evict('assets/privacidad/aviso-v1.1.json');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMessageHandler('flutter/assets', (message) async {
         final key = utf8.decode(message!.buffer.asUint8List(message.offsetInBytes, message.lengthInBytes));

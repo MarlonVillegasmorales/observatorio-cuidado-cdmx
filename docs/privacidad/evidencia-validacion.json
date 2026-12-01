@@ -62,12 +62,15 @@
   "hashes_sha256": {
     "cliente_flutter/assets/privacidad/aviso.pdf": "e973b059ce61c6ef03b04300aa6d2737df40bcc69716f025a7b9084827d52042",
     "cliente_flutter/assets/privacidad/informe.pdf": "50bbb299b3e7783235a3687f0312c02459f6ad8ea087b34d6ade437b8ef18f07",
-    "cliente_flutter/assets/privacidad/aviso.json": "535db4736ffcb248220ede8048110c093ad8f9837b7d62fbe50e5e51864b07d7",
+    "cliente_flutter/assets/privacidad/aviso.json": "c5a9300bb6d731667ac089a1b1c663e1b06d12a9c0ccec6edea36c90b957e03b",
     "cliente_flutter/assets/privacidad/inventario.json": "55bb226aefbeafbc072c88e565c1c89bd739c9f0f5d9626c67ac1681082790e7",
     "docs/privacidad/aviso-v1.1.md": "3fb287578506f7914448b2c2528d295c91d1f247b52db4467aa4f761a0887b2a",
     "docs/privacidad/informe-v1.1.md": "d1ffe5ffee8c62c48a5b527fb5149761399b86209ec0efef3bbb17eeddbaa932",
     "docs/privacidad/originales/aviso-v1.0.pdf": "a668e948b55d7c9ef3c2c8b46ebbc4260e6e5492af280fa3d230a572d0c06761",
-    "docs/privacidad/originales/informe-v1.0.pdf": "501ffc842f15dc93984674000ceb7e76e0d172ab6b7a2f08ee752bedc349572a"
+    "docs/privacidad/originales/informe-v1.0.pdf": "501ffc842f15dc93984674000ceb7e76e0d172ab6b7a2f08ee752bedc349572a",
+    "cliente_flutter/assets/privacidad/aviso-v1.1.json": "c5a9300bb6d731667ac089a1b1c663e1b06d12a9c0ccec6edea36c90b957e03b",
+    "cliente_flutter/assets/privacidad/aviso-v1.1.pdf": "e973b059ce61c6ef03b04300aa6d2737df40bcc69716f025a7b9084827d52042",
+    "cliente_flutter/assets/privacidad/informe-v1.1.pdf": "50bbb299b3e7783235a3687f0312c02459f6ad8ea087b34d6ade437b8ef18f07"
   },
   "flutter": {
     "sdk": "Flutter 3.47.9 / Dart 3.13.7",
@@ -83,5 +86,10 @@
     "api": "Opcional, desactivada por defecto sin URL; no se despliega backend nuevo",
     "google_cloud": "APIs Run/Functions DISABLED; batchEnable autorizado rechazado por falta de facturación, sin crear recursos",
     "limites": "No se contratan planes ni capacidad; las cuotas gratuitas pueden producir pausa o indisponibilidad"
+  },
+  "cache": {
+    "diagnostico": "Hosting aplicaba la regla general immutable después de reglas de entrada específicas; se observó max-age=31536000 en main.dart.js y max-age=86400 en aviso.json",
+    "correccion": "Reglas específicas al final, privacidad no-store y rutas de entrada/documentos versionadas para evitar cachés antiguas",
+    "compatibilidad": "Se mantienen nombres estables y originales; alias versionados generados desde las mismas fuentes"
   }
 }

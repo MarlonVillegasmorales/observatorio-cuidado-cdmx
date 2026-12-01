@@ -1,0 +1,37 @@
+{
+  "titulo": "Aviso de privacidad del piloto hipotético · noviembre de 2026",
+  "version": "1.1",
+  "fecha": "2026-11-30",
+  "estado": "Escenario académico hipotético; no habilita captación de datos reales",
+  "archivo": "aviso-v1.1.pdf",
+  "informe": "informe-v1.1.pdf",
+  "cambios": "Versión 1.1: escenario privado hipotético, inventario mínimo común, orientación sin expedientes a centros, procedimiento de derechos, conservación propuesta y privacidad de visitantes. La versión gratuita abre búsqueda y simuladores en el Streamlit existente, sin un servidor adicional ni datos personales en el enlace.",
+  "visitas": {
+    "comun": "Puedes consultar mapa, directorio e indicadores sin registrar a tu familia ni proporcionar tu ubicación. La búsqueda es sintética y no crea reservas. No introduzcas información personal en los simuladores.",
+    "streamlit": "Los filtros y resultados se mantienen en la sesión. La configuración desactiva estadísticas de uso de Streamlit (gatherUsageStats = false); esto no acredita ausencia de registros de IP, cookies o analítica del alojamiento. Falta verificar configuración, acceso y retención en Community Cloud.",
+    "flutter": "Firebase Hosting sirve esta aplicación web. En la versión gratuita, búsqueda y simuladores se abren en Streamlit en otra pestaña; el enlace solo indica la sección y no transmite tus filtros ni cifras. Allí se introducen los datos de ejemplo. El alojamiento de ambas aplicaciones puede registrar metadatos de navegación; sus políticas, registros, acceso y retención requieren revisión del operador. Si se configura una API en otra versión, las acciones conectadas enviarán sus parámetros al backend indicado.",
+    "estado": "Configuración de producción y políticas de los proveedores pendientes de verificación; no se declara ausencia de tratamiento de datos de visitantes."
+  },
+  "bloques": [
+    {
+      "titulo": "Datos del mapa y del directorio",
+      "texto": "Los puntos representan instalaciones de cuidado. Los indicadores, fuentes y periodos describen poblaciones o sedes agrupadas; no domicilios familiares ni expedientes de menores."
+    },
+    {
+      "titulo": "Datos de las demostraciones",
+      "texto": "Los criterios se comparan con una oferta simulada. No se confirma disponibilidad ni se generan solicitudes, inscripciones o reservas. Los escenarios empresariales usan cifras hipotéticas o agregadas."
+    },
+    {
+      "titulo": "Documentación del piloto",
+      "texto": "El escenario académico propone una asociación civil privada ficticia para orientar a familias en Iztapalapa. No implica participación convenida de universidad, alcaldía, empresas ni centros. La familia contactaría directamente al centro; el Observatorio no recibiría datos de salud ni enviaría expedientes a centros o empleadores."
+    },
+    {
+      "titulo": "Datos mínimos y derechos del piloto hipotético",
+      "texto": "Solo se propone folio, zona aproximada, rango de edad, servicio, días, horario y un medio de contacto si se pide respuesta. Se excluyen nombres del menor, domicilio exacto, ingresos e historial laboral. El PDF describe ARCO y revocación, conservación propuesta de 30 días tras el cierre y respaldos de hasta 90 días; son procedimientos de diseño, no servicios activos."
+    },
+    {
+      "titulo": "Antes de captar datos reales",
+      "texto": "Se requieren responsable legal efectivo, domicilio y canal atendido, fundamento, revisión jurídica y controles probados. No se publica un correo ficticio ni se solicita consentimiento mediante esta pantalla. Las empresas solo recibirían indicadores públicos agregados o escenarios sintéticos."
+    }
+  ]
+}

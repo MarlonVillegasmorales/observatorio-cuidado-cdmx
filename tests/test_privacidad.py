@@ -9,6 +9,7 @@ ASSETS = ROOT / "cliente_flutter/assets/privacidad"
 
 def test_documentos_comparten_inventario_y_version_publicada():
     aviso = json.loads((ASSETS / "aviso.json").read_text(encoding="utf8"))
+    assert (ASSETS / f"aviso-v{aviso['version']}.json").read_bytes() == (ASSETS / "aviso.json").read_bytes()
     inventario = json.loads((ASSETS / "inventario.json").read_text(encoding="utf8"))
     for nombre, campo in [("aviso", "archivo"), ("informe", "informe")]:
         documento = (ROOT / f"docs/privacidad/{nombre}-v{aviso['version']}.md").read_text(encoding="utf8")

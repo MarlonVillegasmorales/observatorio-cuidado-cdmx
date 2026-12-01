@@ -18,7 +18,7 @@ class _Privacidad extends StatefulWidget {
 }
 
 class _PrivacidadState extends State<_Privacidad> {
-  final contenido = rootBundle.loadString('assets/privacidad/aviso.json');
+  final contenido = rootBundle.loadString('assets/privacidad/aviso-v1.1.json');
 
   @override
   Widget build(BuildContext context) {

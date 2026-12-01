@@ -41,3 +41,7 @@ La validación de código, el push, la compilación y la comprobación del sitio
 Desde la raíz, con Python y `reportlab==4.4.9` disponibles, ejecutar `python scripts/generar_documentos_privacidad.py`. Se requieren las fuentes DejaVu en `/usr/share/fonts/truetype/dejavu`. No añade dependencias al runtime de la app. Editar Markdown, `inventario.json` y resumen de pantalla de manera coherente; la prueba `tests/test_privacidad.py` comprueba la coincidencia del inventario. Regenerar los PDF y revalidar descargas después de editar.
 
 Los originales, fuentes Markdown y generador permiten revisar cambios futuros sin borrar aportaciones del equipo. No se habilitan formularios, canales ficticios ni recopilación de datos reales.
+
+## Actualización de caché
+
+Se corrigió el orden de las cabeceras de Hosting: las reglas específicas de entradas y privacidad se aplican después de las generales. Bootstrap y código principal usan una URL de actualización; Flutter carga `aviso-v1.1.json` y los PDF versionados para evitar versiones antiguas almacenadas en navegadores. El generador conserva también los nombres estables y los originales. Estas rutas se validan contra el contenido de las fuentes.

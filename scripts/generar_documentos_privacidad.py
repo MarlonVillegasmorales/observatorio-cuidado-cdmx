@@ -4,6 +4,7 @@ Requiere reportlab (herramienta documental, no dependencia de la aplicación).
 Conserva originales y no altera datos ni funciones de la aplicación.
 """
 from pathlib import Path
+import json
 from xml.sax.saxutils import escape
 import re
 
@@ -20,6 +21,9 @@ FONT_DIR = Path('/usr/share/fonts/truetype/dejavu')
 
 
 def generar():
+    assets = ROOT / 'cliente_flutter/assets/privacidad'
+    metadata = json.loads((assets / 'aviso.json').read_text(encoding='utf8'))
+    (assets / f"aviso-v{metadata['version']}.json").write_bytes((assets / 'aviso.json').read_bytes())
     pdfmetrics.registerFont(TTFont('Cuidado', str(FONT_DIR / 'DejaVuSans.ttf')))
     pdfmetrics.registerFont(TTFont('CuidadoBold', str(FONT_DIR / 'DejaVuSans-Bold.ttf')))
     styles = getSampleStyleSheet()
@@ -74,6 +78,7 @@ def generar():
                           topMargin=40,bottomMargin=42,title=f'{kind.capitalize()} de privacidad · versión 1.1',
                           author='Equipo Observatorio del Cuidado CDMX', invariant=True).build(story,onFirstPage=footer,onLaterPages=footer)
         print(out_dir/f'{kind}.pdf')
+        (out_dir / f"{kind}-v{metadata['version']}.pdf").write_bytes((out_dir / f'{kind}.pdf').read_bytes())
 
 
 if __name__ == '__main__':
