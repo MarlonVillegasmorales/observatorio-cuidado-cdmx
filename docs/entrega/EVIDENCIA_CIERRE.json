@@ -115,8 +115,39 @@
     "financiamiento": "Presupuestos fijos al costo central; 100% público frente a 75% público + aporte por empresa fijo de la referencia 25% / 40.",
     "validacion": "66 pruebas Python, 16 Flutter; análisis sin incidencias y build web correcto; ficha PDF inspeccionada; 14 pruebas documentales/financieras tras la maquetación final.",
     "publicacion": {
-      "firebase": "Bloqueada por sesión caducada: Firebase solicita login --reauth. El despliegue falló antes de publicar; se solicitó renovar acceso al propietario.",
-      "streamlit": "La pantalla pública Proyecto todavía muestra una revisión anterior sin la comparación; actualización pública pendiente."
+      "firebase": {
+        "estado": "Despliegue correcto tras renovar la sesión",
+        "codigo_publicado": "eb6ec0d",
+        "navegador": "Chromium público con TLS activo: selector Central → Adverso y faltante empresarial de $4,021,691.11 MXN comprobados",
+        "archivos_publicos": [
+          {
+            "url": "https://proyecto-cuidado-21dcb.web.app/entrega/DEMOSTRACION_ENFOQUES.pdf",
+            "sha256": "e94ce36313b608cc3ec2f084a030ac1999180bb002cea564e1bdde8e1d8a3ed1",
+            "mime": "application/pdf",
+            "cache": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "url": "https://proyecto-cuidado-21dcb.web.app/entrega/ESCENARIOS_ENFOQUES.csv",
+            "sha256": "06f579d6b31358cd50a2f00b1efb41b4b575d3251c55e63fca57dc8566649304",
+            "mime": "text/csv; charset=utf-8",
+            "cache": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "url": "https://proyecto-cuidado-21dcb.web.app/entrega/CIERRE_ACADEMICO.pdf",
+            "sha256": "b9d876aef847e92bf51f206009cb069ea14dc65ed0f8949ff0fcbd6992279304",
+            "mime": "application/pdf",
+            "cache": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "url": "https://proyecto-cuidado-21dcb.web.app/assets/assets/data/comparacion_enfoques.json",
+            "sha256": "6b17655fa608ef0213c6f100d51dd7049d3f4f83f24e66adb1c7b18817719748",
+            "mime": "application/json",
+            "cache": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "costos": "Solo Firebase Hosting existente; sin activar facturación ni servicios nuevos."
+      },
+      "streamlit": "Comprobación pública repetida: no se encontró la nueva sección dentro del tiempo de espera. La actualización de Streamlit sigue pendiente de verificar; se solicitó al propietario revisar repositorio/rama y Reboot app."
     },
     "codigo": "bd6f221, enviado a main",
     "navegador_local": "Compilación release servida localmente: cambio Central → Adverso y faltante de la alianza de $4,021,691.11 MXN comprobados en Chromium; capturas guardadas."
