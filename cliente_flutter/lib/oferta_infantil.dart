@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'presentacion.dart';
+import 'calidad_informacion.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -27,7 +28,7 @@ class ResumenHorario extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('$nombre · $porcentaje', style: Theme.of(context).textTheme.titleLarge),
-        if (proporcion != null) LinearProgressIndicator(value: proporcion),
+        if (proporcion != null) LinearProgressIndicator(value: proporcion, semanticsLabel: 'Proporción de sedes con horario publicado', semanticsValue: porcentaje),
         Text('$horario de $sedes sedes documentadas tienen horario publicado.'),
       ]),
     );
@@ -58,6 +59,7 @@ class OfertaInfantil extends StatelessWidget {
       }
     }
     return Card(
+      semanticContainer: false,
       color: const Color(0xFFE1F4EF),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -80,6 +82,7 @@ class OfertaInfantil extends StatelessWidget {
                   Chip(label: Text('${total(campo)} · $etiqueta')),
               ],
             ),
+            CalidadInformacion(territorio:alcaldia),
             ResumenHorario(nombre: alcaldia ?? 'Toda la CDMX', sedes: total('sedes_unicas'), horario: total('con_horario')),
             Text(
               "$ubicadas sedes con punto en el mapa · ${sedes.length - ubicadas} solo con domicilio en el directorio. Los datos corresponden al periodo de cada fuente.",

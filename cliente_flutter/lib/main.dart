@@ -1352,6 +1352,13 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
                     ? 'Beneficio neto: no calculable sin costo de intervención'
                     : 'Beneficio neto: ${(_result!['b2b']['beneficio_neto'] as num).toStringAsFixed(2)} MXN',
               ),
+              if(_result!['b2b'].containsKey('equilibrio_alcanzable') && _result!['b2b']['costo_intervencion'] != null) ...[
+                const SizedBox(height:8),
+                Text(_result!['b2b']['equilibrio_alcanzable'] == true
+                  ? 'Reducción necesaria para equilibrar: ${(_result!['b2b']['reduccion_equilibrio_pct'] as num).toStringAsFixed(2)}%'
+                  : 'El costo no se recupera mediante bajas evitadas bajo estos supuestos: no hay bajas de referencia o se requeriría superar el 100%.'),
+                Text('Con reducción de rotación 0%, el saldo hipotético sería -${(_result!['b2b']['costo_intervencion'] as num).toStringAsFixed(2)} MXN/año. No es ahorro observado.'),
+              ],
             ])),
             const SizedBox(height: 12),
             _Card(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

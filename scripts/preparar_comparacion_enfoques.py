@@ -72,16 +72,17 @@ def preparar():
     for s in escenarios:
         c=s['cifras']
         texto += f"## Escenario {s['nombre'].lower()}\n\n{s['resumen']}\n\nOperación anual: {c['costo_anual']}. Costo anual por lugar ocupado: {c['costo_por_ocupado']}. Aportación fija aproximada por empresa: {c['aporte_por_empresa']}.\n\n"
+        texto += f"Empresas mínimas para cubrir el costo con el aporte unitario y presupuesto público fijos: {s['valores']['empresas_equilibrio']}. Empresas adicionales frente a este perfil: {s['valores']['empresas_adicionales']}. Es un umbral contable, no evidencia de participación.\n\n"
         texto += tabla(['Concepto anual','Público','Alianza público privada'],[(label,c['publico'][key],c['mixto'][key]) for key,label in [('aporte_publico','Aportación pública'),('aporte_empresas','Aportación empresarial'),('financiamiento','Financiamiento disponible hipotético'),('faltante','Faltante por financiar'),('excedente','Excedente teórico')]])+'\n'
     texto += '## Interpretación y decisiones\n\n'+d['conclusion']+'\n\n'+d['limites']+'\n\n'+'\n\n'.join(d['decisiones'])+'\n\n'
     texto += tabla(['Enfoque','Qué demuestra el ejercicio','Qué falta medir'],[(x['enfoque'],x['demostrado'],x['pendiente']) for x in d['indicadores']])
     texto += '\n## Recorrido con solicitudes ficticias\n\n'+d['busqueda']['resumen']+'\n\n'
     texto += '\n\n'.join(x['solicitud']+': '+x['explicacion'] for x in ejemplos)+'\n\n'+d['busqueda']['orden']+'\n\n'+d['busqueda']['limite']+'\n\n'
-    texto += '## Guion de exposición\n\n1. Abrir Proyecto y seleccionar Central: explicar fuente, costo común y reparto.\n2. Cambiar a Adverso: señalar los faltantes y la menor ocupación.\n3. Cambiar a Favorable: explicar que el excedente no es ahorro observado.\n4. Mostrar las solicitudes ficticias y abrir Probar búsqueda para ejecutar la herramienta.\n5. Cerrar con qué está demostrado y qué requiere un piloto.\n'
+    texto += '## Guion de exposición\n\n1. Abrir Alianza y seleccionar Central: explicar fuente, costo común y reparto.\n2. Cambiar a Adverso: señalar los faltantes y la menor ocupación.\n3. Cambiar a Favorable: explicar que el excedente no es ahorro observado.\n4. Mostrar las solicitudes ficticias y abrir Probar búsqueda para ejecutar la herramienta.\n5. Cerrar con qué está demostrado y qué requiere un piloto.\n'
     (out/'DEMOSTRACION_ENFOQUES.md').write_text(texto)
     with (out/'ESCENARIOS_ENFOQUES.csv').open('w', newline='') as f:
-        campos=['escenario','enfoque','capacidad','ocupados','ocupacion_pct','empresas','variacion_pct','costo_anual','costo_por_ocupado','aporte_por_empresa','aporte_publico','aporte_empresas','financiamiento','faltante','excedente']
-        w=csv.DictWriter(f,fieldnames=campos);w.writeheader()
+        campos=['escenario','enfoque','capacidad','ocupados','ocupacion_pct','empresas','variacion_pct','costo_anual','costo_por_ocupado','aporte_por_empresa','empresas_equilibrio','empresas_adicionales','diferencia_gasto','diferencia_aporte_empresas','aporte_publico','aporte_empresas','financiamiento','faltante','excedente']
+        w=csv.DictWriter(f,fieldnames=campos,lineterminator="\n");w.writeheader()
         for s in escenarios:
             v=s['valores']
             for enfoque in ('publico','mixto'):

@@ -551,6 +551,13 @@ def _render_simuladores() -> None:
             value=float(row["tasa_infonavit"]), step=0.01
         )
 
+    tiene_costo = st.checkbox("Tengo un costo anual de intervención", key="b2b_tengo_costo")
+    row["costo_intervencion"] = st.number_input(
+        "Costo anual de la intervención para la empresa (MXN)", min_value=0.0,
+        value=0.0, step=1000.0, key="b2b_costo_intervencion"
+    ) if tiene_costo else None
+    st.caption("Usa la aportación anual de esa empresa o un supuesto explícito, no el costo completo del centro. Desconocido y cero son distintos. No ingreses información personal.")
+
     if st.button("Calcular escenario", type="primary", key="calcular_simulador"):
         try:
             b2b = simular_b2b(row)
@@ -566,10 +573,32 @@ def _render_simuladores() -> None:
             if b2b["beneficio_neto"] is None
             else f"${b2b['beneficio_neto']:,.2f} MXN",
         )
+        if b2b["costo_intervencion"] is not None:
+            if b2b["equilibrio_alcanzable"]:
+                st.metric("Reducción necesaria para equilibrar", f"{b2b['reduccion_equilibrio_pct']:.2f}%")
+                st.caption(f"Equivale a {b2b['bajas_equilibrio']:.2f} bajas evitadas en el modelo. Las fracciones son valores esperados del ejercicio, no personas observadas.")
+            elif b2b["reduccion_equilibrio_pct"] is None:
+                st.warning("No se puede recuperar ese costo mediante bajas evitadas: el escenario tiene cero bajas anuales de referencia.")
+            else:
+                st.warning(f"Requeriría reducir {b2b['reduccion_equilibrio_pct']:.2f}% de las bajas: supera el 100% y no es alcanzable por esta vía bajo los supuestos.")
+            st.caption(f"Sin reducción de rotación (0%), el beneficio neto hipotético sería ${-b2b['costo_intervencion']:,.2f} MXN/año. No se demuestra ahorro real ni causalidad.")
+        else:
+            st.caption("El punto de equilibrio requiere conocer o suponer explícitamente el costo de intervención.")
         st.subheader("Flujos públicos B2G")
+        st.caption("Son flujos de nómina del escenario, no recaudación adicional demostrada por el proyecto. ISN es impuesto; IMSS e Infonavit son aportaciones.")
         st.metric("ISN — impuesto", f"${b2g['isn_impuesto']:,.2f} MXN")
         st.metric("IMSS — aportación", f"${b2g['imss_patronal']:,.2f} MXN")
         st.metric("INFONAVIT — aportación", f"${b2g['infonavit_aportacion']:,.2f} MXN")
+        import csv,io
+        from cuidado.services.simulador_b2b_b2g import REQUIRED_NUMERIC
+        salida={k:row[k] for k in REQUIRED_NUMERIC}
+        salida.update(escenario_id=seleccionado,moneda='MXN',tipo_resultado='Simulación no causal',salario_periodo='mensual',costo_intervencion=row['costo_intervencion'])
+        salida.update({'b2b_'+k:v for k,v in b2b.items()})
+        salida.update({'b2g_'+k:v for k,v in b2g.items()})
+        salida['beneficio_sin_reduccion']=None if b2b['costo_intervencion'] is None else -b2b['costo_intervencion']
+        buffer=io.StringIO(newline='');w=csv.DictWriter(buffer,fieldnames=list(salida));w.writeheader();w.writerow(salida)
+        st.download_button('Descargar cálculo empresarial (CSV)',buffer.getvalue().encode('utf-8'),file_name='CALCULO_EMPRESARIAL.csv',mime='text/csv',on_click='ignore')
+
 
 
 def _render_proyecto():

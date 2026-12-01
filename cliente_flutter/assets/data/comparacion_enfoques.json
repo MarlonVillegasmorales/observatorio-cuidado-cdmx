@@ -49,6 +49,10 @@
         "costo_anual": "13161898.17976208598830002392",
         "costo_por_ocupado": "112494.8562372827862247865292",
         "aporte_por_empresa": "91402.070692792263807639055",
+        "empresas_equilibrio": 24,
+        "empresas_adicionales": 0,
+        "diferencia_gasto": "-1462433.13108467622092222488",
+        "diferencia_aporte_empresas": "-1828041.413855845276152781100",
         "publico": {
           "aporte_publico": "14624331.31084676220922224880",
           "aporte_empresas": "0",
@@ -97,6 +101,10 @@
         "costo_anual": "14624331.31084676220922224880",
         "costo_por_ocupado": "147720.5182913814364567903919",
         "aporte_por_empresa": "91402.070692792263807639055",
+        "empresas_equilibrio": 40,
+        "empresas_adicionales": 0,
+        "diferencia_gasto": "0E-20",
+        "diferencia_aporte_empresas": "0E-21",
         "publico": {
           "aporte_publico": "14624331.31084676220922224880",
           "aporte_empresas": "0",
@@ -145,6 +153,10 @@
         "costo_anual": "16817981.00747377654060558612",
         "costo_por_ocupado": "205097.3293594362992756778795",
         "aporte_por_empresa": "91402.070692792263807639055",
+        "empresas_equilibrio": 64,
+        "empresas_adicionales": 44,
+        "diferencia_gasto": "2193649.69662701433138333732",
+        "diferencia_aporte_empresas": "1828041.413855845276152781100",
         "publico": {
           "aporte_publico": "14624331.31084676220922224880",
           "aporte_empresas": "0",

@@ -1,0 +1,145 @@
+{
+  "fecha_cotejo": "2026-12-01",
+  "metodo": "Cotejo del PDF original descargado, texto extraído y páginas 4 y 5 renderizadas para revisión visual. Se transcriben solo datos institucionales, sin nombres del personal.",
+  "fuente_url": "https://www.congresocdmx.gob.mx/media/documentos/526a065dea38ebc3ef31cee809413210963f632a.pdf",
+  "sha256_pdf": "27204568de69db3faadf7991f38820117eadf79667e27d435a7c352c6c9382fd",
+  "alcance": "Muestra intencional de cinco sedes de la red de Alcaldía en Iztapalapa, de una misma fuente histórica de 2020: tres con capacidad en otra fuente y dos sin capacidad. No es muestra representativa ni acreditación de servicio actual.",
+  "intentos_otros_origenes": [
+    {
+      "origen": "IMSS",
+      "resultado": "HTTP 200 con página HTML de error, no el PDF; no se usa como evidencia documental."
+    },
+    {
+      "origen": "DIF",
+      "resultado": "HTTP 503 en esta consulta; no se pudo cotejar. Esto no demuestra cierre de centros."
+    }
+  ],
+  "fichas": [
+    {
+      "id_sede": "S-2487743c53ad",
+      "nombre": "Apolocalco",
+      "nombre_en_fuente": "Apolocalco",
+      "domicilio": "Camino Real esquina Michoacán, Col. San Francisco Apolocalco, C.P. 09630",
+      "horario": "09:00–13:00",
+      "horario_extra": null,
+      "pagina_pdf": 4,
+      "fila_directorio": 2,
+      "periodo_dato": 2020,
+      "campos_cotejados": [
+        "nombre",
+        "domicilio",
+        "horario"
+      ],
+      "resultado": "Nombre, domicilio y horario coinciden con el documento histórico",
+      "nota": "Cotejo documental; sin llamada, visita ni confirmación de operación actual.",
+      "capacidad_cotejada": false,
+      "nota_capacidad": "La cifra incorporada proviene de otra fuente de 2023; no cotejada en esta revisión.",
+      "vacantes_cotejadas": false,
+      "nota_vacantes": "Sin cantidad de lugares libres con fecha de corte; no significa cero plazas.",
+      "edades_cotejadas": false,
+      "accesibilidad_cotejada": false,
+      "coordenadas_cotejadas": false
+    },
+    {
+      "id_sede": "S-ac2ea1d6c8ff",
+      "nombre": "Año Internacional de la Mujer",
+      "nombre_en_fuente": "Año Internacional de la Mujer",
+      "domicilio": "Avenida Juarez número 48, colonia Progresista, C.P. 09240",
+      "horario": "08:00–14:00",
+      "horario_extra": null,
+      "pagina_pdf": 4,
+      "fila_directorio": 1,
+      "periodo_dato": 2020,
+      "campos_cotejados": [
+        "nombre",
+        "domicilio",
+        "horario"
+      ],
+      "resultado": "Nombre, domicilio y horario coinciden con el documento histórico",
+      "nota": "Cotejo documental; sin llamada, visita ni confirmación de operación actual.",
+      "capacidad_cotejada": false,
+      "nota_capacidad": "La cifra incorporada proviene de otra fuente de 2023; no cotejada en esta revisión.",
+      "vacantes_cotejadas": false,
+      "nota_vacantes": "Sin cantidad de lugares libres con fecha de corte; no significa cero plazas.",
+      "edades_cotejadas": false,
+      "accesibilidad_cotejada": false,
+      "coordenadas_cotejadas": false
+    },
+    {
+      "id_sede": "S-7688a2592ba6",
+      "nombre": "Ignacio Zaragoza",
+      "nombre_en_fuente": "Ignacio Zaragoza",
+      "domicilio": "Reubicado en el Centro Social \"Lucrecia Toriz\" Radamés Gaxiola y Rodolfo Usigli, Col. Escuadrón 201",
+      "horario": "08:00–14:00",
+      "horario_extra": null,
+      "pagina_pdf": 4,
+      "fila_directorio": 6,
+      "periodo_dato": 2020,
+      "campos_cotejados": [
+        "nombre",
+        "domicilio",
+        "horario"
+      ],
+      "resultado": "Nombre, domicilio y horario coinciden con el documento histórico",
+      "nota": "Cotejo documental; sin llamada, visita ni confirmación de operación actual.",
+      "capacidad_cotejada": false,
+      "nota_capacidad": "Sin capacidad exacta incorporada; la fuente de horarios no la proporciona.",
+      "vacantes_cotejadas": false,
+      "nota_vacantes": "Sin cantidad de lugares libres con fecha de corte; no significa cero plazas.",
+      "edades_cotejadas": false,
+      "accesibilidad_cotejada": false,
+      "coordenadas_cotejadas": false
+    },
+    {
+      "id_sede": "S-5a7d07dd51c8",
+      "nombre": "La Norma",
+      "nombre_en_fuente": "La Norma",
+      "domicilio": "Calle Mina No. 70, Barrio de San Miguel, C. P. 09360",
+      "horario": "08:00–14:00",
+      "horario_extra": "14:30–17:30",
+      "pagina_pdf": 4,
+      "fila_directorio": 11,
+      "periodo_dato": 2020,
+      "campos_cotejados": [
+        "nombre",
+        "domicilio",
+        "horario",
+        "horario_extra"
+      ],
+      "resultado": "Nombre, domicilio y horario coinciden con el documento histórico",
+      "nota": "Cotejo documental; sin llamada, visita ni confirmación de operación actual.",
+      "capacidad_cotejada": false,
+      "nota_capacidad": "La cifra incorporada proviene de otra fuente de 2023; no cotejada en esta revisión.",
+      "vacantes_cotejadas": false,
+      "nota_vacantes": "Sin cantidad de lugares libres con fecha de corte; no significa cero plazas.",
+      "edades_cotejadas": false,
+      "accesibilidad_cotejada": false,
+      "coordenadas_cotejadas": false
+    },
+    {
+      "id_sede": "S-c402800fab17",
+      "nombre": "Yunuén",
+      "nombre_en_fuente": "Yunúen",
+      "domicilio": "Calle Leona Vicario, esquina Plateros, Col. Miguel de la Madrid, C.P. 09698",
+      "horario": "09:00–13:00",
+      "horario_extra": null,
+      "pagina_pdf": 5,
+      "fila_directorio": 30,
+      "periodo_dato": 2020,
+      "campos_cotejados": [
+        "nombre",
+        "domicilio",
+        "horario"
+      ],
+      "resultado": "Variación ortográfica de acento; domicilio y horario coinciden",
+      "nota": "La fuente escribe Yunúen y el directorio Yunuén. Se registra la variación sin renombrar la sede.",
+      "capacidad_cotejada": false,
+      "nota_capacidad": "Sin capacidad exacta incorporada; la fuente de horarios no la proporciona.",
+      "vacantes_cotejadas": false,
+      "nota_vacantes": "Sin cantidad de lugares libres con fecha de corte; no significa cero plazas.",
+      "edades_cotejadas": false,
+      "accesibilidad_cotejada": false,
+      "coordenadas_cotejadas": false
+    }
+  ]
+}

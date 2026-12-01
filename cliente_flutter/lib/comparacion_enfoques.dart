@@ -124,6 +124,17 @@ class _ComparacionEnfoquesState extends State<ComparacionEnfoques> {
           const Text(
             'La colaboración redistribuye quién paga. No demuestra menor costo ni ahorro observado.',
           ),
+          if (!widget.soloPublico)
+            ExpansionTile(
+              title: const Text(
+                '¿Qué provoca el faltante y cuántas empresas harían falta?',
+              ),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final k in ['gasto', 'empresas', 'umbral', 'limite'])
+                  Text(s['explicacion_financiera'][k]),
+              ],
+            ),
           ExpansionTile(
             title: const Text('Desglose, fuentes y supuestos'),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,

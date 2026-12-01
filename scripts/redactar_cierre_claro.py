@@ -94,7 +94,7 @@ En el escenario del aviso de privacidad, la orientación estaría a cargo de una
 
 ### Una comparación concreta de los dos enfoques
 
-La sección Proyecto de ambas aplicaciones compara el financiamiento del mismo servicio, con una capacidad de referencia de 117 lugares. La asociación que orientaría a las familias y las instituciones que financiarían un centro tienen papeles distintos.
+La sección Alianza de ambas aplicaciones compara el financiamiento del mismo servicio, con una capacidad de referencia de 117 lugares. La asociación que orientaría a las familias y las instituciones que financiarían un centro tienen papeles distintos.
 
 Para el caso central se propone financiar la operación con 100% público, o con 75% público y 25% repartido entre 40 empresas. La aportación anual fija aproximada de cada empresa sería {comparacion['escenarios'][1]['cifras']['aporte_por_empresa']}. Todos estos porcentajes y cantidades de empresas son supuestos; no hay presupuesto aprobado ni empresas comprometidas.
 

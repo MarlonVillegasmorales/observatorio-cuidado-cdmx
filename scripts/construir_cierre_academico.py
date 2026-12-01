@@ -267,6 +267,8 @@ Queda preparada la evidencia técnica y metodológica del prototipo. Si la rúbr
     (ROOT_DIR/'cliente_flutter/lib/costos_referencia.dart').write_text('// Generado por scripts.construir_cierre_academico; insumos y fuentes en data/analisis_cierre.\n'+f"const costoAnualCentroReferencia = {centavos(costos['costo_actualizado_centro'])};\nconst costoContratacionBmvReferencia = {costos['costo_contratacion_referencia']}.0;\n")
     from scripts.preparar_redisenio import preparar as preparar_redisenio
     preparar_redisenio()
+    from scripts.preparar_calidad import preparar as preparar_calidad
+    preparar_calidad()
     print('Cierre reconstruido: 3 hallazgos, ficha, costos y evaluación; docs/entrega/CIERRE_ACADEMICO.md')
 
 

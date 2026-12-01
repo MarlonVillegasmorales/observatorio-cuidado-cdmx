@@ -69,7 +69,7 @@ def validar_escenario(row: Mapping[str, Any]) -> None:
             raise ValueError(f"{name} debe estar entre 0 y 1")
 
 
-def simular_b2b(row: Mapping[str, Any]) -> dict[str, float | None]:
+def simular_b2b(row: Mapping[str, Any]) -> dict[str, Any]:
     """Calcula ahorro bruto por rotación y deja beneficio neto explícito."""
 
     validar_escenario(row)
@@ -91,12 +91,30 @@ def simular_b2b(row: Mapping[str, Any]) -> dict[str, float | None]:
     else:
         costo_intervencion = None
         beneficio_neto = None
+    # Umbrales condicionales: no predicen una reducción real de rotación.
+    bajas_equilibrio = None if costo_intervencion is None else costo_intervencion / costo_por_baja
+    if costo_intervencion is None:
+        reduccion_equilibrio = None
+        alcanzable = None
+    elif costo_intervencion == 0:
+        reduccion_equilibrio = 0.0
+        alcanzable = True
+    elif bajas == 0:
+        reduccion_equilibrio = None
+        alcanzable = False
+    else:
+        reduccion_equilibrio = 100 * costo_intervencion / (bajas * costo_por_baja)
+        alcanzable = reduccion_equilibrio <= 100
     return {
         "costo_total_rotacion": round(bajas * costo_por_baja, 2),
         "bajas_evitadas": round(evitadas, 2),
         "ahorro_bruto": round(ahorro, 2),
         "costo_intervencion": costo_intervencion,
         "beneficio_neto": None if beneficio_neto is None else round(beneficio_neto, 2),
+        "costo_por_baja": round(costo_por_baja, 2),
+        "bajas_equilibrio": bajas_equilibrio,
+        "reduccion_equilibrio_pct": reduccion_equilibrio,
+        "equilibrio_alcanzable": alcanzable,
     }
 
 

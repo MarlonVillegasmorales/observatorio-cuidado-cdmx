@@ -71,6 +71,10 @@ void main() {
       expect(barras.values[0], closeTo(16817981.01, .01));
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(find.textContaining('ESCENARIO_ADVERSO.csv'), findsOneWidget);
+      final explicacion=find.text('¿Qué provoca el faltante y cuántas empresas harían falta?');
+      await tester.ensureVisible(explicacion);await tester.tap(explicacion);await tester.pumpAndSettle();
+      expect(find.textContaining('al menos 64 empresas'),findsOneWidget);
+      expect(find.textContaining('Faltan 44'),findsOneWidget);
       await tester.ensureVisible(selector);
       await tester.tap(selector);
       await tester.pumpAndSettle();

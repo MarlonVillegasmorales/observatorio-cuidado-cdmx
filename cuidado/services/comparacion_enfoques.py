@@ -1,5 +1,5 @@
 """Sensibilidad financiera de un mismo servicio; no estima impactos ni demanda."""
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING
 import json
 
 from cuidado.config import ROOT_DIR
@@ -30,6 +30,13 @@ def comparar(ocupados, empresas, variacion_pct, *, costo_base=None, capacidad=No
     supuestos = cargar_supuestos()
     publico_mixto = base * Decimal(str(supuestos['porcentaje_publico_mixto'])) / 100
     aporte_empresa = base * Decimal(str(supuestos['porcentaje_empresarial_central'])) / 100 / Decimal(str(supuestos['empresas_centrales']))
+    necesidad_privada = max(costo-publico_mixto, Decimal(0))
+    # Normalizar únicamente el error de redondeo Decimal en fronteras enteras.
+    cociente = necesidad_privada / aporte_empresa
+    cercano = cociente.to_integral_value()
+    if abs(cociente-cercano) < Decimal('1e-20'):
+        cociente = cercano
+    empresas_equilibrio = int(cociente.to_integral_value(rounding=ROUND_CEILING))
 
     def balance(publico, privado):
         disponible = publico + privado
@@ -41,6 +48,10 @@ def comparar(ocupados, empresas, variacion_pct, *, costo_base=None, capacidad=No
                 ocupacion_pct=o/cap*100, costo_anual=costo,
                 costo_por_ocupado=costo/o if o else None,
                 aporte_por_empresa=aporte_empresa,
+                empresas_equilibrio=empresas_equilibrio,
+                empresas_adicionales=max(empresas_equilibrio-int(n), 0),
+                diferencia_gasto=costo-base,
+                diferencia_aporte_empresas=base*Decimal(str(supuestos['porcentaje_empresarial_central']))/100-aporte_empresa*n,
                 publico=balance(base, Decimal(0)),
                 mixto=balance(publico_mixto, aporte_empresa*n))
 

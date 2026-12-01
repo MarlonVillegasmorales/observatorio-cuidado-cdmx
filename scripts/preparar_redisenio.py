@@ -37,9 +37,16 @@ def preparar():
             else: frase='El financiamiento cubre el costo estimado bajo estos supuestos'
             presentacion[tipo]=dict(frase=frase,estado='Faltante' if falta>0 else 'Excedente teórico' if extra>0 else 'Balance',monto=f'${max(falta,extra)/1_000_000:,.2f} M/año')
         s['presentacion']=presentacion
+        v=s['valores'];gasto=Decimal(v['diferencia_gasto']);empresas=Decimal(v['diferencia_aporte_empresas'])
+        s['explicacion_financiera']={
+            'gasto':f"{'Aumento' if gasto>=0 else 'Disminución'} del gasto frente al caso central: ${abs(gasto)/1_000_000:,.2f} millones/año.",
+            'empresas':f"{'Menor' if empresas>=0 else 'Mayor'} aportación empresarial frente a 40 empresas: ${abs(empresas)/1_000_000:,.2f} millones/año.",
+            'umbral':f"Se necesitan al menos {v['empresas_equilibrio']} empresas con la aportación fija para cubrir el costo; este perfil considera {v['empresas']}. Faltan {v['empresas_adicionales']} para alcanzar ese umbral.",
+            'limite':'Es una descomposición aritmética con el mismo presupuesto público del caso central; no mide efectos causales ni demuestra voluntad de aportar. La ocupación cambia el costo por lugar ocupado, no el gasto fijo del servicio en este modelo.'
+        }
         s['costo_legible']=f"${Decimal(v['costo_anual'])/1_000_000:,.2f} M/año"
         s['aporte_legible']=f"${Decimal(v['aporte_por_empresa']):,.0f}/año"
-        buffer=io.StringIO(newline='');w=csv.DictWriter(buffer,fieldnames=list(filas[0]));w.writeheader();w.writerows([f for f in filas if f['escenario']==s['id']])
+        buffer=io.StringIO(newline='');w=csv.DictWriter(buffer,fieldnames=list(filas[0]),lineterminator="\n");w.writeheader();w.writerows([f for f in filas if f['escenario']==s['id']])
         nombre=f"ESCENARIO_{s['id'].upper()}.csv"
         for directorio in (ROOT_DIR/'cliente_flutter/web/entrega',ROOT_DIR/'docs/entrega'):
             (directorio/nombre).write_bytes(buffer.getvalue().encode('utf-8'))

@@ -25,6 +25,8 @@ Se conserva precisión completa en los cálculos y se redondea al presentar. Las
 
 Operación anual: $13,161,898.18 MXN. Costo anual por lugar ocupado: $112,494.86 MXN. Aportación fija aproximada por empresa: $91,402.07 MXN.
 
+Empresas mínimas para cubrir el costo con el aporte unitario y presupuesto público fijos: 24. Empresas adicionales frente a este perfil: 0. Es un umbral contable, no evidencia de participación.
+
 | Concepto anual | Público | Alianza público privada |
 | --- | --- | --- |
 | Aportación pública | $14,624,331.31 MXN | $10,968,248.48 MXN |
@@ -39,6 +41,8 @@ Operación anual: $13,161,898.18 MXN. Costo anual por lugar ocupado: $112,494.86
 
 Operación anual: $14,624,331.31 MXN. Costo anual por lugar ocupado: $147,720.52 MXN. Aportación fija aproximada por empresa: $91,402.07 MXN.
 
+Empresas mínimas para cubrir el costo con el aporte unitario y presupuesto público fijos: 40. Empresas adicionales frente a este perfil: 0. Es un umbral contable, no evidencia de participación.
+
 | Concepto anual | Público | Alianza público privada |
 | --- | --- | --- |
 | Aportación pública | $14,624,331.31 MXN | $10,968,248.48 MXN |
@@ -52,6 +56,8 @@ Operación anual: $14,624,331.31 MXN. Costo anual por lugar ocupado: $147,720.52
 82 de 117 lugares ocupados (70.1%). 20 empresas hipotéticas. Variación del gasto: +15%.
 
 Operación anual: $16,817,981.01 MXN. Costo anual por lugar ocupado: $205,097.33 MXN. Aportación fija aproximada por empresa: $91,402.07 MXN.
+
+Empresas mínimas para cubrir el costo con el aporte unitario y presupuesto público fijos: 64. Empresas adicionales frente a este perfil: 44. Es un umbral contable, no evidencia de participación.
 
 | Concepto anual | Público | Alianza público privada |
 | --- | --- | --- |
@@ -94,7 +100,7 @@ Este ejercicio usa cinco lugares ficticios. No es una simulación de demanda del
 
 ## Guion de exposición
 
-1. Abrir Proyecto y seleccionar Central: explicar fuente, costo común y reparto.
+1. Abrir Alianza y seleccionar Central: explicar fuente, costo común y reparto.
 2. Cambiar a Adverso: señalar los faltantes y la menor ocupación.
 3. Cambiar a Favorable: explicar que el excedente no es ahorro observado.
 4. Mostrar las solicitudes ficticias y abrir Probar búsqueda para ejecutar la herramienta.

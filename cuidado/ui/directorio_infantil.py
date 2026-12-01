@@ -31,6 +31,8 @@ def mostrar_directorio(grupos, clave):
         ("con_capacidad_exacta", "Con capacidad exacta publicada"),
     ]):
         columna.metric(etiqueta, resumen[campo])
+    from cuidado.ui.calidad_informacion import mostrar_calidad
+    mostrar_calidad(seleccion[0]['nombre'] if clave else None)
     mostrar_horario(resumen, seleccion[0]["nombre"] if clave else "Toda la CDMX")
     with st.expander("Lugares y disponibilidad"):
         st.write(f"{resumen['con_capacidad_exacta']} centros publicaron cuántas personas podían atender "

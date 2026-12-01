@@ -1,0 +1,20 @@
+{
+  "caso_publico": {
+    "institucion": "Alcaldía Iztapalapa / documento alojado por Congreso CDMX",
+    "sede": "Apolocalco",
+    "periodo": 2020,
+    "pagina_pdf": 4,
+    "fuente_url": "https://www.congresocdmx.gob.mx/media/documentos/526a065dea38ebc3ef31cee809413210963f632a.pdf",
+    "sha256_pdf": "27204568de69db3faadf7991f38820117eadf79667e27d435a7c352c6c9382fd"
+  },
+  "caso_privado": {
+    "institucion": "Grupo BMV",
+    "periodo": 2025,
+    "pagina_pdf": 198,
+    "pagina_informe": 198,
+    "hecho_cotejado": "El informe declara una Sala de Lactancia entre las instalaciones y beneficios adaptados a necesidades de las mujeres. No se infiere ahorro o reducción de rotación.",
+    "fuente_url": "https://www.bmv.com.mx/docs-pub/informeAnual/Informe%20Anual%20Integrado%20Grupo%20BMV_2025.pdf",
+    "sha256_pdf": "4c0f69bf8336850d230f92aa48b326ebcfb920ff871f5bfb334c5518c7612e99"
+  },
+  "limite": "Casos institucionales publicados, no participantes de una prueba de nuestra app; no reemplazan usabilidad o piloto real."
+}

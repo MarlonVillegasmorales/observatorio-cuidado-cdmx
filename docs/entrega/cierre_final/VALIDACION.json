@@ -1,0 +1,42 @@
+{
+  "alcance": "Mejoras económicas, calidad documental y recorrido técnico sin participantes. No sustituye usabilidad con personas ni piloto real.",
+  "base": "1a1f8d2",
+  "python": {
+    "tests": 77,
+    "fallos": 0
+  },
+  "flutter": {
+    "tests": 21,
+    "fallos": 0,
+    "analisis": "sin incidencias",
+    "build": "web release --no-pub --no-web-resources-cdn"
+  },
+  "recorridos_locales": {
+    "anchos": [
+      360,
+      1440
+    ],
+    "Streamlit": "Cinco tareas técnicas verificadas; se conservan resultados en CSV.",
+    "Flutter": "Escenarios, umbral de 64 empresas, CSV, privacidad, cobertura, comparación y calidad de Iztapalapa verificados en navegador."
+  },
+  "participantes": 0,
+  "casos_documentados": [
+    "Apolocalco: fuente de 2020, página 4 del PDF oficial",
+    "Grupo BMV: sala de lactancia reportada en informe 2025, página 198"
+  ],
+  "auditoria": "Cinco fichas de una misma fuente histórica; cotejo de nombre, domicilio y horario. No operación, capacidad actual, edades o vacantes.",
+  "publicacion": {
+    "Firebase": "Pendiente publicar esta revisión",
+    "Streamlit": "La actualización anterior fue comprobada por navegador al inicio; nueva revisión pendiente de publicar."
+  },
+  "sha256": {
+    "cuidado/services/simulador_b2b_b2g.py": "f330e8719cc8255e7ec9ee12ce960cd56b2f758d9bb9eff8fc7a3d1ea87ddbdc",
+    "cuidado/services/comparacion_enfoques.py": "71b722e5e504faf8450cfb7760610da23b64bb335786489791fc7886a169ef18",
+    "cuidado/services/calidad_directorio.py": "a4accce40c820f4cefa5c8122487b3f35080308c5443b120a1d853b4afb61be4",
+    "cliente_flutter/assets/data/redisenio.json": "1889f63cb4170be9a91568246ddb0c051b47b00ddf34407896999f03cd4526f6",
+    "cliente_flutter/assets/data/calidad_directorio.json": "7bc1b354a3256e2be796f0c1945416836558f1a62a4c620904c7a3783507b185",
+    "data/auditoria/cotejo_cinco_fichas.json": "b48381871cb8cf40efb56408543bb1e6827a10d5b28bed2748d09accde52d3a8",
+    "data/auditoria/casos_institucionales.json": "d8ab1e6c5eb219e51f238dc838c8c1a07e096543ef801acf743a1253f76b7da3",
+    "docs/entrega/cierre_final/RESULTADOS_RECORRIDO_TECNICO.csv": "dc26214c07515410d725748456f15b39fcaed75dbe5affbbe815daeb81457f6d"
+  }
+}

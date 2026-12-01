@@ -25,6 +25,12 @@ def mostrar_comparacion(solo_publico=False):
     valores=[float(Decimal(v['costo_anual'])/1_000_000),float(Decimal(v['publico']['financiamiento'])/1_000_000)]+([] if solo_publico else [float(Decimal(v['mixto']['financiamiento'])/1_000_000)])
     st.bar_chart(pd.DataFrame({'Millones de MXN/año':valores},index=etiquetas),horizontal=True)
     st.caption('Barras desde cero, escala común. La colaboración redistribuye quién paga; no demuestra menor costo ni ahorro observado.')
+    if not solo_publico:
+        with st.expander('¿Qué provoca el faltante y cuántas empresas harían falta?'):
+            st.write(s['explicacion_financiera']['gasto'])
+            st.write(s['explicacion_financiera']['empresas'])
+            st.write(s['explicacion_financiera']['umbral'])
+            st.caption(s['explicacion_financiera']['limite'])
     with st.expander('Desglose, fuentes y supuestos'):
         st.write('Operación anual del mismo servicio: '+c['costo_anual'])
         st.write('Costo anual por lugar ocupado: '+c['costo_por_ocupado'])
@@ -36,7 +42,7 @@ def mostrar_comparacion(solo_publico=False):
         st.write(d['fuente']);st.markdown(f"[Fuente original]({d['url_fuente']})")
         for k in ('justificacion','regla_costos','regla_financiamiento','precision'):st.write(d['supuestos'][k])
         st.warning(d['limites'])
-    st.download_button(f"Descargar escenario {s['nombre']} (CSV)",(ROOT_DIR/'docs/entrega'/s['csv']).read_bytes(),file_name=s['csv'],mime='text/csv',key=('csv_publico_' if solo_publico else 'csv_alianza_')+s['id'])
+    st.download_button(f"Descargar escenario {s['nombre']} (CSV)",(ROOT_DIR/'docs/entrega'/s['csv']).read_bytes(),file_name=s['csv'],mime='text/csv',key=('csv_publico_' if solo_publico else 'csv_alianza_')+s['id'],on_click='ignore')
 
 
 def mostrar_evaluacion():
