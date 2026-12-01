@@ -33,25 +33,29 @@
     "data/evaluacion_algoritmo/asignaciones.csv": "ece71db5822a5ad5796ae58e02b9aa601219dc2997143bbbeb9132920eb65808",
     "data/evaluacion_algoritmo/escenarios.csv": "66f5a9efc6a811039cb31e8f81164a5a4fc776762f26cc9e0150ca4a1d2052a6",
     "data/evaluacion_algoritmo/evaluacion.json": "ca9b7c32c4884849ef74fc37630e1586a7487313a6233b04ea2c586729b0c82a",
-    "docs/entrega/CIERRE_ACADEMICO.md": "105f6bcf181acf639b892e27c52abfcd2cd9eb4b44c3d31dae05b75de3342224",
-    "docs/entrega/CIERRE_ACADEMICO.pdf": "65455ee021e3fcdee129e74a26cc8b8e4376ac821b365aa78b1ce6304e9965c1",
+    "docs/entrega/CIERRE_ACADEMICO.md": "2a621240ec042bf06a97763fb4e0174d95374c583b0c40077aa10a31991f38f7",
+    "docs/entrega/CIERRE_ACADEMICO.pdf": "5aa62453a5f44b4fd107da48f960cafe485178170180f854d2c4825116c6fbae",
     "docs/entrega/EVALUACION_ALGORITMO.md": "06243bab34ca36e018db85fded9d50ff2243f61e3e1dcb9c78364b7ca7d4ee09",
     "docs/entrega/FICHA_PROGRAMA_SOCIAL.md": "3944c039ce4ca46bea365778a684a0ae993ec8a2be367977ed08e23016c1e3cb",
-    "docs/entrega/FIGURA_EVALUACION.png": "a046c7b49427f2235d2e34bf93463e68a4cfd0c0e18fb6a61d94ebf2501519bc",
+    "docs/entrega/FIGURA_EVALUACION.png": "1c8d7cfaa39285a96a27f46b270f45190308a4ba928355769860eda9f55f6375",
     "docs/entrega/HALLAZGOS_Y_DECISIONES.md": "7add4c645141465d0c826ce5c068818b206d758abdcef54498ee1c3f54116468",
     "docs/entrega/TRAZABILIDAD_COSTOS.md": "48ffbf8bc9904956ac305a3da587cd3a65fce900359d8a40c3f96f1720c8c267",
     "docs/entrega/validacion_pytest.xml": "0575301b935bb81d1171f14b0bf47255204373db24cba88530d31c103abff265",
-    "cliente_flutter/web/entrega/CIERRE_ACADEMICO.pdf": "65455ee021e3fcdee129e74a26cc8b8e4376ac821b365aa78b1ce6304e9965c1"
+    "cliente_flutter/web/entrega/CIERRE_ACADEMICO.pdf": "5aa62453a5f44b4fd107da48f960cafe485178170180f854d2c4825116c6fbae",
+    "docs/entrega/ANEXO_TECNICO.md": "5cd8d608a6e6ab6f880cc5aa302d55880c7d0faa30da3c2dcc152c846fc48a57",
+    "docs/entrega/ANEXO_TECNICO.pdf": "ffe860a96f2c457a53a01d18c29ea80707ca004e0498af19c3f78bc9bf69d24e",
+    "cliente_flutter/web/entrega/ANEXO_TECNICO.pdf": "ffe860a96f2c457a53a01d18c29ea80707ca004e0498af19c3f78bc9bf69d24e"
   },
   "fuentes_codigo_sha256": {
     "cuidado/domain/centros.py": "b387a7db03524b513a90110d7364378f2715412dc61155b59b892f6f06a165bc",
     "cuidado/services/evaluacion_matching.py": "c4284c560d992427796571127fa8c1b89d321e6e227c41e4c3f98db9dfc6e2c2",
     "cuidado/services/costos.py": "0a799415abf790e876994fc0d5feb98a772cd0b00a6979e90b26169ddfeb73dd",
     "scripts/evaluar_matching.py": "fc4b1b9193b8687dd41c38c97c2134bc3a5a13a9dd3cee8a01ee434250698759",
-    "scripts/construir_cierre_academico.py": "130d43b9a6fadec5322524a55779124528a873e81f7915cdcd5a951d46ba7fc1",
-    "scripts/generar_informe_cierre.py": "782a57a0b35e32d41b28167ba1b437f92e59c568264398a1abcc51be4bfd83bb"
+    "scripts/construir_cierre_academico.py": "ba27124e828fb21298c91765a84c41d731e7a36de12600037b7afe14f2632aad",
+    "scripts/generar_informe_cierre.py": "630b6e321694ffdd59cbdd5473dbcc07856cd9c29d997259f3bea5d38d8b5e3b",
+    "scripts/redactar_cierre_claro.py": "0fc7d289aff33d368fd451959782f5d29cc2ed54016fc2c954768dabf73fa9ea"
   },
-  "revision_visual": "PDF de 11 páginas: portada/hallazgos, tabla de escenarios y figura inspeccionados. Enlaces PDF comprobados con pdfinfo -url.",
+  "revision_visual": "Informe principal en lenguaje claro; fuentes explicadas y anexo especializado separado.",
   "publicacion_cierre": {
     "codigo": "987e83f",
     "firebase": {
@@ -67,5 +71,17 @@
       "estado": "La pantalla pública Proyecto todavía muestra la revisión anterior; se solicitó al propietario Reboot app para completar la sincronización."
     },
     "costos": "Alojamiento gratuito existente; no se vinculó facturación ni se crearon servicios de pago."
+  },
+  "revision_legibilidad": {
+    "informe_principal": "8 páginas, redacción sencilla y letra ampliada",
+    "anexo": "códigos, fórmulas y detalles de reproducción separados",
+    "comprobaciones": [
+      "Datos de análisis y resultados del algoritmo sin diferencias",
+      "Códigos P_0A4/LOC, hashes y jerga especializada fuera del PDF principal",
+      "PDF principal y copia web idénticos",
+      "2 pruebas de documentos aprobadas",
+      "Páginas y enlaces inspeccionados"
+    ],
+    "estado_publicacion": "pendiente de verificar el nuevo PDF público"
   }
 }

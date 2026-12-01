@@ -27,7 +27,7 @@ def texto(value):
     return re.sub(r'https://[^\s]+',enlace,value)
 
 
-def generar():
+def generar(nombre='CIERRE_ACADEMICO'):
     fonts=Path('/usr/share/fonts/truetype/dejavu')
     pdfmetrics.registerFont(TTFont('Cierre',str(fonts/'DejaVuSans.ttf')))
     pdfmetrics.registerFont(TTFont('CierreBold',str(fonts/'DejaVuSans-Bold.ttf')))
@@ -36,12 +36,14 @@ def generar():
     for name in ['Normal','Title','Heading1','Heading2','Heading3']:
         styles[name].fontName='Cierre' if name=='Normal' else 'CierreBold'
         styles[name].textColor=colors.HexColor('#172033')
-    styles['Normal'].fontSize=9
-    styles['Normal'].leading=13
-    styles['Normal'].spaceAfter=7
-    styles.add(ParagraphStyle('Celda',parent=styles['Normal'],fontSize=7,leading=10,spaceAfter=0,splitLongWords=True))
+    for name in ['Heading1','Heading2','Heading3']:
+        styles[name].keepWithNext=True
+    styles['Normal'].fontSize=10.5 if nombre=='CIERRE_ACADEMICO' else 9
+    styles['Normal'].leading=15.2 if nombre=='CIERRE_ACADEMICO' else 13
+    styles['Normal'].spaceAfter=8 if nombre=='CIERRE_ACADEMICO' else 7
+    styles.add(ParagraphStyle('Celda',parent=styles['Normal'],fontSize=8 if nombre=='CIERRE_ACADEMICO' else 7,leading=11.5 if nombre=='CIERRE_ACADEMICO' else 10,spaceAfter=0,splitLongWords=True))
     styles.add(ParagraphStyle('CeldaCompacta',parent=styles['Celda'],fontSize=6.5,leading=9))
-    lines=(ROOT/'docs/entrega/CIERRE_ACADEMICO.md').read_text(encoding='utf8').splitlines()
+    lines=(ROOT/f'docs/entrega/{nombre}.md').read_text(encoding='utf8').splitlines()
     story=[];i=0
     while i<len(lines):
         line=lines[i].strip()
@@ -76,14 +78,16 @@ def generar():
         canvas.setFont('Cierre',7)
         canvas.drawString(40,24,'Observatorio del Cuidado CDMX · Cierre académico · Prototipo 2026-2')
         canvas.drawRightString(A4[0]-40,24,str(doc.page))
-    output=ROOT/'docs/entrega/CIERRE_ACADEMICO.pdf'
+    output=ROOT/f'docs/entrega/{nombre}.pdf'
     SimpleDocTemplate(str(output),pagesize=A4,leftMargin=40,rightMargin=40,topMargin=40,bottomMargin=42,
-                      title='Cierre académico: hallazgos, programa, costos y evaluación',
+                      title='Anexo técnico del cierre académico' if nombre=='ANEXO_TECNICO' else 'Cierre académico: explicación del proyecto y sus resultados',
                       author='Equipo Observatorio de la Economía del Cuidado CDMX',invariant=True).build(story,onFirstPage=footer,onLaterPages=footer)
     print(output)
-    web = ROOT/'cliente_flutter/web/entrega/CIERRE_ACADEMICO.pdf'
+    web = ROOT/f'cliente_flutter/web/entrega/{nombre}.pdf'
     web.parent.mkdir(parents=True,exist_ok=True)
     web.write_bytes(output.read_bytes())
 
 
-if __name__=='__main__':generar()
+if __name__=='__main__':
+    generar()
+    generar('ANEXO_TECNICO')

@@ -183,20 +183,20 @@ Desde la raíz con Python 3.12: `.venv/bin/python -m scripts.evaluar_matching --
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     elegidos=['base','radio_0.15','horario_reducido','capacidad_2','capacidad_10','flexible_primero','restringida_primero']
-    etiquetas=['Base','Radio\n0.15 km','Horario\nreducido','Dos\ncupos','Diez\ncupos','Flexible\nprimero','Restringida\nprimero']
+    etiquetas=['Caso\ninicial','Distancia\n150 metros','Cierre\nanticipado','Dos\nlugares','Diez\nlugares','Primero quien\ntiene 2 opciones','Primero quien\ntiene 1 opción']
     por_nombre={m['caso']:m for m in metrics}
     selected=[por_nombre[n] for n in elegidos]
     fig, ax=plt.subplots(figsize=(8,4.2))
     xs=list(range(len(selected)))
     secuencial=[m['recomendadas']/m['solicitudes']*100 for m in selected]
     referencia=[m['maximo_asignable']/m['solicitudes']*100 for m in selected]
-    for shift,values,color,label in [(-.2,secuencial,'#6D28D9','Asignación secuencial'),(.2,referencia,'#0F766E','Máximo de referencia')]:
+    for shift,values,color,label in [(-.2,secuencial,'#6D28D9','Método actual'),(.2,referencia,'#0F766E','Referencia de comparación')]:
         bars=ax.bar([i+shift for i in xs],values,width=.38,color=color,label=label)
         for bar,value in zip(bars,values):
             ax.text(bar.get_x()+bar.get_width()/2,value+1,f'{value:.0f}%',ha='center',fontsize=8)
-    ax.set_xticks(xs,[label+f"\n(N={m['solicitudes']})" for label,m in zip(etiquetas,selected)],fontsize=8)
+    ax.set_xticks(xs,[label+f"\n({m['solicitudes']} ejemplos)" for label,m in zip(etiquetas,selected)],fontsize=8)
     ax.set_ylim(0,116);ax.set_ylabel('Solicitudes recomendadas (%)')
-    ax.set_title('Evaluación sintética: cobertura alcanzada y máximo asignable',fontsize=11)
+    ax.set_title('Recomendaciones obtenidas en ejemplos simulados',fontsize=11)
     ax.legend(loc='upper left',fontsize=8,frameon=False)
     ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
     fig.tight_layout();fig.savefig(OUT/'FIGURA_EVALUACION.png',dpi=160);plt.close(fig)
@@ -257,7 +257,9 @@ Las cuatro secciones siguientes corresponden a `HALLAZGOS_Y_DECISIONES.md`, `FIC
 Queda preparada la evidencia técnica y metodológica del prototipo. Si la rúbrica exige intervención con participantes o modelo avanzado validado en población real, esas condiciones continúan abiertas y deben acordarse con el docente; no se sustituyen con una web publicada o con estos escenarios. Antes de una operación real se requieren responsable efectivo, canales, centros y controles probados. La demostración académica sigue utilizando los servicios gratuitos existentes, sin facturación vinculada.
 '''
     pieces=[hallazgo_md,(OUT/'FICHA_PROGRAMA_SOCIAL.md').read_text(),cost_md,eval_md]
-    (OUT/'CIERRE_ACADEMICO.md').write_text(intro+'\n\n'.join(pieces)+final)
+    (OUT/'ANEXO_TECNICO.md').write_text((intro+'\n\n'.join(pieces)+final).replace('# Cierre académico del Observatorio de la Economía del Cuidado CDMX','# Anexo técnico del cierre académico',1))
+    from scripts.redactar_cierre_claro import redactar
+    redactar()
     (ROOT_DIR/'cliente_flutter/lib/costos_referencia.dart').write_text('// Generado por scripts.construir_cierre_academico; insumos y fuentes en data/analisis_cierre.\n'+f"const costoAnualCentroReferencia = {centavos(costos['costo_actualizado_centro'])};\nconst costoContratacionBmvReferencia = {costos['costo_contratacion_referencia']}.0;\n")
     print('Cierre reconstruido: 3 hallazgos, ficha, costos y evaluación; docs/entrega/CIERRE_ACADEMICO.md')
 

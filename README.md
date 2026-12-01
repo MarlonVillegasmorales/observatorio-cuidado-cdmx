@@ -32,7 +32,8 @@ arquitectura y las responsabilidades están en
 
 ## Entrega y publicación
 
-- [Cierre académico completo (PDF)](docs/entrega/CIERRE_ACADEMICO.pdf) y [fuentes editables](docs/entrega/CIERRE_ACADEMICO.md).
+- [Cierre académico en lenguaje claro (PDF)](docs/entrega/CIERRE_ACADEMICO.pdf) y [texto editable](docs/entrega/CIERRE_ACADEMICO.md).
+- [Anexo técnico separado (PDF)](docs/entrega/ANEXO_TECNICO.pdf): códigos, archivos, cálculos y métodos para una revisión especializada.
 - [Tres hallazgos y decisiones](docs/entrega/HALLAZGOS_Y_DECISIONES.md).
 - [Ficha del programa social propuesto](docs/entrega/FICHA_PROGRAMA_SOCIAL.md).
 - [Fuentes, páginas y reconstrucción de costos](docs/entrega/TRAZABILIDAD_COSTOS.md).
