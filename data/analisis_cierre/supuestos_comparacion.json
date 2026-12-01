@@ -1,0 +1,15 @@
+{
+  "version": "comparacion-enfoques-1",
+  "porcentaje_publico_mixto": 75,
+  "porcentaje_empresarial_central": 25,
+  "empresas_centrales": 40,
+  "escenarios": [
+    {"id": "favorable", "nombre": "Favorable", "ocupados": 117, "empresas": 60, "variacion_pct": -10},
+    {"id": "central", "nombre": "Central", "ocupados": 99, "empresas": 40, "variacion_pct": 0},
+    {"id": "adverso", "nombre": "Adverso", "ocupados": 82, "empresas": 20, "variacion_pct": 15}
+  ],
+  "justificacion": "Perfiles exploratorios elegidos por el equipo para tensionar ocupación, gastos y participación. No se calibraron con un piloto, cotizaciones de centros ni encuestas empresariales; no tienen probabilidades asignadas.",
+  "regla_costos": "Se mantiene el servicio y la plantilla teórica del centro tipo; el costo anual no disminuye automáticamente al bajar la ocupación. El costo por lugar ocupado cambia al repartir el gasto entre menos lugares ocupados.",
+  "regla_financiamiento": "Para comparar riesgos se fijan presupuestos hipotéticos al costo central: 100% público en la alternativa pública; 75% público y una aportación igual por empresa equivalente al 25% entre 40 empresas en la alianza. Se conserva esa aportación unitaria al variar el número de empresas. No hay presupuesto ni aportaciones comprometidos.",
+  "precision": "Se conserva precisión completa en los cálculos y se redondea al presentar. Las aportaciones por empresa son aproximadas; los centavos no expresan precisión presupuestaria de la fuente."
+}

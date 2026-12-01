@@ -1,0 +1,230 @@
+{
+  "titulo": "Demostración de los dos enfoques",
+  "pregunta": "¿Cómo se financiaría el mismo servicio infantil si cambia la ocupación, el gasto o la participación empresarial?",
+  "alcance": "Todos los escenarios son simulados. Se compara el financiamiento de un mismo centro tipo, con la misma capacidad y servicio. No son familias atendidas, centros disponibles ni presupuestos aprobados.",
+  "operador": "La asociación privada hipotética orientaría a las familias. Quién opera la orientación y quién financia un centro son decisiones distintas. No se demuestra una ventaja de operación privada sobre pública.",
+  "supuestos": {
+    "version": "comparacion-enfoques-1",
+    "porcentaje_publico_mixto": 75,
+    "porcentaje_empresarial_central": 25,
+    "empresas_centrales": 40,
+    "escenarios": [
+      {
+        "id": "favorable",
+        "nombre": "Favorable",
+        "ocupados": 117,
+        "empresas": 60,
+        "variacion_pct": -10
+      },
+      {
+        "id": "central",
+        "nombre": "Central",
+        "ocupados": 99,
+        "empresas": 40,
+        "variacion_pct": 0
+      },
+      {
+        "id": "adverso",
+        "nombre": "Adverso",
+        "ocupados": 82,
+        "empresas": 20,
+        "variacion_pct": 15
+      }
+    ],
+    "justificacion": "Perfiles exploratorios elegidos por el equipo para tensionar ocupación, gastos y participación. No se calibraron con un piloto, cotizaciones de centros ni encuestas empresariales; no tienen probabilidades asignadas.",
+    "regla_costos": "Se mantiene el servicio y la plantilla teórica del centro tipo; el costo anual no disminuye automáticamente al bajar la ocupación. El costo por lugar ocupado cambia al repartir el gasto entre menos lugares ocupados.",
+    "regla_financiamiento": "Para comparar riesgos se fijan presupuestos hipotéticos al costo central: 100% público en la alternativa pública; 75% público y una aportación igual por empresa equivalente al 25% entre 40 empresas en la alianza. Se conserva esa aportación unitaria al variar el número de empresas. No hay presupuesto ni aportaciones comprometidos.",
+    "precision": "Se conserva precisión completa en los cálculos y se redondea al presentar. Las aportaciones por empresa son aproximadas; los centavos no expresan precisión presupuestaria de la fuente."
+  },
+  "escenarios": [
+    {
+      "id": "favorable",
+      "nombre": "Favorable",
+      "valores": {
+        "ocupados": 117,
+        "empresas": 60,
+        "capacidad": 117,
+        "variacion_pct": "-10",
+        "ocupacion_pct": "100",
+        "costo_anual": "13161898.17976208598830002392",
+        "costo_por_ocupado": "112494.8562372827862247865292",
+        "aporte_por_empresa": "91402.070692792263807639055",
+        "publico": {
+          "aporte_publico": "14624331.31084676220922224880",
+          "aporte_empresas": "0",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "0",
+          "excedente": "1462433.13108467622092222488"
+        },
+        "mixto": {
+          "aporte_publico": "10968248.4831350716569166866",
+          "aporte_empresas": "5484124.241567535828458343300",
+          "financiamiento": "16452372.72470260748537502990",
+          "faltante": "0",
+          "excedente": "3290474.54494052149707500598"
+        }
+      },
+      "cifras": {
+        "costo_anual": "$13,161,898.18 MXN",
+        "costo_por_ocupado": "$112,494.86 MXN",
+        "aporte_por_empresa": "$91,402.07 MXN",
+        "publico": {
+          "aporte_publico": "$14,624,331.31 MXN",
+          "aporte_empresas": "$0.00 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$1,462,433.13 MXN"
+        },
+        "mixto": {
+          "aporte_publico": "$10,968,248.48 MXN",
+          "aporte_empresas": "$5,484,124.24 MXN",
+          "financiamiento": "$16,452,372.72 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$3,290,474.54 MXN"
+        }
+      },
+      "resumen": "117 de 117 lugares ocupados (100.0%). 60 empresas hipotéticas. Variación del gasto: -10%."
+    },
+    {
+      "id": "central",
+      "nombre": "Central",
+      "valores": {
+        "ocupados": 99,
+        "empresas": 40,
+        "capacidad": 117,
+        "variacion_pct": "0",
+        "ocupacion_pct": "84.61538461538461538461538462",
+        "costo_anual": "14624331.31084676220922224880",
+        "costo_por_ocupado": "147720.5182913814364567903919",
+        "aporte_por_empresa": "91402.070692792263807639055",
+        "publico": {
+          "aporte_publico": "14624331.31084676220922224880",
+          "aporte_empresas": "0",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "0E-20",
+          "excedente": "0E-20"
+        },
+        "mixto": {
+          "aporte_publico": "10968248.4831350716569166866",
+          "aporte_empresas": "3656082.827711690552305562200",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "0E-20",
+          "excedente": "0E-20"
+        }
+      },
+      "cifras": {
+        "costo_anual": "$14,624,331.31 MXN",
+        "costo_por_ocupado": "$147,720.52 MXN",
+        "aporte_por_empresa": "$91,402.07 MXN",
+        "publico": {
+          "aporte_publico": "$14,624,331.31 MXN",
+          "aporte_empresas": "$0.00 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$0.00 MXN"
+        },
+        "mixto": {
+          "aporte_publico": "$10,968,248.48 MXN",
+          "aporte_empresas": "$3,656,082.83 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$0.00 MXN"
+        }
+      },
+      "resumen": "99 de 117 lugares ocupados (84.6%). 40 empresas hipotéticas. Variación del gasto: +0%."
+    },
+    {
+      "id": "adverso",
+      "nombre": "Adverso",
+      "valores": {
+        "ocupados": 82,
+        "empresas": 20,
+        "capacidad": 117,
+        "variacion_pct": "15",
+        "ocupacion_pct": "70.08547008547008547008547009",
+        "costo_anual": "16817981.00747377654060558612",
+        "costo_por_ocupado": "205097.3293594362992756778795",
+        "aporte_por_empresa": "91402.070692792263807639055",
+        "publico": {
+          "aporte_publico": "14624331.31084676220922224880",
+          "aporte_empresas": "0",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "2193649.69662701433138333732",
+          "excedente": "0"
+        },
+        "mixto": {
+          "aporte_publico": "10968248.4831350716569166866",
+          "aporte_empresas": "1828041.413855845276152781100",
+          "financiamiento": "12796289.89699091693306946770",
+          "faltante": "4021691.11048285960753611842",
+          "excedente": "0"
+        }
+      },
+      "cifras": {
+        "costo_anual": "$16,817,981.01 MXN",
+        "costo_por_ocupado": "$205,097.33 MXN",
+        "aporte_por_empresa": "$91,402.07 MXN",
+        "publico": {
+          "aporte_publico": "$14,624,331.31 MXN",
+          "aporte_empresas": "$0.00 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$2,193,649.70 MXN",
+          "excedente": "$0.00 MXN"
+        },
+        "mixto": {
+          "aporte_publico": "$10,968,248.48 MXN",
+          "aporte_empresas": "$1,828,041.41 MXN",
+          "financiamiento": "$12,796,289.90 MXN",
+          "faltante": "$4,021,691.11 MXN",
+          "excedente": "$0.00 MXN"
+        }
+      },
+      "resumen": "82 de 117 lugares ocupados (70.1%). 20 empresas hipotéticas. Variación del gasto: +15%."
+    }
+  ],
+  "fuente": "Evalúa CDMX: propuesta de 41 centros, 562.58 millones de pesos de operación anual a precios de 2024 y centro tipo de 117 lugares. Página 144 del informe (146 del visor). Se actualiza con INPC de INEGI: diciembre 2024 = 137.949; octubre 2026 = 147.026. Tomar diciembre como base es una convención del ejercicio.",
+  "url_fuente": "https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf",
+  "conclusion": "La colaboración redistribuye quién paga; no reduce por sí misma el costo del servicio. Si se retiran empresas o aumentan los gastos, aparece una necesidad adicional de financiamiento. Un excedente es un saldo del escenario, no ahorro observado ni autorización para gastarlo.",
+  "limites": "No incluye construcción, terreno, remodelación ni una valoración de adaptaciones o atención especializada. No estima demanda, tiempo liberado, empleos retenidos, recaudación adicional o beneficios causales. Los cambios simultáneos de los tres perfiles no permiten atribuir un resultado a un solo factor.",
+  "decisiones": [
+    "Enfoque público: estudiar cobertura territorial y revisar suficiencia y continuidad del presupuesto antes de abrir lugares.",
+    "Alianza: confirmar aportaciones y prever retiros de empresas antes de comprometer atención; la aportación no debe definir por sí misma quién tiene acceso.",
+    "En ambos: confirmar edades, horarios, accesibilidad y apoyos con cada centro. No pedir diagnósticos en esta demostración."
+  ],
+  "busqueda": {
+    "resumen": "En el caso sintético inicial, 5 de 11 solicitudes reciben recomendación con 5 lugares ficticios.",
+    "ejemplos": [
+      {
+        "solicitud": "demo-00",
+        "explicacion": "Recibe recomendación: cumple las reglas y queda capacidad."
+      },
+      {
+        "solicitud": "demo-horario",
+        "explicacion": "Sin recomendación: el horario no coincide."
+      },
+      {
+        "solicitud": "demo-05",
+        "explicacion": "Sin recomendación: no queda capacidad compatible."
+      }
+    ],
+    "orden": "Al cambiar el orden de entrada, cambió el conjunto elegido en 99 de 100 pruebas; se mantuvieron cinco recomendaciones. Esto exige discutir prioridades antes de una operación real.",
+    "limite": "Este ejercicio usa cinco lugares ficticios. No es una simulación de demanda del centro financiero de 117 lugares ni se utiliza para estimar su ocupación."
+  },
+  "indicadores": [
+    {
+      "enfoque": "Público",
+      "demostrado": "Comparación territorial, costo de referencia y sensibilidad del presupuesto.",
+      "pendiente": "Acceso efectivo, continuidad del servicio y tiempo liberado; requieren piloto y seguimiento."
+    },
+    {
+      "enfoque": "Empresarial",
+      "demostrado": "Aportación necesaria y exposición al retiro de participantes.",
+      "pendiente": "Disposición a pagar, permanencia de empresas y ahorro laboral; requieren evidencia propia."
+    }
+  ],
+  "sha256_insumos": {
+    "data/analisis_cierre/supuestos_comparacion.json": "10fb66837d28654a46ae8e71b87d6b5221a7fbb4d218c9b9c8f21cbf0ab6bfa4",
+    "data/analisis_cierre/insumos_costos.json": "e68d67c41aeeee5dcae8e87f02823379350fb53a9d51dedc0e6e5382d6b33e9c",
+    "data/evaluacion_algoritmo/evaluacion.json": "ca9b7c32c4884849ef74fc37630e1586a7487313a6233b04ea2c586729b0c82a"
+  }
+}

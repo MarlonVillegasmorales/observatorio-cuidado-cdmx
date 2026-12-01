@@ -21,6 +21,7 @@ def redactar():
     pesos=lambda x:f"${Decimal(x):,.2f}"
     from scripts.preparar_contexto_cuidados import preparar
     contexto = preparar()['discapacidad']
+    comparacion=json.loads((ROOT_DIR/'cliente_flutter/assets/data/comparacion_enfoques.json').read_text())
     texto=f'''# Observatorio de la Economía del Cuidado en la Ciudad de México
 
 ## Informe de cierre académico
@@ -90,6 +91,20 @@ El enfoque público utiliza los datos para examinar diferencias entre territorio
 La colaboración es una propuesta. No se presentan acuerdos firmados, recursos públicos asignados ni empresas comprometidas. La aportación de una empresa tampoco daría, por sí sola, derecho a decidir quién recibe atención.
 
 En el escenario del aviso de privacidad, la orientación estaría a cargo de una asociación privada hipotética. Eso es distinto de administrar un centro o recibir fondos del gobierno. Cada institución que llegue a participar tendría que definir sus responsabilidades y las reglas de protección de datos que le correspondan.
+
+### Una comparación concreta de los dos enfoques
+
+La sección Proyecto de ambas aplicaciones compara el financiamiento del mismo servicio, con una capacidad de referencia de 117 lugares. La asociación que orientaría a las familias y las instituciones que financiarían un centro tienen papeles distintos.
+
+Para el caso central se propone financiar la operación con 100% público, o con 75% público y 25% repartido entre 40 empresas. La aportación anual fija aproximada de cada empresa sería {comparacion['escenarios'][1]['cifras']['aporte_por_empresa']}. Todos estos porcentajes y cantidades de empresas son supuestos; no hay presupuesto aprobado ni empresas comprometidas.
+
+Se prepararon tres perfiles: favorable, central y adverso. Cambian ocupación, gasto y cantidad de empresas; los presupuestos públicos y la aportación por empresa permanecen fijos al nivel del caso central. Se informa cuánto dinero faltaría o sobraría, sin convertirlo en plazas o ahorros reales. Los perfiles no tienen probabilidades asignadas y no permiten aislar la causa de un cambio porque modifican varios factores a la vez.
+
+**Conclusión:** {comparacion['conclusion']}
+
+La ficha separada incluye las cifras de los tres perfiles, los supuestos, un guion de exposición y ejemplos de las solicitudes ficticias del algoritmo. Los cinco lugares de ese ejercicio de búsqueda no son una estimación de ocupación del centro financiero de 117 lugares.
+
+Ficha: https://proyecto-cuidado-21dcb.web.app/entrega/DEMOSTRACION_ENFOQUES.pdf
 
 ## 3. Programa social propuesto: orientación informada en Iztapalapa
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'oferta_infantil.dart';
 import 'contexto_cuidados.dart';
+import 'comparacion_enfoques.dart';
 import 'privacidad.dart';
 import 'propuesta_publica.dart';
 import 'alianza_publico_privada.dart';
@@ -374,6 +375,8 @@ class HomeScreen extends StatelessWidget {
             }),
             const SizedBox(height: 16),
             const ContextoCuidados(),
+            TextButton.icon(onPressed: () => onNavigate(5),
+              icon: const Icon(Icons.balance), label: const Text('Comparar los dos enfoques')),
           ],
         ),
       );
@@ -1395,6 +1398,8 @@ class ProjectScreen extends StatelessWidget {
           const SizedBox(height: 16),
           const ContextoCuidados(hallazgos: true),
           const SizedBox(height: 16),
+          const ComparacionEnfoques(),
+          const SizedBox(height: 24),
           const Text('Cierre académico', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
           const Text('Hallazgos y decisiones, ficha del programa propuesto, fuentes y fórmulas de costos y evaluación sintética del algoritmo.'),
           const SizedBox(height: 8),

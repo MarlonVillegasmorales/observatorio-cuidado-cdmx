@@ -14,6 +14,7 @@ from cuidado.services.simulador_b2b_b2g import (
 )
 from cuidado.ui.estilos import aplicar_estilos
 from cuidado.ui.contexto_cuidados import mostrar_discapacidad, mostrar_hallazgos
+from cuidado.ui.comparacion_enfoques import mostrar_comparacion
 
 @st.cache_data(show_spinner='Cargando datos preparados...')
 def evidencia():
@@ -198,6 +199,9 @@ def _render_inicio() -> None:
                 _ir_a(destino)
                 st.rerun()
 
+    if st.button('Comparar los dos enfoques', key='inicio_enfoques'):
+        _ir_a('Proyecto')
+        st.rerun()
     mostrar_discapacidad()
 
 def _render_navegacion(pagina: str) -> None:
@@ -577,6 +581,7 @@ def _render_proyecto():
         with columna:
             st.markdown(f'<div class="info-card"><h3>{titulo}</h3><p>{texto}</p></div>', unsafe_allow_html=True)
     mostrar_hallazgos()
+    mostrar_comparacion()
     st.subheader("Fuentes y metodología")
     st.markdown(
         '<div class="section-card"><p>El observatorio conserva las fuentes tabulares y cartográficas del repositorio. '

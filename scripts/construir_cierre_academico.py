@@ -258,7 +258,9 @@ Queda preparada la evidencia técnica y metodológica del prototipo. Si la rúbr
 '''
     contexto=json.loads((DATA/'contexto_discapacidad.json').read_text())
     contexto_md='\n# Contexto separado: discapacidad y cuidados\n\n'+contexto['dato']+'\n\n'+contexto['limite']+'\n\n'+contexto['fuente']+'\n'+contexto['url']+'\n\nMétodo: '+contexto['metodo']+'\nSHA-256 del PDF cotejado: '+contexto['sha256_pdf']+'\n'
-    pieces=[contexto_md,hallazgo_md,(OUT/'FICHA_PROGRAMA_SOCIAL.md').read_text(),cost_md,eval_md]
+    from scripts.preparar_comparacion_enfoques import preparar as preparar_comparacion
+    preparar_comparacion()
+    pieces=[contexto_md,hallazgo_md,(OUT/'FICHA_PROGRAMA_SOCIAL.md').read_text(),cost_md,eval_md,(OUT/'DEMOSTRACION_ENFOQUES.md').read_text()]
     (OUT/'ANEXO_TECNICO.md').write_text((intro+'\n\n'.join(pieces)+final).replace('# Cierre académico del Observatorio de la Economía del Cuidado CDMX','# Anexo técnico del cierre académico',1))
     from scripts.redactar_cierre_claro import redactar
     redactar()
