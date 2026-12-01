@@ -26,8 +26,17 @@
   ],
   "auditoria": "Cinco fichas de una misma fuente histórica; cotejo de nombre, domicilio y horario. No operación, capacidad actual, edades o vacantes.",
   "publicacion": {
-    "Firebase": "Pendiente publicar esta revisión",
-    "Streamlit": "La actualización anterior fue comprobada por navegador al inicio; nueva revisión pendiente de publicar."
+    "Firebase": {
+      "estado": "Bloqueada: la CLI rechazó las credenciales",
+      "mensaje": "Your credentials are no longer valid. Please run firebase login --reauth",
+      "accion": "Se solicitó renovar sesión con el script existente. No se publicó esta revisión; se conserva la última versión pública.",
+      "comprobacion": "El recurso calidad_directorio.json devolvió HTML de fallback, por lo que la revisión nueva no está alojada."
+    },
+    "Streamlit": {
+      "estado": "Actualización parcial comprobada",
+      "observado": "Pasaron T1 y T2 públicas a 360 px: auditoría y cobertura. T3 quedó pendiente: no aparece la explicación nueva de umbral de empresas. Una sesión nueva en Alianza confirmó la ausencia.",
+      "accion": "Se solicitó Reboot app desde la administración del propietario para recargar la revisión completa. No se afirma validación pública de T3–T5."
+    }
   },
   "sha256": {
     "cuidado/services/simulador_b2b_b2g.py": "f330e8719cc8255e7ec9ee12ce960cd56b2f758d9bb9eff8fc7a3d1ea87ddbdc",
@@ -37,6 +46,9 @@
     "cliente_flutter/assets/data/calidad_directorio.json": "7bc1b354a3256e2be796f0c1945416836558f1a62a4c620904c7a3783507b185",
     "data/auditoria/cotejo_cinco_fichas.json": "b48381871cb8cf40efb56408543bb1e6827a10d5b28bed2748d09accde52d3a8",
     "data/auditoria/casos_institucionales.json": "d8ab1e6c5eb219e51f238dc838c8c1a07e096543ef801acf743a1253f76b7da3",
-    "docs/entrega/cierre_final/RESULTADOS_RECORRIDO_TECNICO.csv": "dc26214c07515410d725748456f15b39fcaed75dbe5affbbe815daeb81457f6d"
-  }
+    "docs/entrega/cierre_final/RESULTADOS_RECORRIDO_TECNICO.csv": "3e30685a0fd0f0fe4ab7a998a2bca26c0a80b640d6952127a95594025956c290"
+  },
+  "codigo": "2ee217c",
+  "rama_trabajo": "work",
+  "rama_remota": "main"
 }

@@ -24,3 +24,12 @@ Se corrigió una agrupación de semántica en la tarjeta Flutter del directorio 
 - VALIDACION.json: estado de publicación separado por destino, pruebas y huellas de archivos.
 
 Los documentos académicos, los originales de privacidad, el mapa, los simuladores existentes y el motor de recomendaciones se conservan. No se incorporaron registros de familias, diagnósticos ni nuevos servicios de pago.
+
+## Estado de publicación comprobado después de enviar el código
+
+Código de funciones: `2ee217c`, rama de trabajo `work`, enviado a `main`.
+
+- Firebase: la CLI rechazó credenciales y solicita `login --reauth`. Esta revisión no fue publicada. La URL del nuevo JSON de calidad devuelve el HTML de fallback; no se confunde un HTTP 200 con la presencia del archivo. Se solicitó renovar la sesión mediante el script existente.
+- Streamlit: la web pública ya muestra calidad/auditoría y cobertura; esas tareas pasaron a 360 px. Alianza no incluye todavía el apartado nuevo de umbral de empresas, incluso en sesión nueva. Se solicitó reinicio desde la cuenta administradora para terminar la actualización. Los recorridos locales completos a ambos anchos sí están registrados.
+
+La publicación de funciones nuevas queda pendiente de esas dos acciones del propietario. No se vuelven a solicitar participantes: la alternativa acordada fue el recorrido técnico con casos institucionales publicados, con sus límites explícitos.
