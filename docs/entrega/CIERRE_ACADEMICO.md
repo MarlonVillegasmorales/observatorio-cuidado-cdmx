@@ -46,6 +46,20 @@ En ninguna de esas sedes se incorporó una cifra de lugares libres acompañada p
 
 **Fuente:** revisión de las fichas y fuentes institucionales incorporadas al directorio del proyecto. El anexo conserva los archivos utilizados y los conteos para revisarlos.
 
+### Discapacidad y cuidados: contexto que también debemos reconocer
+
+En CDMX, en 2019, se estimaron 296,203 personas de 12 años o más que cuidaban, en su propio hogar, a personas dependientes por discapacidad, según la definición de la fuente. De ellas, 209,335 eran mujeres y adolescentes: el 70.7%.
+
+Es un dato histórico de toda la CDMX sobre quienes cuidan; no cuenta personas con discapacidad ni permite estimar la situación de Iztapalapa. Incluye adolescentes de 12 a 17 años. No toda persona con discapacidad requiere cuidados; también puede cuidar a otras personas.
+
+**Fuente y año:** Evalúa CDMX, análisis de la Encuesta Nacional sobre Uso del Tiempo (ENUT) 2019 del INEGI. Tabla de personas que cuidan en su hogar: página 77 del informe, página 79 del visor del PDF. La cifra es una estimación publicada por Evalúa con base en la encuesta de INEGI; el proyecto cotejó la tabla, sin recalcular microdatos. https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf
+
+**Decisión de alcance:** Reconocer a las personas cuidadoras y evitar exclusiones por discapacidad en la orientación propuesta. El alcance continúa en cuidado infantil de 0 a 5 años en Iztapalapa. No se ofrece atención especializada ni se afirma que el directorio la proporcione.
+
+**Orientación práctica:** Antes de acudir a un centro, confirma directamente las edades atendidas, acceso sin escalones, baños, apoyos de comunicación y personal disponible para los apoyos necesarios. El directorio no acredita accesibilidad, atención especializada ni admisión. No envíes diagnósticos o expedientes de salud al observatorio.
+
+Este contexto se presenta por separado de los tres hallazgos infantiles. No se usa para repartir cifras por alcaldía, calcular lugares faltantes ni aplicar costos infantiles a atención especializada. Una ampliación futura necesitaría fuentes locales, colaboración con personas con discapacidad y revisión de accesibilidad y apoyos de cada servicio.
+
 ## 2. Cómo se relacionan el enfoque público y el privado
 
 El enfoque público utiliza los datos para examinar diferencias entre territorios y discutir opciones de atención. El enfoque empresarial explora cómo podrían participar empresas en el financiamiento y qué costos tendrían que estudiar.

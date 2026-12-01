@@ -62,6 +62,7 @@ flutter:
     - assets/data/directorio_infantil.json
     - assets/privacidad/
     - assets/portada.webp
+    - assets/data/contexto_cuidados.json
     - assets/data/alcaldias.json
     - assets/data/alcaldias.geojson
 

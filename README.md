@@ -87,3 +87,7 @@ Conserva el historial y los créditos del repositorio original
 [KarlaKsanova/ECONOMIA-DEL-CUIDADO](https://github.com/KarlaKsanova/ECONOMIA-DEL-CUIDADO),
 documentado como `upstream`. Marlon administra el repositorio activo; la publicación
 existente y sus comprobaciones están registradas en la evidencia de privacidad.
+
+### Discapacidad y cuidados
+
+Inicio muestra un contexto histórico de CDMX (ENUT 2019, análisis de Evalúa), separado de los indicadores infantiles. Proyecto muestra tres hallazgos y decisiones. Ambas apps leen `cliente_flutter/assets/data/contexto_cuidados.json`, generado con `.venv/bin/python -m scripts.preparar_contexto_cuidados`. Fuente cotejada y alcance en `data/analisis_cierre/contexto_discapacidad.json`. No se recopilan diagnósticos ni se certifica accesibilidad de centros; el enfoque infantil en Iztapalapa se conserva.

@@ -81,3 +81,9 @@ Para una evaluación futura: predefinir preguntas, instrumentos, finalidad y min
 Riesgos: datos desactualizados, confundir recomendaciones con reservas, exclusión por afiliación empresarial, asignación dependiente del orden, reidentificación por cruces, interrupción del alojamiento y falta de sostenibilidad. Mitigaciones propuestas: fechas y advertencias visibles, acceso no condicionado al empleador, revisión del algoritmo, minimización, canal institucional y plan de actualización.
 
 **Continuar a operación solo si** existe responsable y contacto efectivos, inventario consistente, revisión de fuentes, controles probados y criterios de acceso acordados. **Detener o corregir** ante exposición de datos, disponibilidad no acreditada presentada como real o ausencia de autorización. El equipo no declara cumplimiento jurídico completo, participantes, convenios, centros operativos ni impacto que no ha medido.
+
+## Inclusión y apoyos
+
+La orientación propuesta no debe excluir por discapacidad. Conserva su alcance infantil de 0 a 5 años en Iztapalapa; no ofrece un servicio especializado para otras edades. Antes de orientar habría que confirmar con cada centro las edades, accesibilidad y apoyos disponibles, sin prometer admisión o atención que no esté verificada. No se recaban diagnósticos ni expedientes médicos en esta demostración. Las personas con discapacidad pueden requerir apoyos distintos y también ser cuidadoras; no se presupone dependencia.
+
+La estimación de costos infantiles no incorpora una valoración de adaptaciones o atención especializada. Una ampliación requeriría un diseño y presupuesto propios, con participación de personas con discapacidad.

@@ -14,6 +14,20 @@ La publicación y pruebas de software no sustituyen un piloto real, usabilidad c
 
 Las cuatro secciones siguientes corresponden a `HALLAZGOS_Y_DECISIONES.md`, `FICHA_PROGRAMA_SOCIAL.md`, `TRAZABILIDAD_COSTOS.md` y `EVALUACION_ALGORITMO.md`. Los JSON/CSV se conservan en `data/analisis_cierre` y `data/evaluacion_algoritmo`. Desde la raíz: `.venv/bin/python -m scripts.construir_cierre_academico`. Para el PDF: `python scripts/generar_informe_cierre.py` con ReportLab 4.4.9 y fuentes DejaVu disponibles.
 
+
+# Contexto separado: discapacidad y cuidados
+
+En CDMX, en 2019, se estimaron 296,203 personas de 12 años o más que cuidaban, en su propio hogar, a personas dependientes por discapacidad, según la definición de la fuente. De ellas, 209,335 eran mujeres y adolescentes: el 70.7%.
+
+Es un dato histórico de toda la CDMX sobre quienes cuidan; no cuenta personas con discapacidad ni permite estimar la situación de Iztapalapa. Incluye adolescentes de 12 a 17 años. No toda persona con discapacidad requiere cuidados; también puede cuidar a otras personas.
+
+Evalúa CDMX, análisis de la Encuesta Nacional sobre Uso del Tiempo (ENUT) 2019 del INEGI. Tabla de personas que cuidan en su hogar: página 77 del informe, página 79 del visor del PDF.
+https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf
+
+Método: Transcripción cotejada de los totales publicados por Evalúa; no es una estimación propia con microdatos. No se suman cuidadores de otros hogares porque pueden coincidir con estos.
+SHA-256 del PDF cotejado: b4b4f4ac1b14d3104533f12378dc35c3fb4906650b7210aa166fa1df45c62441
+
+
 # Tres hallazgos y decisiones asociadas
 
 Son dos análisis territoriales y una auditoría de información. Ninguno acredita impacto causal o participación real.
@@ -150,6 +164,12 @@ Para una evaluación futura: predefinir preguntas, instrumentos, finalidad y min
 Riesgos: datos desactualizados, confundir recomendaciones con reservas, exclusión por afiliación empresarial, asignación dependiente del orden, reidentificación por cruces, interrupción del alojamiento y falta de sostenibilidad. Mitigaciones propuestas: fechas y advertencias visibles, acceso no condicionado al empleador, revisión del algoritmo, minimización, canal institucional y plan de actualización.
 
 **Continuar a operación solo si** existe responsable y contacto efectivos, inventario consistente, revisión de fuentes, controles probados y criterios de acceso acordados. **Detener o corregir** ante exposición de datos, disponibilidad no acreditada presentada como real o ausencia de autorización. El equipo no declara cumplimiento jurídico completo, participantes, convenios, centros operativos ni impacto que no ha medido.
+
+## Inclusión y apoyos
+
+La orientación propuesta no debe excluir por discapacidad. Conserva su alcance infantil de 0 a 5 años en Iztapalapa; no ofrece un servicio especializado para otras edades. Antes de orientar habría que confirmar con cada centro las edades, accesibilidad y apoyos disponibles, sin prometer admisión o atención que no esté verificada. No se recaban diagnósticos ni expedientes médicos en esta demostración. Las personas con discapacidad pueden requerir apoyos distintos y también ser cuidadoras; no se presupone dependencia.
+
+La estimación de costos infantiles no incorpora una valoración de adaptaciones o atención especializada. Una ampliación requeriría un diseño y presupuesto propios, con participación de personas con discapacidad.
 
 
 # Trazabilidad de costos y escenarios de participación

@@ -13,6 +13,7 @@ from cuidado.services.simulador_b2b_b2g import (
     simular_b2g,
 )
 from cuidado.ui.estilos import aplicar_estilos
+from cuidado.ui.contexto_cuidados import mostrar_discapacidad, mostrar_hallazgos
 
 @st.cache_data(show_spinner='Cargando datos preparados...')
 def evidencia():
@@ -197,6 +198,7 @@ def _render_inicio() -> None:
                 _ir_a(destino)
                 st.rerun()
 
+    mostrar_discapacidad()
 
 def _render_navegacion(pagina: str) -> None:
     if pagina not in TAREAS:
@@ -574,6 +576,7 @@ def _render_proyecto():
     for columna, (titulo, texto) in zip(columnas, bloques):
         with columna:
             st.markdown(f'<div class="info-card"><h3>{titulo}</h3><p>{texto}</p></div>', unsafe_allow_html=True)
+    mostrar_hallazgos()
     st.subheader("Fuentes y metodología")
     st.markdown(
         '<div class="section-card"><p>El observatorio conserva las fuentes tabulares y cartográficas del repositorio. '

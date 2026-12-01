@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'oferta_infantil.dart';
+import 'contexto_cuidados.dart';
 import 'privacidad.dart';
 import 'propuesta_publica.dart';
 import 'alianza_publico_privada.dart';
@@ -371,6 +372,8 @@ class HomeScreen extends StatelessWidget {
                 ][index],
               );
             }),
+            const SizedBox(height: 16),
+            const ContextoCuidados(),
           ],
         ),
       );
@@ -1389,6 +1392,8 @@ class ProjectScreen extends StatelessWidget {
           const _Card(child: Text('Fuentes y metodología', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: _ink))),
           const SizedBox(height: 8),
           const _Card(child: Text('Se conservan fuentes tabulares y cartográficas con sus periodos y límites. El modo gratuito abre búsqueda y simuladores en Streamlit. La API opcional se conserva para una URL explícita; los indicadores territoriales se consultan con datos preparados.', style: TextStyle(color: _muted, height: 1.45))),
+          const SizedBox(height: 16),
+          const ContextoCuidados(hallazgos: true),
           const SizedBox(height: 16),
           const Text('Cierre académico', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
           const Text('Hallazgos y decisiones, ficha del programa propuesto, fuentes y fórmulas de costos y evaluación sintética del algoritmo.'),

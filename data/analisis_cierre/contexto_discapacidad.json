@@ -1,0 +1,22 @@
+{
+  "titulo": "Discapacidad y personas cuidadoras",
+  "resumen": "El cuidado también incluye apoyos a personas con discapacidad. Reconocerlo ayuda a entender la desigualdad del trabajo de cuidados.",
+  "territorio": "Ciudad de México",
+  "anio": 2019,
+  "edad_minima_cuidadoras": 12,
+  "total": 296203,
+  "mujeres": 209335,
+  "hombres": 86868,
+  "porcentaje_mujeres": 70.7,
+  "dato": "En CDMX, en 2019, se estimaron 296,203 personas de 12 años o más que cuidaban, en su propio hogar, a personas dependientes por discapacidad, según la definición de la fuente. De ellas, 209,335 eran mujeres y adolescentes: el 70.7%.",
+  "limite": "Es un dato histórico de toda la CDMX sobre quienes cuidan; no cuenta personas con discapacidad ni permite estimar la situación de Iztapalapa. Incluye adolescentes de 12 a 17 años. No toda persona con discapacidad requiere cuidados; también puede cuidar a otras personas.",
+  "decision": "Reconocer a las personas cuidadoras y evitar exclusiones por discapacidad en la orientación propuesta. El alcance continúa en cuidado infantil de 0 a 5 años en Iztapalapa. No se ofrece atención especializada ni se afirma que el directorio la proporcione.",
+  "orientacion": "Antes de acudir a un centro, confirma directamente las edades atendidas, acceso sin escalones, baños, apoyos de comunicación y personal disponible para los apoyos necesarios. El directorio no acredita accesibilidad, atención especializada ni admisión. No envíes diagnósticos o expedientes de salud al observatorio.",
+  "fuente": "Evalúa CDMX, análisis de la Encuesta Nacional sobre Uso del Tiempo (ENUT) 2019 del INEGI. Tabla de personas que cuidan en su hogar: página 77 del informe, página 79 del visor del PDF.",
+  "url": "https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf",
+  "tabla": "2.25",
+  "pagina_informe": 77,
+  "pagina_pdf": 79,
+  "sha256_pdf": "b4b4f4ac1b14d3104533f12378dc35c3fb4906650b7210aa166fa1df45c62441",
+  "metodo": "Transcripción cotejada de los totales publicados por Evalúa; no es una estimación propia con microdatos. No se suman cuidadores de otros hogares porque pueden coincidir con estos."
+}

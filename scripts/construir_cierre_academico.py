@@ -256,7 +256,9 @@ Las cuatro secciones siguientes corresponden a `HALLAZGOS_Y_DECISIONES.md`, `FIC
 
 Queda preparada la evidencia técnica y metodológica del prototipo. Si la rúbrica exige intervención con participantes o modelo avanzado validado en población real, esas condiciones continúan abiertas y deben acordarse con el docente; no se sustituyen con una web publicada o con estos escenarios. Antes de una operación real se requieren responsable efectivo, canales, centros y controles probados. La demostración académica sigue utilizando los servicios gratuitos existentes, sin facturación vinculada.
 '''
-    pieces=[hallazgo_md,(OUT/'FICHA_PROGRAMA_SOCIAL.md').read_text(),cost_md,eval_md]
+    contexto=json.loads((DATA/'contexto_discapacidad.json').read_text())
+    contexto_md='\n# Contexto separado: discapacidad y cuidados\n\n'+contexto['dato']+'\n\n'+contexto['limite']+'\n\n'+contexto['fuente']+'\n'+contexto['url']+'\n\nMétodo: '+contexto['metodo']+'\nSHA-256 del PDF cotejado: '+contexto['sha256_pdf']+'\n'
+    pieces=[contexto_md,hallazgo_md,(OUT/'FICHA_PROGRAMA_SOCIAL.md').read_text(),cost_md,eval_md]
     (OUT/'ANEXO_TECNICO.md').write_text((intro+'\n\n'.join(pieces)+final).replace('# Cierre académico del Observatorio de la Economía del Cuidado CDMX','# Anexo técnico del cierre académico',1))
     from scripts.redactar_cierre_claro import redactar
     redactar()

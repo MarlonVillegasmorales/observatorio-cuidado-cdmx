@@ -19,6 +19,8 @@ def redactar():
     casos={c['metricas']['caso']:c['metricas'] for c in evaluacion['casos']}
     fuentes=json.loads((ROOT_DIR/'data/analisis_cierre/fuentes_verificadas.json').read_text())
     pesos=lambda x:f"${Decimal(x):,.2f}"
+    from scripts.preparar_contexto_cuidados import preparar
+    contexto = preparar()['discapacidad']
     texto=f'''# Observatorio de la Economía del Cuidado en la Ciudad de México
 
 ## Informe de cierre académico
@@ -66,6 +68,20 @@ En ninguna de esas sedes se incorporó una cifra de lugares libres acompañada p
 **Qué debemos cuidar al interpretarlo:** la falta de información sobre lugares libres no significa que no existan. El directorio reúne documentos de distintos años y algunos sin fecha visible. Sus 42 sedes no representan el mismo conjunto que los 48 centros públicos del informe de cobertura de 2023.
 
 **Fuente:** revisión de las fichas y fuentes institucionales incorporadas al directorio del proyecto. El anexo conserva los archivos utilizados y los conteos para revisarlos.
+
+### Discapacidad y cuidados: contexto que también debemos reconocer
+
+{contexto['dato']}
+
+{contexto['limite']}
+
+**Fuente y año:** {contexto['fuente']} La cifra es una estimación publicada por Evalúa con base en la encuesta de INEGI; el proyecto cotejó la tabla, sin recalcular microdatos. {contexto['url']}
+
+**Decisión de alcance:** {contexto['decision']}
+
+**Orientación práctica:** {contexto['orientacion']}
+
+Este contexto se presenta por separado de los tres hallazgos infantiles. No se usa para repartir cifras por alcaldía, calcular lugares faltantes ni aplicar costos infantiles a atención especializada. Una ampliación futura necesitaría fuentes locales, colaboración con personas con discapacidad y revisión de accesibilidad y apoyos de cada servicio.
 
 ## 2. Cómo se relacionan el enfoque público y el privado
 
