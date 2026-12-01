@@ -4,6 +4,7 @@ import 'oferta_infantil.dart';
 import 'privacidad.dart';
 import 'propuesta_publica.dart';
 import 'alianza_publico_privada.dart';
+import 'herramientas_gratuitas.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -60,7 +61,7 @@ Future<List<AlcaldiaData>> _loadAlcaldias() async {
 
 const _apiUrl = String.fromEnvironment(
   'OBSERVATORIO_API_URL',
-  defaultValue: 'http://127.0.0.1:8000',
+  defaultValue: '',
 );
 
 typedef MatchingExecutor = Future<Map<String, dynamic>> Function({
@@ -145,6 +146,20 @@ class ObservatoryShell extends StatefulWidget {
 class _ObservatoryShellState extends State<ObservatoryShell> {
   int _selectedIndex = 0;
 
+  void _navigate(int index) {
+    if (index < 6) {
+      setState(() => _selectedIndex = index);
+      return;
+    }
+    final search = index == 6;
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => Scaffold(
+      appBar: AppBar(title: Text(search ? 'Búsqueda demo' : 'Simuladores')),
+      body: search
+          ? SearchScreen(matchingExecutor: widget.matchingExecutor)
+          : SimulatorScreen(simulatorExecutor: widget.simulatorExecutor),
+    )));
+  }
+
   static const _destinations = [
     NavigationDestination(key: Key('nav_inicio'), icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Inicio'),
     NavigationDestination(key: Key('nav_mapa'), icon: Icon(Icons.map_outlined), selectedIcon: Icon(Icons.map), label: 'Mapa'),
@@ -169,7 +184,7 @@ class _ObservatoryShellState extends State<ObservatoryShell> {
     final content = IndexedStack(
       index: _selectedIndex,
       children: [
-        HomeScreen(onNavigate: (index) => setState(() => _selectedIndex = index)),
+        HomeScreen(onNavigate: _navigate),
         const MapScreen(),
         const CompareScreen(),
         const PropuestaPublicaScreen(),
@@ -183,8 +198,20 @@ class _ObservatoryShellState extends State<ObservatoryShell> {
         title: const _BrandHeader(),
         actions: [PopupMenuButton<String>(
           tooltip: 'Menú de información',
-          onSelected: (_) => mostrarPrivacidad(context),
-          itemBuilder: (_) => const [PopupMenuItem(value: 'privacidad', child: Text('Privacidad y uso de datos'))],
+          onSelected: (value) {
+            if (value == 'busqueda') {
+              _navigate(6);
+            } else if (value == 'simuladores') {
+              _navigate(7);
+            } else {
+              mostrarPrivacidad(context);
+            }
+          },
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: 'busqueda', child: Text('Búsqueda demo')),
+            PopupMenuItem(value: 'simuladores', child: Text('Simuladores')),
+            PopupMenuItem(value: 'privacidad', child: Text('Privacidad y uso de datos')),
+          ],
         )],
       ),
       body: Row(
@@ -321,7 +348,7 @@ class HomeScreen extends StatelessWidget {
             LayoutBuilder(builder: (context, constraints) {
               final columns = constraints.maxWidth >= 700 ? 3 : 1;
               return GridView.builder(
-                itemCount: 5,
+                itemCount: 7,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: columns,
                   crossAxisSpacing: 12,
@@ -335,6 +362,8 @@ class HomeScreen extends StatelessWidget {
                   _ActionCard(icon: Icons.compare_arrows, title: 'Comparar alcaldías', description: 'Compara sedes con horario publicado y grupos de edad.', onTap: () => onNavigate(2)),
                   _ActionCard(icon: Icons.account_balance_outlined, title: 'Propuesta pública', description: 'Consulta brecha territorial y costo operativo en Iztapalapa.', onTap: () => onNavigate(3)),
                   _ActionCard(icon: Icons.handshake_outlined, title: 'Alianza público privada', description: 'Compara aportes y umbrales de viabilidad con datos publicados.', onTap: () => onNavigate(4)),
+                  _ActionCard(icon: Icons.search, title: 'Probar búsqueda', description: 'Explora compatibilidad con una oferta sintética, sin generar reservas.', onTap: () => onNavigate(6)),
+                  _ActionCard(icon: Icons.calculate_outlined, title: 'Simuladores', description: 'Calcula escenarios B2B/B2G con cifras hipotéticas o agregadas.', onTap: () => onNavigate(7)),
                   _ActionCard(icon: Icons.privacy_tip_outlined, title: 'Cómo usamos los datos', description: 'Consulta la privacidad del mapa y el aviso del piloto.', onTap: () => mostrarPrivacidad(context)),
                 ][index],
               );
@@ -1043,7 +1072,9 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => _Page(
+  Widget build(BuildContext context) => widget.apiUrl.isEmpty && widget.matchingExecutor == null
+      ? const HerramientaGratuita(busqueda: true)
+      : _Page(
         kicker: 'Exploración guiada · demostración',
         title: 'Búsqueda demostrativa de cuidado',
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1232,7 +1263,9 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => _Page(
+  Widget build(BuildContext context) => widget.apiUrl.isEmpty && widget.simulatorExecutor == null
+      ? const HerramientaGratuita(busqueda: false)
+      : _Page(
         kicker: 'Escenarios sintéticos',
         title: 'Simuladores B2B y B2G',
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

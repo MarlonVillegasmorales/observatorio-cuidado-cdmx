@@ -39,3 +39,9 @@ flutter analyze
 flutter test
 flutter run -d chrome
 ```
+
+## Versión gratuita publicada
+
+El modo predeterminado conserva mapa, comparación, directorio, propuestas y privacidad en Flutter. Búsqueda y simuladores se abren en el Streamlit gratuito existente mediante enlaces de sección; no se pasan criterios personales o financieros por la URL. El código de integración HTTP se conserva y solo se activa si se define `OBSERVATORIO_API_URL` explícitamente.
+
+Toolchain validado: Flutter 3.47.9 / Dart 3.13.7. Ejecutar `flutter pub get --enforce-lockfile`, `flutter analyze`, `flutter test` y `flutter build web --release --no-pub --no-web-resources-cdn`. El último parámetro empaqueta los recursos del motor para servirlos desde el propio Hosting. No se necesita un backend de pago. Mantener Firebase sin facturación vinculada; no se garantiza disponibilidad por encima de las cuotas gratuitas.

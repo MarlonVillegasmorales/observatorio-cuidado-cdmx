@@ -183,8 +183,8 @@ class _FundingBar extends StatelessWidget {
         ]),
         const SizedBox(height: 6),
         Row(children: [
-          Expanded(child: Text('Público ${publicShare}%', style: const TextStyle(color: _purpleDark, fontWeight: FontWeight.w700, fontSize: 12))),
-          Expanded(child: Text('Empresas ${companyShare}%', textAlign: TextAlign.end, style: const TextStyle(color: _purpleDark, fontWeight: FontWeight.w700, fontSize: 12))),
+          Expanded(child: Text('Público $publicShare%', style: const TextStyle(color: _purpleDark, fontWeight: FontWeight.w700, fontSize: 12))),
+          Expanded(child: Text('Empresas $companyShare%', textAlign: TextAlign.end, style: const TextStyle(color: _purpleDark, fontWeight: FontWeight.w700, fontSize: 12))),
         ]),
       ]);
 }

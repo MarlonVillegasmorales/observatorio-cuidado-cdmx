@@ -25,6 +25,8 @@ TAREAS = {
     "Comparar": "Ranking para identificar diferencias territoriales.",
     "Propuesta pública": "Brecha territorial y costos de operación para Iztapalapa.",
     "Alianza público privada": "Reparto de costos, aportes empresariales y condiciones de viabilidad.",
+    "Búsqueda demo": "Compatibilidad explicable con una oferta sintética.",
+    "Simuladores": "Escenarios B2B/B2G con cifras hipotéticas o agregadas.",
     "Proyecto": "Fuentes, límites y estado académico.",
     "Privacidad": "Información del directorio, demostraciones y piloto.",
 }
@@ -36,6 +38,8 @@ ICONOS_TAREAS = {
     "Comparar": "≋",
     "Propuesta pública": "▦",
     "Alianza público privada": "⇄",
+    "Búsqueda demo": "⌕",
+    "Simuladores": "▤",
     "Proyecto": "i",
 }
 CLAVES_NAVEGACION = {
@@ -45,6 +49,8 @@ CLAVES_NAVEGACION = {
     "Comparar": "comparar",
     "Propuesta pública": "propuesta_publica",
     "Alianza público privada": "alianza",
+    "Búsqueda demo": "busqueda",
+    "Simuladores": "simuladores",
     "Proyecto": "proyecto",
 }
 
@@ -162,6 +168,7 @@ def _ir_a(seccion: str) -> None:
     if seccion not in TAREAS:
         raise ValueError(f"Sección de navegación desconocida: {seccion}")
     st.session_state["seccion_activa"] = seccion
+    st.query_params["seccion"] = CLAVES_NAVEGACION[seccion]
 
 
 def _render_inicio() -> None:
@@ -177,6 +184,10 @@ def _render_inicio() -> None:
         ("Alianza público privada", "Alianza público privada", "alianza", "Explora aportes, escenarios de consorcio y el umbral de comparación laboral."),
     ]
     accesos.append(("Cómo usamos los datos", "Privacidad", "privacidad", "Consulta la privacidad del mapa y el aviso del piloto."))
+    accesos.extend([
+        ("Probar búsqueda", "Búsqueda demo", "busqueda", "Explora compatibilidad con una oferta sintética."),
+        ("Simuladores", "Simuladores", "simuladores", "Calcula escenarios con cifras hipotéticas o agregadas."),
+    ])
     columnas = st.columns(len(accesos))
     for columna, (etiqueta, destino, clave, descripcion) in zip(columnas, accesos):
         with columna:
@@ -607,8 +618,11 @@ def main():
         '<div class="territory-label">CDMX <span>· demostración académica</span></div></div></header>',
         unsafe_allow_html=True,
     )
-    if "seccion_activa" not in st.session_state:
-        st.session_state["seccion_activa"] = "Inicio"
+    ruta = st.query_params.get("seccion", "inicio")
+    if "seccion_activa" not in st.session_state or st.session_state.get("_ruta_url") != ruta:
+        destinos = {clave: nombre for nombre, clave in CLAVES_NAVEGACION.items()}
+        st.session_state["seccion_activa"] = destinos.get(ruta, "Inicio")
+        st.session_state["_ruta_url"] = ruta
     pagina = st.session_state["seccion_activa"]
     _render_navegacion(pagina)
     if pagina == "Inicio":
@@ -627,6 +641,10 @@ def main():
         _render_propuesta_publica()
     elif pagina == "Alianza público privada":
         _render_alianza_publico_privada()
+    elif pagina == "Búsqueda demo":
+        _render_busqueda()
+    elif pagina == "Simuladores":
+        _render_simuladores()
     elif pagina == "Privacidad":
         _render_privacidad()
     else:

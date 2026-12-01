@@ -5,11 +5,11 @@
   "estado": "Escenario académico hipotético; no habilita captación de datos reales",
   "archivo": "aviso.pdf",
   "informe": "informe.pdf",
-  "cambios": "Versión 1.1: escenario privado hipotético, inventario mínimo común, orientación sin expedientes a centros, procedimiento de derechos, conservación propuesta y privacidad de visitantes.",
+  "cambios": "Versión 1.1: escenario privado hipotético, inventario mínimo común, orientación sin expedientes a centros, procedimiento de derechos, conservación propuesta y privacidad de visitantes. La versión gratuita abre búsqueda y simuladores en el Streamlit existente, sin un servidor adicional ni datos personales en el enlace.",
   "visitas": {
     "comun": "Puedes consultar mapa, directorio e indicadores sin registrar a tu familia ni proporcionar tu ubicación. La búsqueda es sintética y no crea reservas. No introduzcas información personal en los simuladores.",
     "streamlit": "Los filtros y resultados se mantienen en la sesión. La configuración desactiva estadísticas de uso de Streamlit (gatherUsageStats = false); esto no acredita ausencia de registros de IP, cookies o analítica del alojamiento. Falta verificar configuración, acceso y retención en Community Cloud.",
-    "flutter": "Firebase Hosting sirve esta aplicación web. Al ejecutar búsqueda o simuladores, se envían criterios o parámetros a la API configurada. El alojamiento y backend pueden registrar metadatos de las solicitudes. Falta verificar IP, cookies, analítica, acceso y retención en las consolas y políticas vigentes.",
+    "flutter": "Firebase Hosting sirve esta aplicación web. En la versión gratuita, búsqueda y simuladores se abren en Streamlit en otra pestaña; el enlace solo indica la sección y no transmite tus filtros ni cifras. Allí se introducen los datos de ejemplo. El alojamiento de ambas aplicaciones puede registrar metadatos de navegación; sus políticas, registros, acceso y retención requieren revisión del operador. Si se configura una API en otra versión, las acciones conectadas enviarán sus parámetros al backend indicado.",
     "estado": "Configuración de producción y políticas de los proveedores pendientes de verificación; no se declara ausencia de tratamiento de datos de visitantes."
   },
   "bloques": [

@@ -2,9 +2,9 @@
   "fecha": "2026-11-30",
   "base_commit": "59959c819add9299a193829555b73459eab03986",
   "python": {
-    "comando": ".venv/bin/python -m pytest -q --junitxml=/tmp/observatorio-privacidad-pytest.xml",
+    "comando": ".venv/bin/python -m pytest -q --junitxml=/tmp/observatorio-free-pytest.xml",
     "exit_code": 0,
-    "tests": 40,
+    "tests": 42,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
@@ -26,25 +26,25 @@
       {
         "viewport": 390,
         "documento": "aviso.pdf",
-        "sha256": "3075d79d2fd19e91b1b39d2325a66005edbfafca2d7560b5021d2bcffba099f3",
+        "sha256": "e973b059ce61c6ef03b04300aa6d2737df40bcc69716f025a7b9084827d52042",
         "descarga": "correcta"
       },
       {
         "viewport": 390,
         "documento": "informe.pdf",
-        "sha256": "b76cce158d216fce34d9d18f823e20342b0a40df1e1314eced90a4bb54f2e87d",
+        "sha256": "50bbb299b3e7783235a3687f0312c02459f6ad8ea087b34d6ade437b8ef18f07",
         "descarga": "correcta"
       },
       {
         "viewport": 1440,
         "documento": "aviso.pdf",
-        "sha256": "3075d79d2fd19e91b1b39d2325a66005edbfafca2d7560b5021d2bcffba099f3",
+        "sha256": "e973b059ce61c6ef03b04300aa6d2737df40bcc69716f025a7b9084827d52042",
         "descarga": "correcta"
       },
       {
         "viewport": 1440,
         "documento": "informe.pdf",
-        "sha256": "b76cce158d216fce34d9d18f823e20342b0a40df1e1314eced90a4bb54f2e87d",
+        "sha256": "50bbb299b3e7783235a3687f0312c02459f6ad8ea087b34d6ade437b8ef18f07",
         "descarga": "correcta"
       }
     ]
@@ -54,22 +54,34 @@
     "inspeccion": "Render de aviso página 1 e informe página 5; tablas legibles, sin recortes observados en las páginas inspeccionadas"
   },
   "no_ejecutado": [
-    "flutter analyze",
-    "flutter test",
-    "flutter build web",
     "Despliegue Firebase Hosting",
     "Comprobación de documentos de producción",
     "Auditoría de consolas y políticas de alojamiento",
     "Cotejo normativo oficial vigente"
   ],
   "hashes_sha256": {
-    "cliente_flutter/assets/privacidad/aviso.pdf": "3075d79d2fd19e91b1b39d2325a66005edbfafca2d7560b5021d2bcffba099f3",
-    "cliente_flutter/assets/privacidad/informe.pdf": "b76cce158d216fce34d9d18f823e20342b0a40df1e1314eced90a4bb54f2e87d",
-    "cliente_flutter/assets/privacidad/aviso.json": "7915ee539873c1c6664c5252cb59c93190d0b9bf5be4e5b22c7d277750b12535",
+    "cliente_flutter/assets/privacidad/aviso.pdf": "e973b059ce61c6ef03b04300aa6d2737df40bcc69716f025a7b9084827d52042",
+    "cliente_flutter/assets/privacidad/informe.pdf": "50bbb299b3e7783235a3687f0312c02459f6ad8ea087b34d6ade437b8ef18f07",
+    "cliente_flutter/assets/privacidad/aviso.json": "535db4736ffcb248220ede8048110c093ad8f9837b7d62fbe50e5e51864b07d7",
     "cliente_flutter/assets/privacidad/inventario.json": "55bb226aefbeafbc072c88e565c1c89bd739c9f0f5d9626c67ac1681082790e7",
-    "docs/privacidad/aviso-v1.1.md": "9be51f3b7596bc4ec2ca943851adc4b10b49f2777c3d4b2d20c8f672165efbf9",
-    "docs/privacidad/informe-v1.1.md": "2624acb3a6cc1be7ed146163a115823ecb433a76f017276094c4e588f6250901",
+    "docs/privacidad/aviso-v1.1.md": "3fb287578506f7914448b2c2528d295c91d1f247b52db4467aa4f761a0887b2a",
+    "docs/privacidad/informe-v1.1.md": "d1ffe5ffee8c62c48a5b527fb5149761399b86209ec0efef3bbb17eeddbaa932",
     "docs/privacidad/originales/aviso-v1.0.pdf": "a668e948b55d7c9ef3c2c8b46ebbc4260e6e5492af280fa3d230a572d0c06761",
     "docs/privacidad/originales/informe-v1.0.pdf": "501ffc842f15dc93984674000ceb7e76e0d172ab6b7a2f08ee752bedc349572a"
+  },
+  "flutter": {
+    "sdk": "Flutter 3.47.9 / Dart 3.13.7",
+    "instalacion": "Archivo oficial contrastado con SHA-256 del manifiesto; sin cambiar lockfile",
+    "analisis": "flutter analyze --no-pub: sin incidencias",
+    "pruebas": "flutter test --no-pub: 12 aprobadas",
+    "compilacion": "flutter build web --release --no-pub --no-web-resources-cdn: correcta",
+    "navegador": "Chromium/Playwright: privacidad renderizada y ambos PDF descargados idénticos al checkout"
+  },
+  "modo_gratuito": {
+    "hosting": "Firebase Hosting existente sin vincular facturación",
+    "python": "Streamlit Community Cloud existente; enlaces solo con parámetro de sección",
+    "api": "Opcional, desactivada por defecto sin URL; no se despliega backend nuevo",
+    "google_cloud": "APIs Run/Functions DISABLED; batchEnable autorizado rechazado por falta de facturación, sin crear recursos",
+    "limites": "No se contratan planes ni capacidad; las cuotas gratuitas pueden producir pausa o indisponibilidad"
   }
 }

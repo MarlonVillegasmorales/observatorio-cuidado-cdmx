@@ -37,7 +37,7 @@ void main() {
         await tester.scrollUntilVisible(bloque, 200, scrollable: find.byType(Scrollable).last);
         expect(bloque, findsOneWidget);
       }
-      final version = find.textContaining('Versión 1.1');
+      final version = find.textContaining(RegExp(r'^Versión 1\.1 ·'));
       await tester.scrollUntilVisible(version, 250, scrollable: find.byType(Scrollable).last);
       expect(version, findsOneWidget);
       await tester.pageBack();

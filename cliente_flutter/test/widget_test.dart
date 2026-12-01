@@ -6,16 +6,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:cliente_flutter/main.dart';
+import 'package:cliente_flutter/herramientas_gratuitas.dart';
 
 void main() {
-  testWidgets('muestra la pantalla de inicio y cinco destinos', (tester) async {
+  testWidgets('modo gratuito enlaza las dos herramientas sin datos en la URL', (tester) async {
+    for (final busqueda in [true, false]) {
+      await tester.pumpWidget(MaterialApp(home: Scaffold(
+        body: HerramientaGratuita(busqueda: busqueda),
+      )));
+      final links = tester.widgetList<SelectableText>(find.byType(SelectableText));
+      final url = Uri.parse(links.single.data!);
+      expect(url.scheme, 'https');
+      expect(url.host, Uri.parse(streamlitObservatorio).host);
+      expect(url.queryParameters, {'seccion': busqueda ? 'busqueda' : 'simuladores'});
+      expect(tester.takeException(), isNull);
+    }
+  });
+  testWidgets('mantiene propuestas y accesos a búsqueda y simuladores', (tester) async {
     await tester.pumpWidget(const ObservatorioApp());
     await tester.pumpAndSettle();
 
     expect(find.text('Economía del cuidado en CDMX'), findsOneWidget);
     expect(find.text('Explorar mapa'), findsOneWidget);
-    expect(find.text('Búsqueda'), findsOneWidget);
+    expect(find.text('Propuesta pública'), findsWidgets);
     expect(find.text('Proyecto'), findsOneWidget);
+    await tester.tap(find.byTooltip('Menú de información'));
+    await tester.pumpAndSettle();
+    expect(find.text('Búsqueda demo'), findsOneWidget);
+    expect(find.text('Simuladores'), findsWidgets);
   });
 
   testWidgets('las tarjetas de inicio abren la sección correspondiente', (tester) async {
@@ -42,7 +60,7 @@ void main() {
     await tester.ensureVisible(find.text('Probar búsqueda').first);
     await tester.tap(find.text('Probar búsqueda').first);
     await tester.pumpAndSettle();
-    expect(find.text('Paso 1 de 4 · Servicio'), findsOneWidget);
+    expect(find.textContaining('seccion=busqueda'), findsOneWidget);
   });
 
   testWidgets('navega a mapa y permite seleccionar una alcaldía', (tester) async {
@@ -168,7 +186,9 @@ void main() {
       },
     ));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('nav_busqueda')));
+    await tester.tap(find.byTooltip('Menú de información'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Búsqueda demo'));
     await tester.pumpAndSettle();
     expect(find.text('Paso 1 de 4 · Servicio'), findsOneWidget);
 
@@ -267,7 +287,9 @@ void main() {
       },
     ));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('nav_simuladores')));
+    await tester.tap(find.byTooltip('Menú de información'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Simuladores').last);
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Calcular escenario'));
     await tester.tap(find.text('Calcular escenario'));

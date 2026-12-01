@@ -28,9 +28,13 @@ Revisión de los dos PDF aportados por el usuario y de las ocho observaciones do
 
 Se ejecutan pruebas Python existentes y de privacidad, navegación desde Inicio, regreso al mapa y descarga de ambos PDF en navegador a 390 y 1440 px. Se inspecciona el diseño de los PDF renderizados. La suite verifica estructura, integración y comportamientos concretos; no certifica cumplimiento jurídico, hardware móvil, accesibilidad completa ni producción.
 
-Flutter no está instalado en esta máquina. Su suite se actualiza para la pantalla 1.1, pero no se declara ejecutada ni construido el cliente. Descargar el SDK oficial requiere `storage.googleapis.com`, bloqueado por la política de red. Firebase CLI se instaló fuera del checkout y `projects:list` no logró autenticar con las credenciales disponibles; el endpoint `firebasehosting.googleapis.com` también está bloqueado. No se sustituye Hosting con archivos aislados ni se cambia la URL de API o el resto de funciones para sortearlo.
+Flutter se validó con 3.47.9 / Dart 3.13.7, conservando el lockfile. Se ejecutaron análisis sin incidencias y 12 pruebas; Python completó 42 pruebas, incluidos enlaces directos y cálculo real en Streamlit. Se restauraron los accesos a búsqueda y simuladores junto a las propuestas, sin retirar funciones.
 
-Un push al repositorio y una publicación del alojamiento son hechos distintos. Antes de considerar publicada la web: verificar que Streamlit procese la revisión y descargar sus PDF; reconstruir Flutter con la URL de API vigente, analizar/probar, desplegar al sitio existente autorizado y comprobar ambos documentos y navegación en ese sitio. El contenido de producción no se considera verificado en este entorno.
+El modo gratuito de Flutter enlaza al Streamlit existente mediante `?seccion=busqueda` o `?seccion=simuladores`. Los enlaces solo contienen el nombre de la sección; no envían filtros ni cifras. Streamlit ejecuta la lógica Python mediante su interfaz. La API opcional se conserva sin activarla por defecto y no se usa Streamlit como API.
+
+Firebase Hosting se mantiene en el proyecto existente sin vincular facturación. Google rechazó la habilitación autorizada de las APIs administrativas de Cloud Run/Functions porque exige una cuenta de facturación; ambas permanecieron deshabilitadas y no se desplegó un backend. Los planes gratuitos pueden pausar el servicio o rechazar operaciones al agotar cuotas; no se autoriza superar límites ni activar servicios de pago.
+
+La validación de código, el push, la compilación y la comprobación del sitio público se registran como hechos separados en la evidencia. La configuración de logs/analítica y el cotejo jurídico siguen pendientes; no se presenta certificación de privacidad ni se abre captación real.
 
 ## Regeneración documental
 

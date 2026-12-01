@@ -4,6 +4,35 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_free_tool_links_open_and_calculate_without_an_api():
+    app = AppTest.from_file(str(ROOT / "app_dashboard.py"), default_timeout=90)
+    app.query_params["seccion"] = "busqueda"
+    app.run()
+    assert not app.exception
+    assert app.session_state["seccion_activa"] == "Búsqueda demo"
+    for key in ["buscar_paso_1", "buscar_paso_2", "buscar_paso_3"]:
+        app.button(key=key).click().run()
+        assert not app.exception
+    assert app.session_state["resultado_busqueda"]
+    app.button(key="nav_simuladores").click().run()
+    assert app.query_params["seccion"] == ["simuladores"]
+    app.button(key="calcular_simulador").click().run()
+    assert not app.exception
+    assert any(metric.label == "Ahorro bruto" for metric in app.metric)
+
+
+def test_simulator_direct_link_and_unknown_route():
+    app = AppTest.from_file(str(ROOT / "app_dashboard.py"), default_timeout=90)
+    app.query_params["seccion"] = "simuladores"
+    app.run()
+    assert not app.exception
+    assert app.session_state["seccion_activa"] == "Simuladores"
+    app.query_params["seccion"] = "desconocida"
+    app.run()
+    assert not app.exception
+    assert app.session_state["seccion_activa"] == "Inicio"
+
+
 def test_task_navigation_and_project_page():
     app = AppTest.from_file(str(ROOT / "app_dashboard.py"), default_timeout=90).run()
     assert not app.exception
