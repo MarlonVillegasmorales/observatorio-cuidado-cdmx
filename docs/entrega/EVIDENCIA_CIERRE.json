@@ -74,7 +74,16 @@
     },
     "costos": "Alojamiento gratuito existente; no se vinculó facturación ni se crearon servicios de pago."
   },
-  "revision_legibilidad": {
+  "inclusion_discapacidad": {
+    "fuente": "Evalúa CDMX con base ENUT 2019, tabla 2.25, página 77 del informe / 79 del PDF; cotejada con PDF del registro de fuentes",
+    "alcance": "Contexto histórico de quienes cuidan en su propio hogar en CDMX, edades 12+; no se traslada a Iztapalapa ni a costos infantiles",
+    "app": "Inicio: contexto y orientación sobre apoyos; Proyecto: tres hallazgos y decisiones; JSON compartido por ambas apps",
+    "validacion": "54 pruebas Python; 12 pruebas Flutter existentes y 2 nuevas; análisis Flutter sin incidencias; PDF inspeccionado",
+    "firebase": "Despliegue correcto; PDF y JSON público descargados e idénticos a las copias revisadas. Controles Inicio y Proyecto comprobados en Chromium con TLS activo.",
+    "streamlit": "PDF actualizado descargado desde Proyecto e idéntico al informe revisado; comprobación pública completada.",
+    "accesibilidad": "Dos pruebas a 360 y 1440 px comprueban cifras presentes en semántica Flutter; fuente en texto para evitar interferencia del campo seleccionable."
+  },
+  "historial_revision_legibilidad": {
     "informe_principal": "8 páginas, redacción sencilla y letra ampliada",
     "anexo": "códigos, fórmulas y detalles de reproducción separados",
     "comprobaciones": [
@@ -88,13 +97,5 @@
     "url_informe": "https://proyecto-cuidado-21dcb.web.app/entrega/CIERRE_ACADEMICO.pdf?revision=lectura-clara",
     "url_anexo": "https://proyecto-cuidado-21dcb.web.app/entrega/ANEXO_TECNICO.pdf",
     "sha256_pdf_publico": "5aa62453a5f44b4fd107da48f960cafe485178170180f854d2c4825116c6fbae"
-  },
-  "inclusion_discapacidad": {
-    "fuente": "Evalúa CDMX con base ENUT 2019, tabla 2.25, página 77 del informe / 79 del PDF; cotejada con PDF del registro de fuentes",
-    "alcance": "Contexto histórico de quienes cuidan en su propio hogar en CDMX, edades 12+; no se traslada a Iztapalapa ni a costos infantiles",
-    "app": "Inicio: contexto y orientación sobre apoyos; Proyecto: tres hallazgos y decisiones; JSON compartido por ambas apps",
-    "validacion": "54 pruebas Python; 12 pruebas Flutter existentes y 2 nuevas; análisis Flutter sin incidencias; PDF inspeccionado",
-    "firebase": "Pendiente comprobar publicación de esta revisión",
-    "streamlit": "Código preparado; pendiente comprobar actualización pública"
   }
 }

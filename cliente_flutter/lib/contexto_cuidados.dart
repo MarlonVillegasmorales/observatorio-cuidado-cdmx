@@ -26,7 +26,7 @@ class _ContextoCuidadosState extends State<ContextoCuidados> {
             if (discapacidad) ...[
               const SizedBox(height: 12),
               Text(d['fuente'] as String),
-              SelectableText('${d['url']}#page=79'),
+              Text('${d['url']}#page=79'),
             ],
             const SizedBox(height: 12),
             Text('Cómo interpretarlo: ${d['limite']}'),

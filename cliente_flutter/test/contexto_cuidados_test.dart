@@ -18,6 +18,7 @@ void main() {
       tester.view..physicalSize = Size(width, 800)..devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
+      final semantics = tester.ensureSemantics();
       await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: ContextoCuidados()))));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Discapacidad y personas cuidadoras'));
@@ -25,11 +26,13 @@ void main() {
       expect(find.textContaining('296,203'), findsOneWidget);
       expect(find.textContaining('70.7%'), findsOneWidget);
       expect(find.textContaining('no cuenta personas con discapacidad'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('296,203')), findsWidgets);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: ContextoCuidados(hallazgos: true)))));
       await tester.pumpAndSettle();
       expect(find.text('Hallazgos y decisiones'), findsOneWidget);
       expect(find.byType(ExpansionTile), findsNWidgets(3));
+      semantics.dispose();
     });
   }
 }
