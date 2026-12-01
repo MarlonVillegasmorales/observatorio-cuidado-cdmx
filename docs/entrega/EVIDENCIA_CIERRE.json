@@ -51,5 +51,21 @@
     "scripts/construir_cierre_academico.py": "130d43b9a6fadec5322524a55779124528a873e81f7915cdcd5a951d46ba7fc1",
     "scripts/generar_informe_cierre.py": "782a57a0b35e32d41b28167ba1b437f92e59c568264398a1abcc51be4bfd83bb"
   },
-  "revision_visual": "PDF de 11 páginas: portada/hallazgos, tabla de escenarios y figura inspeccionados. Enlaces PDF comprobados con pdfinfo -url."
+  "revision_visual": "PDF de 11 páginas: portada/hallazgos, tabla de escenarios y figura inspeccionados. Enlaces PDF comprobados con pdfinfo -url.",
+  "publicacion_cierre": {
+    "codigo": "987e83f",
+    "firebase": {
+      "deploy": "success",
+      "url_pdf": "https://proyecto-cuidado-21dcb.web.app/entrega/CIERRE_ACADEMICO.pdf",
+      "sha256_pdf_descargado": "65455ee021e3fcdee129e74a26cc8b8e4376ac821b365aa78b1ce6304e9965c1",
+      "mime": "application/pdf",
+      "cache_control": "no-cache, no-store, must-revalidate",
+      "navegador": "Proyecto abre el PDF publicado; verificación completada con TLS activo"
+    },
+    "streamlit": {
+      "codigo_en_main": true,
+      "estado": "La pantalla pública Proyecto todavía muestra la revisión anterior; se solicitó al propietario Reboot app para completar la sincronización."
+    },
+    "costos": "Alojamiento gratuito existente; no se vinculó facturación ni se crearon servicios de pago."
+  }
 }
