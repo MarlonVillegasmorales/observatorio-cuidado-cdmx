@@ -77,6 +77,17 @@ Cifra: 42 sedes documentadas en Iztapalapa; 37 con horario, equivalentes a 88.1%
 Limitación: cero registros de vacantes significa información no disponible, no cero lugares. Las 42 sedes compiladas y los 48 establecimientos del indicador de 2023 pertenecen a universos distintos. Acción: confirmar horarios y disponibilidad fechada antes de orientar, y mostrar “por confirmar” cuando falte información.
 
 
+## Figura 1. Dos razones para estudiar Iztapalapa
+
+Lectura visual de la evidencia
+
+Una cobertura pública reportada inferior al promedio y un alto volumen demográfico son criterios distintos que apoyan la selección territorial.
+
+![Gráfica de los datos del apartado](figuras_informe_integral/figura_01_territorio.png)
+
+Fuentes: Evalúa, cobertura 2023 de CACI públicos de jornada completa, sin preescolar [1]; INEGI, Censo 2020 [6]. El panel A usa población de 0 a 2 años y el B de 0 a 4. No constituyen una serie conjunta, no miden demanda actual y no se combinan para estimar déficit de lugares. Iztapalapa concentra 21.49% de la población de 0 a 4 años de CDMX en los datos preparados.
+
+
 ## 3. Territorio y calidad de la información
 
 Comparar sin confundir disponibilidad con infraestructura
@@ -103,6 +114,17 @@ Son métricas de información incorporada, no calificaciones del servicio. Exist
 Los domicilios describen instalaciones institucionales documentadas. No son nuevas sedes abiertas por el proyecto ni domicilios de familias. El cotejo no valida coordenadas, rutas, tiempos de traslado, seguridad, accesibilidad, horarios actuales o admisión. Las distancias geográficas de los ejemplos no equivalen a minutos de viaje.
 
 Prioridad de actualización: registrar fuente y año por campo; confirmar si el servicio sigue operando; obtener horario y edades vigentes; solicitar disponibilidad y fecha; confirmar accesibilidad y apoyos. La información debe quedar atribuida al centro y a un corte temporal.
+
+
+## Figura 2. Información disponible y por confirmar
+
+Lectura visual de la evidencia
+
+Ambas alcaldías tienen 42 sedes compiladas. Lo que cambia es la información que podemos mostrar de ellas.
+
+![Gráfica de los datos del apartado](figuras_informe_integral/figura_02_calidad.png)
+
+Fuente: directorio y métricas de completitud del proyecto, compilación multianual [8]. Cero en capacidad o vacantes significa ausencia de ese dato en el archivo, no que el centro no tenga capacidad o lugares. Se mide información incorporada, no calidad del servicio, oferta vigente o acceso. La auditoría reciente no validó capacidades actuales.
 
 
 ## 4.1. Ubicaciones revisadas
@@ -267,6 +289,17 @@ Umbral de empresas = redondear hacia arriba el mayor entre cero y (costo del per
 En el adverso, el faltante mixto de $4,021,691.11 se explica por $2,193,649.70 de gasto adicional más $1,828,041.41 de aportaciones que faltan respecto de 40 empresas. Con 20 supuestas y umbral de 64, harían falta 44 adicionales. Un saldo positivo es contabilidad del escenario, no ahorro observado ni autorización para gastarlo. Las variaciones simultáneas no permiten atribuir causalidad a una sola variable.
 
 
+## Figura 3. Riesgo financiero y participación empresarial
+
+Lectura visual de la evidencia
+
+En el escenario central ambos esquemas cubren el costo. En el adverso el gasto sube y la menor participación empresarial amplía el faltante mixto.
+
+![Gráfica de los datos del apartado](figuras_informe_integral/figura_03_financiamiento.png)
+
+Fuente: cálculos del proyecto sobre Evalúa e INPC [1–4, 9]. Son simulaciones, sin empresas comprometidas. La aportación pública mixta y la cuota por empresa permanecen fijas. El escenario adverso supone 20 empresas y requiere 64: diferencia de 44. Los ejes parten de cero; las etiquetas monetarias están en millones y se redondean solo para presentar.
+
+
 ## 9. Intervención empresarial y punto de equilibrio
 
 Cómo evaluar una aportación sin prometer rendimiento
@@ -296,6 +329,17 @@ Un costo positivo sin bajas de referencia tampoco puede recuperarse por evitar b
 Estima flujos de nómina mediante sueldo mensual, meses, personas, días y tasas declaradas; usa el factor de salario base de cotización para los componentes que lo requieren. Distingue impuesto sobre nóminas y aportaciones IMSS/Infonavit. No son recaudación adicional causada por el proyecto, nómina validada ni asesoría fiscal. No se suman a los ahorros de B2B como beneficio causal.
 
 
+## Figura 4. Cuándo se recuperaría una intervención
+
+Lectura visual de la evidencia
+
+El beneficio depende del efecto supuesto. Una intervención también puede generar un resultado neto negativo.
+
+![Gráfica de los datos del apartado](figuras_informe_integral/figura_04_equilibrio.png)
+
+Fuente: ejemplo sintético ESC_001 y fórmulas del simulador [11]. No son resultados de una empresa real. Beneficio neto = 2 × $30,800 × reducción/100 − $10,000. La curva es una relación aritmética condicionada, no una predicción ni evidencia de que el cuidado cause una reducción de bajas. El costo de contratación BMV no interviene en esta curva.
+
+
 ## 10. Evaluación del algoritmo de compatibilidad
 
 Resultados sintéticos, restricciones y sensibilidad al orden
@@ -319,6 +363,17 @@ Interpretación: el total de recomendaciones puede permanecer estable y cambiar 
 Decisión: mantener el motor como demostración explicable, informar sus límites y estudiar criterios transparentes de prioridad y asignación antes de uso operativo. Las distancias son geográficas, no tiempos de traslado. La evaluación no acredita vacantes ni da derecho a un servicio.
 
 
+## Figura 5. Sensibilidad del algoritmo
+
+Lectura visual de la evidencia
+
+Con las mismas 11 solicitudes ficticias, ampliar capacidad o radio puede cambiar cuántas recomendaciones produce el procedimiento.
+
+![Gráfica de los datos del apartado](figuras_informe_integral/figura_05_algoritmo.png)
+
+Fuente: evaluación sintética centros-v1, 114 escenarios [12]. Cada panel varía una condición de su caso controlado; no representa cobertura real. El caso base tiene 5 recomendaciones y 8 solicitudes compatibles antes de aplicar cupo. En 100 permutaciones del conjunto base se mantuvieron 5 recomendaciones, pero cambiaron los ganadores frente al orden base en 99; la estabilidad del total no garantiza la de las personas seleccionadas.
+
+
 ## 11. Inclusión, discapacidad y privacidad
 
 Ampliar la comprensión sin cambiar el alcance ni captar salud
@@ -340,6 +395,17 @@ La consulta pública permite acceder a información sin registro familiar ni geo
 En una orientación futura: folio, zona aproximada, rango de edad, servicio y horario; contacto solo cuando sea necesario responder. No se proponen nombres de menores, CURP, domicilio exacto del hogar, diagnósticos, expedientes médicos ni envío de información identificable a empleadores. La persona contacta directamente al centro.
 
 El aviso e informe corregidos son documentos de diseño: responsable y contacto efectivos siguen por formalizar antes de operación. La conservación propuesta es de 30 días posteriores al cierre y respaldos de hasta 90 días, sujeta a validación; no se presenta como control ya desplegado. Los proveedores de alojamiento pueden tratar metadatos técnicos. La publicación no certifica cumplimiento jurídico integral [14].
+
+
+## Figura 6. El contexto del cuidado y la discapacidad
+
+Lectura visual de la evidencia
+
+El antecedente histórico muestra una distribución desigual del trabajo de cuidados y amplía la justificación de una orientación inclusiva.
+
+![Gráfica de los datos del apartado](figuras_informe_integral/figura_06_cuidados.png)
+
+Fuente: Evalúa, análisis de ENUT 2019 [1, 13], personas de 12 años o más que cuidaban en su propio hogar a personas dependientes por discapacidad según la definición de la fuente. No cuenta personas con discapacidad ni hogares, incluye adolescentes y no estima Iztapalapa o la situación actual. La discapacidad no implica necesariamente dependencia; tampoco se ofrece atención especializada con estos datos.
 
 
 ## 12. Estado final, evaluación técnica y pendientes

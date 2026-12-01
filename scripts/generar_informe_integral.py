@@ -258,6 +258,16 @@ for title,url,note in [
     h(b,title);p(b,note);b.append(('url',url))
 p(b, 'Los diagnósticos previos de distancias a servicios y otros grupos de edad permanecen en el repositorio y en los apartados correspondientes de la aplicación. No se mezclan con la población objetivo del programa. Las rutas institucionales fallidas y las fuentes no recotejadas no se usan para presentar ubicaciones o cifras como vigentes.')
 
+# Gráficas calculadas sobre los mismos insumos, insertadas después de su explicación.
+from graficas_informe_integral import generar_graficas
+
+figures = generar_graficas(ROOT, OUT / 'figuras_informe_integral')
+for figure in figures:
+    index = next(i for i, (title, _, _) in enumerate(sections)
+                 if title.startswith(figure['after']))
+    sections.insert(index + 1, (figure['title'], 'Lectura visual de la evidencia', [
+        ('p', figure['intro']), ('figure', figure['path']), ('p', figure['caption'])]))
+
 # Artefacto de trazabilidad: hashes de los insumos leídos y de documentos sustantivos.
 tracked = [
  'data/analisis_cierre/hallazgos.json',
@@ -278,11 +288,15 @@ tracked = [
  'docs/privacidad/informe-v1.1.md',
 ]
 OUT.mkdir(parents=True, exist_ok=True)
-manifest = {'fecha_corte': '2026-12-01', 'version_documento': '1.0',
+manifest = {'fecha_corte': '2026-12-01', 'version_documento': '1.1',
  'alcance': 'Informe académico consolidado; no presupuesto ejecutivo ni evaluación de impacto.',
  'sha256_insumos': {path:hashlib.sha256((ROOT/path).read_bytes()).hexdigest() for path in tracked},
  'sha256_fuentes_pdf': {s['id']:s['sha256_pdf'] for s in sources},
- 'sha256_pdf_directorio':audit['sha256_pdf']}
+ 'sha256_pdf_directorio':audit['sha256_pdf'],
+ 'figuras': [{'titulo': f['title'],
+              'archivo': str(f['path'].relative_to(ROOT)),
+              'sha256': hashlib.sha256(f['path'].read_bytes()).hexdigest()}
+             for f in figures]}
 (OUT/(STEM+'_TRAZABILIDAD.json')).write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 # Markdown.
@@ -294,6 +308,7 @@ for title,subtitle,blocks in sections:
     for kind,value in blocks:
         if kind=='h':md += ['\n### '+value+'\n']
         elif kind in ('p','url'):md += [value+'\n']
+        elif kind=='figure':md += ['![Gráfica de los datos del apartado]('+str(value.relative_to(OUT))+')\n']
         else:
             headers,rows=value
             md += ['| '+' | '.join(headers)+' |','| '+' | '.join('---' for _ in headers)+' |']
@@ -315,20 +330,17 @@ sec.page_width=Inches(8.27);sec.page_height=Inches(11.69)
 normal=doc.styles['Normal'];normal.font.name='Calibri';normal.font.size=Pt(10.5)
 normal.paragraph_format.space_after=Pt(7)
 normal.paragraph_format.line_spacing=1.12
-for name,size in [('Title',30),('Heading 1',20),('Heading 2',12)]:
+for name,size in [('Title',30),('Heading 1',20),('Heading 2',12),('Subtitle',12)]:
     doc.styles[name].font.name='Calibri';doc.styles[name].font.size=Pt(size)
-    doc.styles[name].font.color.rgb=RGBColor.from_string('563092')
-header=sec.header.paragraphs[0];header.text='OBSERVATORIO DEL CUIDADO · CDMX | Cierre académico'
-header.style='Caption'
-footer=sec.footer.paragraphs[0];footer.alignment=2
-footer.add_run('Equipo del Observatorio · '+DATE+' | ')
-fld=OxmlElement('w:fldSimple');fld.set(qn('w:instr'),'PAGE');footer._p.append(fld)
+    doc.styles[name].font.color.rgb=RGBColor(0,0,0)
+normal.font.color.rgb=RGBColor(0,0,0)
 doc.add_paragraph('OBSERVATORIO DE ECONOMÍA DEL CUIDADO CDMX','Subtitle')
 doc.add_paragraph('Informe final\nintegral','Title')
 doc.add_paragraph('Diagnóstico y ubicaciones documentadas\nPropuesta pública y colaboración empresarial\nJustificación de datos, costos y evaluación','Subtitle')
 doc.add_paragraph('Corte documental: '+DATE)
 doc.add_paragraph('Equipo del Observatorio · Entrega académica')
 doc.add_paragraph('Documento de respaldo para la exposición. Distingue datos publicados, cálculos propios, supuestos y resultados técnicos. No acredita operación con familias, convenios o inversión autorizada.')
+doc.add_page_break()
 doc.add_heading('Contenido',level=2)
 for title,_,_ in sections:doc.add_paragraph(title,style='Normal')
 for title,subtitle,blocks in sections:
@@ -339,19 +351,32 @@ for title,subtitle,blocks in sections:
         elif kind in ('p','url'):
             para=doc.add_paragraph(value)
             if kind=='url':
-                for run in para.runs:run.font.size=Pt(8);run.font.color.rgb=RGBColor.from_string('236A83')
+                for run in para.runs:run.font.size=Pt(8);run.font.color.rgb=RGBColor(0,0,0)
+        elif kind=='figure':
+            doc.add_picture(str(value),width=Inches(6.5))
         else:
             headers,rows=value
-            t=doc.add_table(rows=1, cols=len(headers));t.style='Light Shading Accent 1'
+            t=doc.add_table(rows=1, cols=len(headers));t.style='Table Grid'
+            # Bordes negros explícitos y celdas blancas; sin colores de tema.
+            borders=OxmlElement('w:tblBorders')
+            for edge in ['top','left','bottom','right','insideH','insideV']:
+                border=OxmlElement('w:'+edge)
+                for key,val in [('val','single'),('sz','4'),('color','000000')]:border.set(qn('w:'+key),val)
+                borders.append(border)
+            t._tbl.tblPr.append(borders)
             repeat=OxmlElement('w:tblHeader');t.rows[0]._tr.get_or_add_trPr().append(repeat)
             for cell,txt in zip(t.rows[0].cells,headers):cell.text=txt
             for row in rows:
                 for cell,txt in zip(t.add_row().cells,row):cell.text=str(txt)
-            for row in t.rows:
+            for row_index,row in enumerate(t.rows):
                 for cell in row.cells:
+                    shading=OxmlElement('w:shd');shading.set(qn('w:fill'),'FFFFFF')
+                    shading.set(qn('w:val'),'clear');cell._tc.get_or_add_tcPr().append(shading)
                     for para in cell.paragraphs:
                         para.paragraph_format.space_after=Pt(4)
-                        for run in para.runs:run.font.size=Pt(9)
+                        for run in para.runs:
+                            run.font.size=Pt(9);run.font.color.rgb=RGBColor(0,0,0)
+                            if row_index==0:run.bold=True
                 cant=OxmlElement('w:cantSplit');row._tr.get_or_add_trPr().append(cant)
             doc.add_paragraph()
 doc.core_properties.title='Informe final integral · Observatorio de Economía del Cuidado CDMX'
@@ -360,7 +385,7 @@ doc.core_properties.subject='Fuentes, diagnóstico territorial, propuestas y cos
 doc.save(OUT/(STEM+'.docx'))
 
 # PDF de lectura con fuentes Unicode, enlaces y tablas que conservan su encabezado.
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT
@@ -372,13 +397,13 @@ for font,file in [('DejaVu','DejaVuSans.ttf'),('DejaVu-Bold','DejaVuSans-Bold.tt
     pdfmetrics.registerFont(TTFont(font,str(fontdir/file)))
 pdfmetrics.registerFontFamily('DejaVu',normal='DejaVu',bold='DejaVu-Bold',italic='DejaVu',boldItalic='DejaVu-Bold')
 styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='BodyCustom',fontName='DejaVu',fontSize=9.5,leading=14,spaceAfter=8,textColor=colors.HexColor('#243444')))
+styles.add(ParagraphStyle(name='BodyCustom',fontName='DejaVu',fontSize=9.5,leading=14,spaceAfter=8,textColor=colors.black))
 styles.add(ParagraphStyle(name='SmallCustom',parent=styles['BodyCustom'],fontSize=8,leading=11,wordWrap='CJK'))
-styles.add(ParagraphStyle(name='HeadCustom',fontName='DejaVu-Bold',fontSize=19,leading=24,spaceAfter=10,textColor=colors.HexColor('#563092')))
-styles.add(ParagraphStyle(name='SubCustom',parent=styles['BodyCustom'],fontSize=10,leading=14,textColor=colors.HexColor('#236A83'),spaceAfter=15))
-styles.add(ParagraphStyle(name='H2Custom',fontName='DejaVu-Bold',fontSize=11,leading=15,spaceBefore=7,spaceAfter=6,textColor=colors.HexColor('#563092'),keepWithNext=True))
+styles.add(ParagraphStyle(name='HeadCustom',fontName='DejaVu-Bold',fontSize=19,leading=24,spaceAfter=10,textColor=colors.black))
+styles.add(ParagraphStyle(name='SubCustom',parent=styles['BodyCustom'],fontSize=10,leading=14,textColor=colors.black,spaceAfter=15))
+styles.add(ParagraphStyle(name='H2Custom',fontName='DejaVu-Bold',fontSize=11,leading=15,spaceBefore=7,spaceAfter=6,textColor=colors.black,keepWithNext=True))
 styles.add(ParagraphStyle(name='CellCustom',parent=styles['BodyCustom'],fontSize=8.1,leading=11,spaceAfter=0))
-styles.add(ParagraphStyle(name='CellHead',parent=styles['CellCustom'],fontName='DejaVu-Bold',textColor=colors.white))
+styles.add(ParagraphStyle(name='CellHead',parent=styles['CellCustom'],fontName='DejaVu-Bold',textColor=colors.black))
 styles.add(ParagraphStyle(name='Cover',parent=styles['HeadCustom'],fontSize=33,leading=41,spaceAfter=24))
 styles.add(ParagraphStyle(name='CompactCustom',parent=styles['BodyCustom'],fontSize=9,leading=12,spaceAfter=5))
 styles.add(ParagraphStyle(name='CompactHead',parent=styles['H2Custom'],fontSize=10,leading=12,spaceBefore=4,spaceAfter=3))
@@ -399,21 +424,21 @@ for title,subtitle,blocks in sections:
     for kind,value in blocks:
         if kind=='h':story.append(para(value,'CompactHead' if compact else 'H2Custom'))
         elif kind=='p':story.append(para(value,'CompactCustom' if compact else 'BodyCustom'))
-        elif kind=='url':story.append(Paragraph('<link href="'+escape(value,quote=True)+'" color="#236A83">'+escape(value)+'</link>',styles['SmallCustom']))
+        elif kind=='url':story.append(Paragraph('<link href="'+escape(value,quote=True)+'" color="black">'+escape(value)+'</link>',styles['SmallCustom']))
+        elif kind=='figure':
+            from PIL import Image as RasterImage
+            with RasterImage.open(value) as raster:
+                image_width,image_height=raster.size
+            graphic=Image(str(value),width=W,height=image_height*W/image_width)
+            story.extend([graphic,Spacer(1,14)])
         else:
             headers,rows=value
             cells=[[para(c,'CellHead') for c in headers]]+[[para(c,'CellCustom') for c in row] for row in rows]
             if len(headers)==2:widths=[W*.30,W*.70]
             else:widths=[W*.29]+[W*.71/(len(headers)-1)]*(len(headers)-1)
             t=Table(cells,colWidths=widths,repeatRows=1,hAlign='LEFT')
-            t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#563092')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.HexColor('#F4F0FA'),colors.white]),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),('BOTTOMPADDING',(0,0),(-1,-1),7),('LINEBELOW',(0,0),(-1,0),.5,colors.HexColor('#563092')),('LINEBELOW',(0,1),(-1,-1),.25,colors.HexColor('#DDD7E6'))]))
+            t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),('BOTTOMPADDING',(0,0),(-1,-1),7),('LINEBELOW',(0,0),(-1,0),.7,colors.black),('LINEBELOW',(0,1),(-1,-1),.25,colors.black)]))
             story.extend([t,Spacer(1,10)])
 
-def page_decor(canvas,document):
-    canvas.saveState();canvas.setStrokeColor(colors.HexColor('#DDD7E6'));canvas.line(46, A4[1]-35,A4[0]-46,A4[1]-35)
-    canvas.setFont('DejaVu',7);canvas.setFillColor(colors.HexColor('#657183'))
-    canvas.drawString(46,A4[1]-26,'OBSERVATORIO DEL CUIDADO · CDMX | Cierre académico')
-    canvas.drawString(46,25,'Corte: '+DATE+' · Datos, supuestos y límites diferenciados')
-    canvas.drawRightString(A4[0]-46,25,str(document.page));canvas.restoreState()
-SimpleDocTemplate(str(OUT/(STEM+'.pdf')),pagesize=A4,rightMargin=46,leftMargin=46,topMargin=52,bottomMargin=46,title='Informe final integral · Observatorio de Economía del Cuidado CDMX',author='Equipo del Observatorio').build(story,onFirstPage=page_decor,onLaterPages=page_decor)
+SimpleDocTemplate(str(OUT/(STEM+'.pdf')),pagesize=A4,rightMargin=46,leftMargin=46,topMargin=52,bottomMargin=46,title='Informe final integral · Observatorio de Economía del Cuidado CDMX',author='Equipo del Observatorio').build(story)
 print('Generados: '+', '.join(STEM+ext for ext in ['.md','.docx','.pdf','_TRAZABILIDAD.json']))

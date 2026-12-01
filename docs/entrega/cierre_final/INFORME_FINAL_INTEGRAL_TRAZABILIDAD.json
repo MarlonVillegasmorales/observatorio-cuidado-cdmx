@@ -1,6 +1,6 @@
 {
   "fecha_corte": "2026-12-01",
-  "version_documento": "1.0",
+  "version_documento": "1.1",
   "alcance": "Informe académico consolidado; no presupuesto ejecutivo ni evaluación de impacto.",
   "sha256_insumos": {
     "data/analisis_cierre/hallazgos.json": "2c096f95ce9e3d035e8f920e76fdefb84173571d70dfbad2a5ea0e317389ccc9",
@@ -27,5 +27,37 @@
     "inpc_oct_2026": "7e7991be791fb3c78c1df5ad29ffe02379f2a5dca8a0b6913d4429715e9e8c50",
     "bmv_2025": "4c0f69bf8336850d230f92aa48b326ebcfb920ff871f5bfb334c5518c7612e99"
   },
-  "sha256_pdf_directorio": "27204568de69db3faadf7991f38820117eadf79667e27d435a7c352c6c9382fd"
+  "sha256_pdf_directorio": "27204568de69db3faadf7991f38820117eadf79667e27d435a7c352c6c9382fd",
+  "figuras": [
+    {
+      "titulo": "Figura 1. Dos razones para estudiar Iztapalapa",
+      "archivo": "docs/entrega/cierre_final/figuras_informe_integral/figura_01_territorio.png",
+      "sha256": "fff3d1abc241bc8a5d57353bdec5774ca02b614621c575e9b73719465acaf4f8"
+    },
+    {
+      "titulo": "Figura 2. Información disponible y por confirmar",
+      "archivo": "docs/entrega/cierre_final/figuras_informe_integral/figura_02_calidad.png",
+      "sha256": "0f6214a166f15512bbe034f4d8891cea2a93c087e50d237ab742a83f1441f283"
+    },
+    {
+      "titulo": "Figura 3. Riesgo financiero y participación empresarial",
+      "archivo": "docs/entrega/cierre_final/figuras_informe_integral/figura_03_financiamiento.png",
+      "sha256": "bd4875e63e456d6cd0e9ed8e460f580dc5bb7fc318b8c8f65b4d01cb2a3357ce"
+    },
+    {
+      "titulo": "Figura 4. Cuándo se recuperaría una intervención",
+      "archivo": "docs/entrega/cierre_final/figuras_informe_integral/figura_04_equilibrio.png",
+      "sha256": "6ebe7d7f29b0eb52ee3b280c642908037313a7cdd066cb7ee7a32c8f9510f9e6"
+    },
+    {
+      "titulo": "Figura 5. Sensibilidad del algoritmo",
+      "archivo": "docs/entrega/cierre_final/figuras_informe_integral/figura_05_algoritmo.png",
+      "sha256": "c323c3d9efc0b1bf34fbf310ff6d08e9659c1395a7ec58a0b7cccef086c78618"
+    },
+    {
+      "titulo": "Figura 6. El contexto del cuidado y la discapacidad",
+      "archivo": "docs/entrega/cierre_final/figuras_informe_integral/figura_06_cuidados.png",
+      "sha256": "5c26eb55aa24d1d85dfcb58187453dc1ba03e45e5314a842233c4780a5f496c5"
+    }
+  ]
 }
