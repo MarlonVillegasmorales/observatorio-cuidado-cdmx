@@ -63,6 +63,7 @@ flutter:
     - assets/privacidad/
     - assets/portada.webp
     - assets/data/contexto_cuidados.json
+    - assets/data/redisenio.json
     - assets/data/comparacion_enfoques.json
     - assets/data/alcaldias.json
     - assets/data/alcaldias.geojson

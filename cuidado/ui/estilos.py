@@ -280,3 +280,21 @@ def aplicar_estilos() -> None:
         """,
         unsafe_allow_html=True,
     )
+    st.markdown('''<style>
+    .datos-grupo{display:flex;flex-wrap:wrap;gap:18px;padding:20px;background:white;border:1px solid #D9D3E6;border-radius:18px;margin:12px 0 20px}
+    .dato-clave{flex:1;min-width:180px;overflow-wrap:anywhere}
+    .dato-clave strong{display:block;font-size:1.8rem;line-height:1.2;margin-bottom:8px}
+    .dato-clave b,.dato-clave small{display:block}
+    .dato-clave small{margin-top:5px;color:#475569}
+    .teal strong{color:#086F68}.amber strong{color:#895407}
+    .tag-supuesto{display:inline-block;background:#FFF2CF;color:#895407;padding:5px 10px;border-radius:20px;font-weight:700;margin-bottom:10px}
+    @media(max-width:600px){.block-container{padding-left:16px;padding-right:16px}.datos-grupo{gap:16px}.dato-clave{min-width:100%}h1,h2,h3,p,a{overflow-wrap:anywhere}}
+    </style>''',unsafe_allow_html=True)
+    st.markdown('''<style>
+    /* El color destaca resultados, sin convertir cada párrafo en una tarjeta. */
+    .stMarkdown [data-testid="stMarkdownContainer"]:has(> :is(p,ul,ol)),.stCaptionContainer{background:transparent;padding:0;border-radius:0}
+    [data-testid="stHeading"],[data-testid="stHeading"]:has(h1),[data-testid="stHeading"]:has(h2){background:transparent;border:0;padding:0;border-radius:0;overflow:visible}
+    [data-testid="stAppViewContainer"] [data-testid="stHeading"] :is(h1,h2){color:#4C1D95;line-height:1.25;padding-bottom:8px}
+    [data-testid="stHeading"] h3{padding:6px 0;color:#19152F}
+    [data-testid="stExpander"] details{background:white}
+    </style>''',unsafe_allow_html=True)

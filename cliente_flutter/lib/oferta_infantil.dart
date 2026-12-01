@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'presentacion.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -135,14 +136,17 @@ class OfertaInfantil extends StatelessWidget {
                                     u['domicilio'],
                                     if (u['apertura'] != null)
                                       "Horario ${u['apertura']}–${u['cierre']} · ${u['periodo_horario']}",
+                                    if (u['apertura'] == null) 'Horario: Por confirmar',
                                     if (u['apertura_extra'] != null)
                                       "Horario extraordinario ${u['apertura_extra']}–${u['cierre_extra']}",
                                     if (u['capacidad_exacta'] != null)
                                       "Capacidad ${u['capacidad_exacta']} · ${u['periodo_capacidad']}",
                                     if (u['capacidad_max'] != null)
                                       "Capacidad ${u['capacidad_min'] ?? 'hasta'} ${u['capacidad_min'] == null ? '' : '– '}${u['capacidad_max']} · ${u['periodo_capacidad']}",
+                                    if (u['capacidad_exacta'] == null && u['capacidad_max'] == null) 'Capacidad: Por confirmar',
+                                    'Edades atendidas: confirmar directamente con el centro',
                                     u['fecha_vacantes'] == null
-                                        ? 'Vacantes: sin dato fechado'
+                                        ? 'Vacantes: Por confirmar (sin dato fechado)'
                                         : "Vacantes: ${u['vacantes']} · ${u['fecha_vacantes']}",
                                     "Fuente · ${u['periodo_fuente']}\n${u['fuente_url']}",
                                     if (u['fuente_capacidad_url'] != null)
@@ -151,6 +155,8 @@ class OfertaInfantil extends StatelessWidget {
                                   ].join('\n'),
                                 ),
                               ),
+                              EnlaceFuente(u['fuente_url'],titulo:'Consultar fuente del centro'),
+                              if(u['fuente_capacidad_url']!=null)EnlaceFuente(u['fuente_capacidad_url'],titulo:'Consultar fuente de capacidad'),
                             ],
                           ),
                       ],

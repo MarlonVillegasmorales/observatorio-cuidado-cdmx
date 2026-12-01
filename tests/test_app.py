@@ -53,7 +53,8 @@ def test_task_navigation_and_project_page():
     app.button(key="menu_proyecto").click().run()
     assert app.session_state["seccion_activa"] == "Proyecto"
     assert any("Información del proyecto" in element.value for element in app.header)
-    assert any(button.label == "Descargar cierre académico (PDF)" for button in app.get("download_button"))
+    assert not app.get("download_button")
+    assert {"Qué es", "Qué permite hacer", "Qué está demostrado", "Qué falta comprobar"}.issubset({e.value for e in app.subheader})
 
 
 def test_public_proposal_displays_territorial_evidence_and_cost():
@@ -72,9 +73,8 @@ def test_public_private_partnership_shows_scenario_and_savings_limit():
     app.session_state["seccion_activa"] = "Alianza público privada"
     app.run()
     assert not app.exception
-    assert any("Alianza público privada" in element.value for element in app.header)
-    metric_values = [str(metric.value) for metric in app.metric]
-    assert any("91,402" in value for value in metric_values)
+    assert any("¿Cómo podrían participar las empresas?" in element.value for element in app.header)
+    assert any("91,402" in str(m.value) for m in app.markdown)
     visible_text = " ".join(
         str(element.value)
         for collection in (app.markdown, app.caption, app.subheader, app.warning, app.info)

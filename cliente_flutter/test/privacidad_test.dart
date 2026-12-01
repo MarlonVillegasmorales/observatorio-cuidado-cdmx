@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   for (final width in [360.0, 1440.0]) {
     testWidgets('Privacidad por tarjeta y menú a ${width}px', (tester) async {
+      rootBundle.evict('assets/data/redisenio.json');
       rootBundle.evict('assets/privacidad/aviso-v1.1.json');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMessageHandler('flutter/assets', (message) async {
@@ -32,13 +33,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump();
       expect(find.text('Privacidad al visitar esta app'), findsOneWidget);
-      for (final titulo in ['Datos del mapa y del directorio', 'Datos de las demostraciones']) {
+      for (final titulo in ['Escenario, responsable y límites', 'Finalidades y minimización']) {
         final bloque = find.text(titulo);
         await tester.scrollUntilVisible(bloque, 200, scrollable: find.byType(Scrollable).last);
         expect(bloque, findsOneWidget);
       }
+      expect(find.textContaining('Descargar aviso'), findsNothing);
       final version = find.textContaining(RegExp(r'^Versión 1\.1 ·'));
-      await tester.scrollUntilVisible(version, 250, scrollable: find.byType(Scrollable).last);
+      await tester.ensureVisible(version);
       expect(version, findsOneWidget);
       await tester.pageBack();
       await tester.pump();

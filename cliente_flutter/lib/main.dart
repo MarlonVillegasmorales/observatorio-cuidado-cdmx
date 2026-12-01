@@ -3,14 +3,12 @@ import 'dart:convert';
 import 'oferta_infantil.dart';
 import 'contexto_cuidados.dart';
 import 'comparacion_enfoques.dart';
+import 'reparto_empresarial.dart';
 import 'privacidad.dart';
 import 'propuesta_publica.dart';
 import 'alianza_publico_privada.dart';
 import 'herramientas_gratuitas.dart';
-import 'herramientas_nativas.dart'
-    if (dart.library.js_interop) 'herramientas_web.dart';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -127,6 +125,7 @@ class ObservatorioApp extends StatelessWidget {
           ),
         ),
       ),
+      routes: {'/privacidad': (_) => const PrivacidadScreen()},
       home: ObservatoryShell(
         matchingExecutor: matchingExecutor,
         simulatorExecutor: simulatorExecutor,
@@ -159,9 +158,10 @@ class _ObservatoryShellState extends State<ObservatoryShell> {
     final search = index == 6;
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => Scaffold(
       appBar: AppBar(title: Text(search ? 'Búsqueda demo' : 'Simuladores')),
-      body: search
+      body: Column(children:[Expanded(child:search
           ? SearchScreen(matchingExecutor: widget.matchingExecutor)
-          : SimulatorScreen(simulatorExecutor: widget.simulatorExecutor),
+          : SimulatorScreen(simulatorExecutor: widget.simulatorExecutor)),
+          SafeArea(top:false,child:TextButton(onPressed:()=>mostrarPrivacidad(context),child:const Text('Aviso de privacidad')))]),
     )));
   }
 
@@ -192,9 +192,9 @@ class _ObservatoryShellState extends State<ObservatoryShell> {
         HomeScreen(onNavigate: _navigate),
         const MapScreen(),
         const CompareScreen(),
-        const PropuestaPublicaScreen(),
-        const AlianzaPublicoPrivadaScreen(),
-        const ProjectScreen(),
+        PropuestaPublicaScreen(onSimular: () => _navigate(7)),
+        AlianzaPublicoPrivadaScreen(onSimular: () => _navigate(7)),
+        ProjectScreen(onNavigate: _navigate),
       ],
     );
     return Scaffold(
@@ -232,7 +232,7 @@ class _ObservatoryShellState extends State<ObservatoryShell> {
             ),
           Expanded(child: Center(child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1180),
-            child: content,
+            child: Column(children:[Expanded(child:content), SafeArea(top:false,child:TextButton(onPressed:()=>mostrarPrivacidad(context),child:const Text('Aviso de privacidad')))]),
           ))),
         ],
       ),
@@ -346,7 +346,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             const _Notice(child: 'Explora los centros de cuidado infantil documentados en las 16 alcaldías. Consulta sus horarios publicados y compara la información disponible.'),
             const SizedBox(height: 16),
-            Center(child: Image.asset('assets/portada.webp', width: 480, height: 140, fit: BoxFit.contain, excludeFromSemantics: true)),
+            Center(child: Image.asset('assets/portada.webp', width: 480, height: 90, fit: BoxFit.contain, excludeFromSemantics: true)),
             const SizedBox(height: 24),
             _Card(child: Text('¿Qué quieres explorar?', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: _ink))),
             const SizedBox(height: 12),
@@ -358,7 +358,7 @@ class HomeScreen extends StatelessWidget {
                   crossAxisCount: columns,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  mainAxisExtent: columns == 1 ? 160 : 140,
+                  mainAxisExtent: columns == 1 ? 115 : 140,
                 ),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -374,8 +374,7 @@ class HomeScreen extends StatelessWidget {
               );
             }),
             const SizedBox(height: 16),
-            const ContextoCuidados(),
-            TextButton.icon(onPressed: () => onNavigate(5),
+            TextButton.icon(onPressed: () => onNavigate(4),
               icon: const Icon(Icons.balance), label: const Text('Comparar los dos enfoques')),
           ],
         ),
@@ -879,7 +878,7 @@ class CompareScreen extends StatefulWidget {
 class _CompareScreenState extends State<CompareScreen> {
   late final _oferta = widget.ofertaFuture ?? cargarOfertaInfantil();
   String _a = 'Iztapalapa';
-  String _b = 'Benito Juárez';
+  String _b = 'Cuauhtémoc';
   late final Future<List<AlcaldiaData>> _dataFuture =
       widget.dataFuture ?? _loadAlcaldias();
 
@@ -909,7 +908,7 @@ class _CompareScreenState extends State<CompareScreen> {
     for (final item in data) {
       if (item.name == name) {
         if (item.total == 0) return null;
-        final value = group == '60+' ? item.olderAdults : item.children14;
+        final value = group == '60+' ? item.olderAdults : group == '0-4' ? item.children : item.children14;
         return value / item.total;
       }
     }
@@ -969,11 +968,13 @@ class _CompareScreenState extends State<CompareScreen> {
             const SizedBox(height: 4),
             const Text('Personas por cada 100 habitantes · Censo 2020 observado', style: TextStyle(color: _muted, fontSize: 13)),
             const SizedBox(height: 16),
-            _ComparisonRow(label: '0 a 14 años', first: _a, firstValue: _ratio(data, _a, '0-14'), second: _b, secondValue: _ratio(data, _b, '0-14')),
+            _ComparisonRow(label: '0 a 4 años', first: _a, firstValue: _ratio(data, _a, '0-4'), second: _b, secondValue: _ratio(data, _b, '0-4')),
+            ExpansionTile(title:const Text('Otro grupo de edad: 0 a 14 años'),children:[_ComparisonRow(label: '0 a 14 años', first: _a, firstValue: _ratio(data, _a, '0-14'), second: _b, secondValue: _ratio(data, _b, '0-14'))]),
             _ComparisonRow(label: '60 años o más', first: _a, firstValue: _ratio(data, _a, '60+'), second: _b, secondValue: _ratio(data, _b, '60+')),
           ])),
           const SizedBox(height: 12),
-          const _Notice(child: 'Fuente: INEGI, Censo 2020, ITER. Las proporciones son descriptivas y no constituyen una evaluación de impacto.'),
+          const _Notice(child: 'Dato publicado · INEGI, Censo 2020, ITER. Denominador: población total de cada alcaldía; no es demanda ni impacto.'),
+          const SizedBox(height:12),const ContextoCuidados(hallazgos:true),
         ]),
       );
 }
@@ -1090,6 +1091,7 @@ class _SearchScreenState extends State<SearchScreen> {
           const _Notice(child: 'Elige el tipo de servicio. El ejemplo compara días, horarios y distancia con una oferta simulada.'),
           const SizedBox(height: 14),
           const _Notice(child: 'Resultado simulado. No confirma disponibilidad ni genera una solicitud o reserva.'),
+          const EvaluacionBusqueda(),
           const SizedBox(height: 18),
           LinearProgressIndicator(value: (_step + 1) / 4, minHeight: 8, borderRadius: BorderRadius.circular(8), color: _brand, backgroundColor: _brandSoft),
           const SizedBox(height: 8),
@@ -1278,6 +1280,7 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
         kicker: 'Escenarios sintéticos',
         title: 'Simuladores B2B y B2G',
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const ExpansionTile(title:Text('¿Cómo repartir el costo entre empresas y gobierno?'),children:[RepartoEmpresarialScreen()]),
           const _Notice(child: 'Usa cifras hipotéticas o agregadas de la empresa. Estos resultados son ilustrativos. No estiman impacto observado ni beneficio neto sin costo de intervención.'),
           const SizedBox(height: 16),
           DropdownButtonFormField<int>(
@@ -1363,71 +1366,16 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
 }
 
 class ProjectScreen extends StatelessWidget {
-  const ProjectScreen({super.key});
-
+  const ProjectScreen({super.key,this.onNavigate});final ValueChanged<int>? onNavigate;
   @override
-  Widget build(BuildContext context) => _Page(
-        kicker: 'Sobre este proyecto',
-        title: 'Información del proyecto',
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const _Notice(child: 'Una lectura breve del propósito, alcance y límites del observatorio.'),
-          const SizedBox(height: 16),
-          LayoutBuilder(builder: (context, constraints) {
-            final columns = constraints.maxWidth >= 700 ? 3 : 1;
-            return GridView.builder(
-              itemCount: 3,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                mainAxisExtent: columns == 1 ? 116 : 140,
-              ),
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) => const [
-                _InfoCard(title: 'Para qué sirve', text: 'Convertir datos de cuidado en evidencia para decisiones y explorar la vinculación con centros comunitarios.'),
-                _InfoCard(title: 'Qué puedes hacer', text: 'Consultar indicadores, comparar zonas, ejecutar matching sintético y calcular escenarios B2B/B2G.'),
-                _InfoCard(title: 'Qué sigue siendo demostrativo', text: 'Las ofertas y escenarios no representan plazas, centros verificados ni impacto observado.'),
-              ][index],
-            );
-          }),
-          const SizedBox(height: 20),
-          const _Card(child: Text('Fuentes y metodología', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: _ink))),
-          const SizedBox(height: 8),
-          const _Card(child: Text('Se conservan fuentes tabulares y cartográficas con sus periodos y límites. El modo gratuito abre búsqueda y simuladores en Streamlit. La API opcional se conserva para una URL explícita; los indicadores territoriales se consultan con datos preparados.', style: TextStyle(color: _muted, height: 1.45))),
-          const SizedBox(height: 16),
-          const ContextoCuidados(hallazgos: true),
-          const SizedBox(height: 16),
-          const ComparacionEnfoques(),
-          const SizedBox(height: 24),
-          const Text('Cierre académico', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
-          const Text('Hallazgos y decisiones, ficha del programa propuesto, fuentes y fórmulas de costos y evaluación sintética del algoritmo.'),
-          const SizedBox(height: 8),
-          if (kIsWeb)
-            FilledButton.icon(
-              onPressed: () => abrirHerramienta(Uri.base.resolve('entrega/CIERRE_ACADEMICO.pdf').toString()),
-              icon: const Icon(Icons.picture_as_pdf),
-              label: const Text('Abrir cierre académico (PDF)'),
-            )
-          else
-            const SelectableText('https://proyecto-cuidado-21dcb.web.app/entrega/CIERRE_ACADEMICO.pdf'),
-          const SizedBox(height: 16),
-          const _Card(child: Text('Limitaciones esenciales', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: _ink))),
-          const SizedBox(height: 8),
-          const _Notice(child: 'La infraestructura contabilizada no demuestra cupos disponibles; distancia geográfica no es tiempo de viaje; la estimación territorial no mide abandono laboral ni causalidad. La consulta del mapa no exige un registro familiar.'),
-        ]),
-      );
-}
-
-class _InfoCard extends StatelessWidget {
-  const _InfoCard({required this.title, required this.text});
-  final String title;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => _Card(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.w800, color: _ink)),
-        const SizedBox(height: 8),
-        Text(text, style: const TextStyle(color: _muted, fontSize: 13, height: 1.35)),
-      ]));
+  Widget build(BuildContext context)=>_Page(kicker:'Sobre este proyecto',title:'Información del proyecto',child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    for(final bloque in const [
+      ('Qué es','Un observatorio académico para comprender el cuidado infantil y explorar orientación en Iztapalapa.'),
+      ('Qué permite hacer','Consultar centros, comparar alcaldías y explorar propuestas públicas y empresariales.'),
+      ('Qué está demostrado','Integración de fuentes, cálculos trazables y funcionamiento de reglas con ejemplos sintéticos.'),
+      ('Qué falta comprobar','Acceso efectivo, tiempo liberado y efectos laborales requieren un piloto real. No hay convenios ni financiamiento comprometidos.'),
+    ])Padding(padding:const EdgeInsets.only(bottom:18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(bloque.$1,style:Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight:FontWeight.w800)),const SizedBox(height:6),Text(bloque.$2)])),
+    if(onNavigate!=null)Wrap(spacing:12,runSpacing:8,children:[FilledButton(onPressed:()=>onNavigate!(1),child:const Text('Explorar el mapa')),OutlinedButton(onPressed:()=>onNavigate!(3),child:const Text('Conocer los enfoques'))]),
+    const SizedBox(height:18),const Text('Estado: prototipo académico publicado. Procedencia documentada: repositorio administrado por MarlonVillegasmorales; trabajo original KarlaKsanova/ECONOMIA-DEL-CUIDADO. No se atribuye participación efectiva a instituciones externas.',style:TextStyle(fontSize:12,color:_muted)),
+  ]));
 }

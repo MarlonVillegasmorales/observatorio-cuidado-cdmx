@@ -61,12 +61,12 @@ def test_artefactos_compartidos_y_ejemplos_tienen_procedencia():
 
 def test_app_cambia_escenario_y_ofrece_ficha():
     app = AppTest.from_file(str(ROOT_DIR/'app_dashboard.py'), default_timeout=90)
-    app.query_params['seccion'] = 'proyecto'
+    app.query_params['seccion'] = 'alianza'
     app.run()
     assert not app.exception
-    assert any(m.value == '$14,624,331.31 MXN' for m in app.metric)
+    assert any('$14,624,331.31 MXN' in str(m.value) for m in app.markdown)
     app.selectbox(key='comparacion_escenario').select_index(2).run()
     assert not app.exception
-    assert any(m.value == '$16,817,981.01 MXN' for m in app.metric)
-    assert any(m.value == '$4,021,691.11 MXN' for m in app.metric)
-    assert any(b.label == 'Descargar ficha de los dos enfoques (PDF)' for b in app.get('download_button'))
+    assert any('$16,817,981.01 MXN' in str(m.value) for m in app.markdown)
+    assert any('$4,021,691.11 MXN' in str(m.value) for m in app.markdown)
+    assert {b.label for b in app.get('download_button')} == {'Descargar escenario Adverso (CSV)'}

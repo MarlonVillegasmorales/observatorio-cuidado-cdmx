@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'comparacion_enfoques.dart';
+import 'reparto_empresarial.dart';
 
 import 'herramientas_nativas.dart'
     if (dart.library.js_interop) 'herramientas_web.dart';
@@ -23,6 +25,8 @@ class HerramientaGratuita extends StatelessWidget {
         Text(busqueda ? 'Búsqueda demostrativa de cuidado' : 'Simuladores B2B y B2G',
             style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 16),
+        if(busqueda) const EvaluacionBusqueda(),
+        if(!busqueda) const ExpansionTile(title:Text('¿Cómo repartir el costo entre empresas y gobierno?'),children:[RepartoEmpresarialScreen()]),
         const Text('Estas herramientas se ejecutan en la aplicación gratuita del observatorio en Streamlit. Se abrirá otra pestaña; los filtros y cifras se introducen allí y no se envían en el enlace.'),
         const SizedBox(height: 12),
         const Text('La búsqueda usa oferta sintética y no genera reservas. Los simuladores trabajan con cifras hipotéticas o agregadas. El servicio gratuito puede tardar en despertar o quedar temporalmente pausado al alcanzar sus límites.'),

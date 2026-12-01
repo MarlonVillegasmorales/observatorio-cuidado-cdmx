@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'presentacion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -26,7 +27,7 @@ class _ContextoCuidadosState extends State<ContextoCuidados> {
             if (discapacidad) ...[
               const SizedBox(height: 12),
               Text(d['fuente'] as String),
-              Text('${d['url']}#page=79'),
+              EnlaceFuente('${d['url']}#page=79'),
             ],
             const SizedBox(height: 12),
             Text('Cómo interpretarlo: ${d['limite']}'),

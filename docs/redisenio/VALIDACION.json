@@ -1,0 +1,44 @@
+{
+  "base": "5194e97",
+  "calculos_y_fuentes_sin_cambios": {
+    "cuidado/domain/centros.py": "b387a7db03524b513a90110d7364378f2715412dc61155b59b892f6f06a165bc",
+    "cuidado/services/costos.py": "0a799415abf790e876994fc0d5feb98a772cd0b00a6979e90b26169ddfeb73dd",
+    "cuidado/services/comparacion_enfoques.py": "dd3832422973175396716f8387ee0a0f2199985f79108f81202366d916644907",
+    "data/analisis_cierre/insumos_costos.json": "e68d67c41aeeee5dcae8e87f02823379350fb53a9d51dedc0e6e5382d6b33e9c",
+    "cliente_flutter/assets/data/directorio_infantil.json": "40e5d0dd61796f859156d35b586b774af0bac5cbdb016700efd2457c2daae763",
+    "cliente_flutter/assets/data/alcaldias.json": "1ce5ae7bd142c4cbae877a9745ca5d7d4041b9db36ad6b77704dacf0aa35af12",
+    "docs/privacidad/aviso-v1.1.md": "3fb287578506f7914448b2c2528d295c91d1f247b52db4467aa4f761a0887b2a"
+  },
+  "cobertura_verificada": {
+    "Iztapalapa": 5.5,
+    "CDMX": 10.7,
+    "periodo": 2023,
+    "poblacion": "0 a 2 años, CACI públicos de jornada completa",
+    "fuente": "Evalúa, página 99 del informe / 101 del visor; registro previo de PDF cotejado en fuentes_verificadas.json"
+  },
+  "python": {
+    "tests": 69,
+    "fallos": 0,
+    "reporte": "docs/redisenio/pytest.xml"
+  },
+  "flutter": {
+    "tests": 19,
+    "fallos": 0,
+    "analisis": "sin incidencias",
+    "build_web": "release --no-pub --no-web-resources-cdn"
+  },
+  "interfaces_locales": {
+    "anchos": [
+      360,
+      1440
+    ],
+    "streamlit": "Verificado en navegador tras reiniciar servidor local: Proyecto, privacidad integral y regreso, coberturas, tres escenarios, CSV exactos, 16 alcaldías, Iztapalapa–Cuauhtémoc y búsqueda sintética. Anchos 360 y 1440 px.",
+    "flutter": "Verificado en navegador de la compilación release: Proyecto, privacidad interna y regreso, tres escenarios, solicitudes del CSV seleccionado, coberturas 5.5%/10.7%, comparación Iztapalapa–Cuauhtémoc y mapa. Anchos 360 y 1440 px."
+  },
+  "publicacion": {
+    "Firebase": "Pendiente desplegar y verificar",
+    "Streamlit": "Pendiente verificar actualización pública"
+  },
+  "csv": "Botón con nombre del perfil y clave por escenario, filas exactas Favorable/Central/Adverso; se evita confundir una descarga anterior durante un cambio de selección.",
+  "discrepancias_datos": "Sin discrepancias en los datos requeridos de cobertura y costo: se conservaron los valores y las fuentes cotejadas. Ocupación, aportaciones y empresas siguen siendo supuestos, no resultados de un piloto."
+}

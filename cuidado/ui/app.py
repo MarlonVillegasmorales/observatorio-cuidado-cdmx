@@ -14,7 +14,8 @@ from cuidado.services.simulador_b2b_b2g import (
 )
 from cuidado.ui.estilos import aplicar_estilos
 from cuidado.ui.contexto_cuidados import mostrar_discapacidad, mostrar_hallazgos
-from cuidado.ui.comparacion_enfoques import mostrar_comparacion
+from cuidado.ui.comparacion_enfoques import mostrar_comparacion, mostrar_evaluacion, datos_redisenio
+from cuidado.ui.presentacion import datos_clave, lectura
 
 @st.cache_data(show_spinner='Cargando datos preparados...')
 def evidencia():
@@ -63,6 +64,7 @@ def _navegar(paso):
 def _render_busqueda():
     st.markdown('<div class="section-kicker">Exploración guiada · demostración</div>', unsafe_allow_html=True)
     st.header("Búsqueda demostrativa de cuidado")
+    mostrar_evaluacion()
     st.caption("Prueba días y horarios de ejemplo. El resultado se calcula con oferta simulada y no genera una solicitud o reserva.")
     st.warning(
         "Demostración con datos sintéticos: una recomendación no confirma "
@@ -170,6 +172,8 @@ def _render_busqueda():
 def _ir_a(seccion: str) -> None:
     if seccion not in TAREAS:
         raise ValueError(f"Sección de navegación desconocida: {seccion}")
+    if seccion == "Privacidad" and st.session_state.get("seccion_activa") != "Privacidad":
+        st.session_state["privacidad_anterior"] = st.session_state.get("seccion_activa", "Inicio")
     st.session_state["seccion_activa"] = seccion
     st.query_params["seccion"] = CLAVES_NAVEGACION[seccion]
 
@@ -178,7 +182,7 @@ def _render_inicio() -> None:
     st.markdown('<div class="section-kicker">Observatorio del cuidado</div>', unsafe_allow_html=True)
     st.header("Economía del cuidado en CDMX")
     st.write("Explora los centros de cuidado infantil documentados en las 16 alcaldías. Consulta sus horarios publicados y compara la información disponible.")
-    st.image(str(Path(__file__).resolve().parents[2] / "cliente_flutter/assets/portada.webp"), width=640)
+    st.image(str(Path(__file__).resolve().parents[2] / "cliente_flutter/assets/portada.webp"), width=240)
     st.subheader("¿Qué quieres explorar?")
     accesos = [
         ("Explorar mapa", "Mapa", "mapa", "Localiza centros y consulta sus horarios."),
@@ -200,9 +204,8 @@ def _render_inicio() -> None:
                 st.rerun()
 
     if st.button('Comparar los dos enfoques', key='inicio_enfoques'):
-        _ir_a('Proyecto')
+        _ir_a('Alianza público privada')
         st.rerun()
-    mostrar_discapacidad()
 
 def _render_navegacion(pagina: str) -> None:
     if pagina not in TAREAS:
@@ -244,7 +247,7 @@ def _render_navegacion(pagina: str) -> None:
                         st.rerun()
 
 
-def _render_propuesta_publica() -> None:
+def _render_respaldo_publico() -> None:
     costos = calcular_costos()
     st.markdown('<div class="section-kicker">Piloto territorial · Iztapalapa</div>', unsafe_allow_html=True)
     st.header("Propuesta pública de cuidado infantil")
@@ -313,7 +316,7 @@ def _render_propuesta_publica() -> None:
         "es $14.62 millones por centro/año y $124,994 por plaza/año a ocupación plena. "
         "Usa el INPC general; no es cotización, presupuesto aprobado ni costo total con obra."
     )
-    st.caption("Trazabilidad: Evalúa, cuadro 3.28, p. impresa 144 / PDF 146; INPC diciembre 2024 (137.949) y octubre 2026 (147.026), p. 1 de cada boletín. Diciembre de 2024 es la convención del ejercicio: la fuente de costos no especifica mes base.")
+    st.caption("Trazabilidad: Evalúa, tabla de costos, página 144 del informe (146 del visor); INPC diciembre 2024 (137.949) y octubre 2026 (147.026), página 1 de cada boletín. Diciembre de 2024 es la convención del ejercicio: la fuente de costos no especifica mes base.")
 
     with st.expander("Fuentes y límites"):
         st.markdown(
@@ -328,7 +331,7 @@ def _render_propuesta_publica() -> None:
         )
 
 
-def _render_alianza_publico_privada() -> None:
+def _render_reparto_empresarial() -> None:
     import matplotlib.pyplot as plt
 
     costos = calcular_costos()
@@ -424,6 +427,10 @@ def _render_alianza_publico_privada() -> None:
     st.pyplot(fig, use_container_width=True)
     plt.close(fig)
 
+
+
+def _render_evidencia_empresarial():
+    import matplotlib.pyplot as plt
     st.subheader("Sectores candidatos para orientar el piloto")
     st.caption("La participación femenina es de CDMX (2023); la rotación es nacional (Censo Económico 2019), total y sin desglose por sexo.")
     sectores = pd.DataFrame({
@@ -490,6 +497,9 @@ def _render_alianza_publico_privada() -> None:
 def _render_simuladores() -> None:
     st.markdown('<div class="section-kicker">Escenarios sintéticos</div>', unsafe_allow_html=True)
     st.header("Simuladores B2B y B2G")
+    st.write("¿Cómo cambian los aportes y los resultados al modificar los supuestos?")
+    with st.expander("¿Cómo repartir el costo entre empresas y gobierno?"):
+        _render_reparto_empresarial()
     st.info(
         "Usa cifras hipotéticas o agregadas de la empresa. Los resultados demostrativos no estiman impacto observado ni beneficio neto "
         "cuando falta el costo de intervención."
@@ -563,64 +573,56 @@ def _render_simuladores() -> None:
 
 
 def _render_proyecto():
-    st.markdown('<div class="section-kicker">Sobre este proyecto</div>', unsafe_allow_html=True)
     st.header("Información del proyecto")
-    st.caption("Una lectura breve del propósito, alcance y límites del observatorio.")
-    st.subheader("Cierre académico")
-    st.write("Tres hallazgos con decisiones, ficha del programa social propuesto, fuentes y fórmulas de costos, y evaluación sintética del algoritmo.")
-    informe = Path(__file__).resolve().parents[2] / "docs/entrega/CIERRE_ACADEMICO.pdf"
-    st.download_button("Descargar cierre académico (PDF)", informe.read_bytes(),
-                       file_name="CIERRE_ACADEMICO.pdf", mime="application/pdf")
-    bloques = [
-        ("Para qué sirve", "Convertir datos de cuidado en evidencia para decisiones y explorar la vinculación con centros comunitarios."),
-        ("Qué puedes hacer", "Consultar indicadores de las 16 alcaldías, comparar zonas, ejecutar matching sintético y calcular escenarios B2B/B2G."),
-        ("Qué sigue siendo demostrativo", "Las ofertas, solicitudes y escenarios son sintéticos; no representan plazas ni impacto observado."),
-    ]
-    columnas = st.columns(3)
-    for columna, (titulo, texto) in zip(columnas, bloques):
-        with columna:
-            st.markdown(f'<div class="info-card"><h3>{titulo}</h3><p>{texto}</p></div>', unsafe_allow_html=True)
-    mostrar_hallazgos()
-    mostrar_comparacion()
-    st.subheader("Fuentes y metodología")
-    st.markdown(
-        '<div class="section-card"><p>El observatorio conserva las fuentes tabulares y cartográficas del repositorio. '
-        "ENUT describe CDMX; la distribución proporcional por alcaldía es exploratoria. "
-        "El matching demostrativo compara tipo de servicio, días, horario, radio y cupo.</p></div>",
-        unsafe_allow_html=True,
-    )
-    st.subheader("Limitaciones esenciales")
-    st.warning(
-        "La infraestructura contabilizada no demuestra cupos disponibles; distancia geográfica no es tiempo de viaje; "
-        "la estimación territorial no mide abandono laboral ni causalidad. El mapa se consulta sin llenar un registro familiar."
-    )
-    st.subheader("Estado académico")
-    st.caption("Las entregas internas se muestran con su alcance real de integración.")
-    st.dataframe(pd.DataFrame(INTEGRACIONES), hide_index=True, use_container_width=True)
-    st.info("El matching usa el motor Python canónico. Los simuladores muestran resultados sintéticos y beneficio neto sólo con costo conocido.")
+    for titulo,texto in [
+        ("Qué es","Un observatorio académico para comprender el cuidado infantil y explorar orientación en Iztapalapa."),
+        ("Qué permite hacer","Consultar centros, comparar alcaldías y explorar propuestas públicas y empresariales."),
+        ("Qué está demostrado","Integración de fuentes, cálculos trazables y funcionamiento de reglas con ejemplos sintéticos."),
+        ("Qué falta comprobar","Acceso efectivo, tiempo liberado y efectos laborales requieren un piloto real. No hay convenios ni financiamiento comprometidos."),
+    ]:
+        st.subheader(titulo);st.write(texto)
+    a,b=st.columns(2)
+    if a.button("Explorar el mapa",key="proyecto_mapa"):_ir_a("Mapa");st.rerun()
+    if b.button("Conocer los enfoques",key="proyecto_enfoques"):_ir_a("Propuesta pública");st.rerun()
+    st.caption("Estado: prototipo académico publicado. Procedencia documentada: repositorio administrado por MarlonVillegasmorales; trabajo original KarlaKsanova/ECONOMIA-DEL-CUIDADO. No se atribuye participación efectiva a instituciones externas.")
+
 
 def _render_privacidad():
-    carpeta = Path(__file__).resolve().parents[2] / "cliente_flutter/assets/privacidad"
-    aviso = json.loads((carpeta / "aviso.json").read_text(encoding="utf-8"))
-    st.header("Privacidad y uso de datos")
-    with st.container(border=True):
-        st.subheader("Privacidad al visitar esta app")
-        st.write(aviso["visitas"]["comun"])
-        st.write(aviso["visitas"]["streamlit"])
-        st.caption(aviso["visitas"]["estado"])
-    for bloque in aviso["bloques"]:
-        with st.container(border=True):
-            st.subheader(bloque["titulo"])
-            st.write(bloque["texto"])
-    st.markdown(f"**{aviso['titulo']}**")
-    st.caption(f"Versión {aviso['version']} · {aviso['estado']}")
-    st.caption(f"Fecha: {aviso['fecha']}")
-    st.write(aviso["cambios"])
-    st.download_button("Descargar aviso (PDF)", (carpeta / aviso["archivo"]).read_bytes(),
-                       file_name=aviso["archivo"], mime="application/pdf")
-    st.download_button("Descargar informe corregido (PDF)",
-                       (carpeta / aviso["informe"]).read_bytes(),
-                       file_name=aviso["informe"], mime="application/pdf")
+    import json
+    carpeta=Path(__file__).resolve().parents[2]/"cliente_flutter/assets/privacidad"
+    aviso=json.loads((carpeta/'aviso.json').read_text())
+    st.header("Aviso de privacidad")
+    anterior=st.session_state.get('privacidad_anterior','Inicio')
+    if st.button("Volver a la vista anterior",key="volver_privacidad"):_ir_a(anterior);st.rerun()
+    st.subheader("Privacidad al visitar esta app")
+    st.write(aviso['visitas']['comun'])
+    with st.expander("Alojamiento y registros de navegación"):
+        st.write(aviso['visitas']['streamlit']);st.write(aviso['visitas']['estado'])
+    st.caption(f"Versión {aviso['version']} · {aviso['fecha']} · {aviso['estado']}")
+    lectura(datos_redisenio()['privacidad']['secciones'])
+
+
+def _render_propuesta_publica():
+    st.header("¿Dónde hace falta estudiar más opciones de cuidado?")
+    st.caption("Dato publicado · CACI públicos de jornada completa · población de 0 a 2 años · 2023")
+    datos_clave([('5.5%','Cobertura Iztapalapa','Población de 0 a 2 años'),('10.7%','Cobertura CDMX','Misma población e indicador')])
+    st.write("Iztapalapa está 5.2 puntos porcentuales debajo del promedio. No es la alcaldía de menor cobertura. Fuente: Evalúa CDMX, página 99 del informe (101 del visor).")
+    st.subheader("Programa propuesto")
+    st.write("Orientación gratuita y voluntaria a personas adultas que buscan cuidado infantil de 0 a 5 años en Iztapalapa. Ofrecería información y opciones; cada centro confirmaría requisitos y admisión. Antes de operar faltan acuerdos, responsable legal, canales atendidos y controles probados.")
+    d=datos_redisenio()
+    datos_clave([(d['escenarios'][1]['costo_legible'],'Costo operativo de referencia','Estimación · Evalúa 2024 e INPC a octubre 2026 · sin obra')],supuesto=True)
+    with st.expander("Ficha completa del programa propuesto"):lectura(d['programa']['secciones'])
+    with st.expander("Escenario presupuestario"):mostrar_comparacion(solo_publico=True)
+    if st.button("Explorar supuestos en Simuladores",key="publico_simuladores"):_ir_a("Simuladores");st.rerun()
+    mostrar_discapacidad()
+    with st.expander("Investigación territorial, fuentes y costos"):_render_respaldo_publico()
+
+
+def _render_alianza_publico_privada():
+    st.header("¿Cómo podrían participar las empresas?")
+    mostrar_comparacion()
+    if st.button("Modificar supuestos en Simuladores",key="alianza_simuladores"):_ir_a("Simuladores");st.rerun()
+    with st.expander("Investigación empresarial y precedentes"):_render_evidencia_empresarial()
 
 
 def main():
@@ -655,6 +657,7 @@ def main():
 
         st.info("Sedes con horario publicado indica qué proporción de centros documentó su horario. La disponibilidad de lugares requiere información de vacantes con fecha.")
         mostrar_comparativo_alcaldias()
+        mostrar_hallazgos()
     elif pagina == "Propuesta pública":
         _render_propuesta_publica()
     elif pagina == "Alianza público privada":
@@ -667,3 +670,9 @@ def main():
         _render_privacidad()
     else:
         _render_proyecto()
+
+    if pagina != "Privacidad":
+        st.divider()
+        if st.button("Aviso de privacidad",key="aviso_permanente",type="tertiary"):
+            _ir_a("Privacidad")
+            st.rerun()

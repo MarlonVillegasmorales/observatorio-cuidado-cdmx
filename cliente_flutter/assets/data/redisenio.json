@@ -1,0 +1,515 @@
+{
+  "titulo": "Demostración de los dos enfoques",
+  "pregunta": "¿Cómo se financiaría el mismo servicio infantil si cambia la ocupación, el gasto o la participación empresarial?",
+  "alcance": "Todos los escenarios son simulados. Se compara el financiamiento de un mismo centro tipo, con la misma capacidad y servicio. No son familias atendidas, centros disponibles ni presupuestos aprobados.",
+  "operador": "La asociación privada hipotética orientaría a las familias. Quién opera la orientación y quién financia un centro son decisiones distintas. No se demuestra una ventaja de operación privada sobre pública.",
+  "supuestos": {
+    "version": "comparacion-enfoques-1",
+    "porcentaje_publico_mixto": 75,
+    "porcentaje_empresarial_central": 25,
+    "empresas_centrales": 40,
+    "escenarios": [
+      {
+        "id": "favorable",
+        "nombre": "Favorable",
+        "ocupados": 117,
+        "empresas": 60,
+        "variacion_pct": -10
+      },
+      {
+        "id": "central",
+        "nombre": "Central",
+        "ocupados": 99,
+        "empresas": 40,
+        "variacion_pct": 0
+      },
+      {
+        "id": "adverso",
+        "nombre": "Adverso",
+        "ocupados": 82,
+        "empresas": 20,
+        "variacion_pct": 15
+      }
+    ],
+    "justificacion": "Perfiles exploratorios elegidos por el equipo para tensionar ocupación, gastos y participación. No se calibraron con un piloto, cotizaciones de centros ni encuestas empresariales; no tienen probabilidades asignadas.",
+    "regla_costos": "Se mantiene el servicio y la plantilla teórica del centro tipo; el costo anual no disminuye automáticamente al bajar la ocupación. El costo por lugar ocupado cambia al repartir el gasto entre menos lugares ocupados.",
+    "regla_financiamiento": "Para comparar riesgos se fijan presupuestos hipotéticos al costo central: 100% público en la alternativa pública; 75% público y una aportación igual por empresa equivalente al 25% entre 40 empresas en la alianza. Se conserva esa aportación unitaria al variar el número de empresas. No hay presupuesto ni aportaciones comprometidos.",
+    "precision": "Se conserva precisión completa en los cálculos y se redondea al presentar. Las aportaciones por empresa son aproximadas; los centavos no expresan precisión presupuestaria de la fuente."
+  },
+  "escenarios": [
+    {
+      "id": "favorable",
+      "nombre": "Favorable",
+      "valores": {
+        "ocupados": 117,
+        "empresas": 60,
+        "capacidad": 117,
+        "variacion_pct": "-10",
+        "ocupacion_pct": "100",
+        "costo_anual": "13161898.17976208598830002392",
+        "costo_por_ocupado": "112494.8562372827862247865292",
+        "aporte_por_empresa": "91402.070692792263807639055",
+        "publico": {
+          "aporte_publico": "14624331.31084676220922224880",
+          "aporte_empresas": "0",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "0",
+          "excedente": "1462433.13108467622092222488"
+        },
+        "mixto": {
+          "aporte_publico": "10968248.4831350716569166866",
+          "aporte_empresas": "5484124.241567535828458343300",
+          "financiamiento": "16452372.72470260748537502990",
+          "faltante": "0",
+          "excedente": "3290474.54494052149707500598"
+        }
+      },
+      "cifras": {
+        "costo_anual": "$13,161,898.18 MXN",
+        "costo_por_ocupado": "$112,494.86 MXN",
+        "aporte_por_empresa": "$91,402.07 MXN",
+        "publico": {
+          "aporte_publico": "$14,624,331.31 MXN",
+          "aporte_empresas": "$0.00 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$1,462,433.13 MXN"
+        },
+        "mixto": {
+          "aporte_publico": "$10,968,248.48 MXN",
+          "aporte_empresas": "$5,484,124.24 MXN",
+          "financiamiento": "$16,452,372.72 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$3,290,474.54 MXN"
+        }
+      },
+      "resumen": "117 de 117 lugares ocupados (100.0%). 60 empresas hipotéticas. Variación del gasto: -10%.",
+      "presentacion": {
+        "publico": {
+          "frase": "Quedan aproximadamente $1.46 millones al año en este escenario",
+          "estado": "Excedente teórico",
+          "monto": "$1.46 M/año"
+        },
+        "mixto": {
+          "frase": "Quedan aproximadamente $3.29 millones al año en este escenario",
+          "estado": "Excedente teórico",
+          "monto": "$3.29 M/año"
+        }
+      },
+      "costo_legible": "$13.16 M/año",
+      "aporte_legible": "$91,402/año",
+      "csv": "ESCENARIO_FAVORABLE.csv"
+    },
+    {
+      "id": "central",
+      "nombre": "Central",
+      "valores": {
+        "ocupados": 99,
+        "empresas": 40,
+        "capacidad": 117,
+        "variacion_pct": "0",
+        "ocupacion_pct": "84.61538461538461538461538462",
+        "costo_anual": "14624331.31084676220922224880",
+        "costo_por_ocupado": "147720.5182913814364567903919",
+        "aporte_por_empresa": "91402.070692792263807639055",
+        "publico": {
+          "aporte_publico": "14624331.31084676220922224880",
+          "aporte_empresas": "0",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "0E-20",
+          "excedente": "0E-20"
+        },
+        "mixto": {
+          "aporte_publico": "10968248.4831350716569166866",
+          "aporte_empresas": "3656082.827711690552305562200",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "0E-20",
+          "excedente": "0E-20"
+        }
+      },
+      "cifras": {
+        "costo_anual": "$14,624,331.31 MXN",
+        "costo_por_ocupado": "$147,720.52 MXN",
+        "aporte_por_empresa": "$91,402.07 MXN",
+        "publico": {
+          "aporte_publico": "$14,624,331.31 MXN",
+          "aporte_empresas": "$0.00 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$0.00 MXN"
+        },
+        "mixto": {
+          "aporte_publico": "$10,968,248.48 MXN",
+          "aporte_empresas": "$3,656,082.83 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$0.00 MXN",
+          "excedente": "$0.00 MXN"
+        }
+      },
+      "resumen": "99 de 117 lugares ocupados (84.6%). 40 empresas hipotéticas. Variación del gasto: +0%.",
+      "presentacion": {
+        "publico": {
+          "frase": "El financiamiento cubre el costo estimado bajo estos supuestos",
+          "estado": "Balance",
+          "monto": "$0.00 M/año"
+        },
+        "mixto": {
+          "frase": "El financiamiento cubre el costo estimado bajo estos supuestos",
+          "estado": "Balance",
+          "monto": "$0.00 M/año"
+        }
+      },
+      "costo_legible": "$14.62 M/año",
+      "aporte_legible": "$91,402/año",
+      "csv": "ESCENARIO_CENTRAL.csv"
+    },
+    {
+      "id": "adverso",
+      "nombre": "Adverso",
+      "valores": {
+        "ocupados": 82,
+        "empresas": 20,
+        "capacidad": 117,
+        "variacion_pct": "15",
+        "ocupacion_pct": "70.08547008547008547008547009",
+        "costo_anual": "16817981.00747377654060558612",
+        "costo_por_ocupado": "205097.3293594362992756778795",
+        "aporte_por_empresa": "91402.070692792263807639055",
+        "publico": {
+          "aporte_publico": "14624331.31084676220922224880",
+          "aporte_empresas": "0",
+          "financiamiento": "14624331.31084676220922224880",
+          "faltante": "2193649.69662701433138333732",
+          "excedente": "0"
+        },
+        "mixto": {
+          "aporte_publico": "10968248.4831350716569166866",
+          "aporte_empresas": "1828041.413855845276152781100",
+          "financiamiento": "12796289.89699091693306946770",
+          "faltante": "4021691.11048285960753611842",
+          "excedente": "0"
+        }
+      },
+      "cifras": {
+        "costo_anual": "$16,817,981.01 MXN",
+        "costo_por_ocupado": "$205,097.33 MXN",
+        "aporte_por_empresa": "$91,402.07 MXN",
+        "publico": {
+          "aporte_publico": "$14,624,331.31 MXN",
+          "aporte_empresas": "$0.00 MXN",
+          "financiamiento": "$14,624,331.31 MXN",
+          "faltante": "$2,193,649.70 MXN",
+          "excedente": "$0.00 MXN"
+        },
+        "mixto": {
+          "aporte_publico": "$10,968,248.48 MXN",
+          "aporte_empresas": "$1,828,041.41 MXN",
+          "financiamiento": "$12,796,289.90 MXN",
+          "faltante": "$4,021,691.11 MXN",
+          "excedente": "$0.00 MXN"
+        }
+      },
+      "resumen": "82 de 117 lugares ocupados (70.1%). 20 empresas hipotéticas. Variación del gasto: +15%.",
+      "presentacion": {
+        "publico": {
+          "frase": "Faltan aproximadamente $2.19 millones al año bajo estos supuestos",
+          "estado": "Faltante",
+          "monto": "$2.19 M/año"
+        },
+        "mixto": {
+          "frase": "Faltan aproximadamente $4.02 millones al año bajo estos supuestos",
+          "estado": "Faltante",
+          "monto": "$4.02 M/año"
+        }
+      },
+      "costo_legible": "$16.82 M/año",
+      "aporte_legible": "$91,402/año",
+      "csv": "ESCENARIO_ADVERSO.csv"
+    }
+  ],
+  "fuente": "Evalúa CDMX: propuesta de 41 centros, 562.58 millones de pesos de operación anual a precios de 2024 y centro tipo de 117 lugares. Página 144 del informe (146 del visor). Se actualiza con INPC de INEGI: diciembre 2024 = 137.949; octubre 2026 = 147.026. Tomar diciembre como base es una convención del ejercicio.",
+  "url_fuente": "https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf",
+  "conclusion": "La colaboración redistribuye quién paga; no reduce por sí misma el costo del servicio. Si se retiran empresas o aumentan los gastos, aparece una necesidad adicional de financiamiento. Un excedente es un saldo del escenario, no ahorro observado ni autorización para gastarlo.",
+  "limites": "No incluye construcción, terreno, remodelación ni una valoración de adaptaciones o atención especializada. No estima demanda, tiempo liberado, empleos retenidos, recaudación adicional o beneficios causales. Los cambios simultáneos de los tres perfiles no permiten atribuir un resultado a un solo factor.",
+  "decisiones": [
+    "Enfoque público: estudiar cobertura territorial y revisar suficiencia y continuidad del presupuesto antes de abrir lugares.",
+    "Alianza: confirmar aportaciones y prever retiros de empresas antes de comprometer atención; la aportación no debe definir por sí misma quién tiene acceso.",
+    "En ambos: confirmar edades, horarios, accesibilidad y apoyos con cada centro. No pedir diagnósticos en esta demostración."
+  ],
+  "busqueda": {
+    "resumen": "En el caso sintético inicial, 5 de 11 solicitudes reciben recomendación con 5 lugares ficticios.",
+    "ejemplos": [
+      {
+        "solicitud": "demo-00",
+        "explicacion": "Recibe recomendación: cumple las reglas y queda capacidad."
+      },
+      {
+        "solicitud": "demo-horario",
+        "explicacion": "Sin recomendación: el horario no coincide."
+      },
+      {
+        "solicitud": "demo-05",
+        "explicacion": "Sin recomendación: no queda capacidad compatible."
+      }
+    ],
+    "orden": "Al cambiar el orden de entrada, cambió el conjunto elegido en 99 de 100 pruebas; se mantuvieron cinco recomendaciones. Esto exige discutir prioridades antes de una operación real.",
+    "limite": "Este ejercicio usa cinco lugares ficticios. No es una simulación de demanda del centro financiero de 117 lugares ni se utiliza para estimar su ocupación."
+  },
+  "indicadores": [
+    {
+      "enfoque": "Público",
+      "demostrado": "Comparación territorial, costo de referencia y sensibilidad del presupuesto.",
+      "pendiente": "Acceso efectivo, continuidad del servicio y tiempo liberado; requieren piloto y seguimiento."
+    },
+    {
+      "enfoque": "Empresarial",
+      "demostrado": "Aportación necesaria y exposición al retiro de participantes.",
+      "pendiente": "Disposición a pagar, permanencia de empresas y ahorro laboral; requieren evidencia propia."
+    }
+  ],
+  "sha256_insumos": {
+    "data/analisis_cierre/supuestos_comparacion.json": "10fb66837d28654a46ae8e71b87d6b5221a7fbb4d218c9b9c8f21cbf0ab6bfa4",
+    "data/analisis_cierre/insumos_costos.json": "e68d67c41aeeee5dcae8e87f02823379350fb53a9d51dedc0e6e5382d6b33e9c",
+    "data/evaluacion_algoritmo/evaluacion.json": "ca9b7c32c4884849ef74fc37630e1586a7487313a6233b04ea2c586729b0c82a"
+  },
+  "privacidad": {
+    "secciones": [
+      {
+        "titulo": "Aviso de privacidad integral · versión 1.1",
+        "texto": "Observatorio de la Economía del Cuidado CDMX. Fecha: 30 de noviembre de 2026. Estado: escenario académico hipotético, no operativo. Revisión del aviso 1.0 aportado por el equipo.",
+        "filas": []
+      },
+      {
+        "titulo": "Escenario, responsable y límites",
+        "texto": "Escenario académico hipotético: una asociación civil privada ficticia, denominada únicamente para este ejercicio «Asociación de Orientación del Cuidado (hipotética)», decidiría las finalidades y medios de un piloto de orientación a familias en Iztapalapa. No se afirma que esa entidad esté constituida. No hay acuerdo atribuido a la universidad, alcaldía, empresas o centros del directorio. El régimen elegido para este aviso es el de particulares. El financiamiento público y la ubicación en CDMX no determinan por sí solos el régimen.\n\nEl enlace de privacidad y el equipo de orientación son roles de diseño, no servicios actualmente atendidos. Antes de captar datos reales se necesitan identidad legal efectiva, domicilio, contacto operativo, fundamento y revisión jurídica, proveedores contratados y controles probados. Este documento no habilita inscripciones ni solicita consentimiento real.",
+        "filas": []
+      },
+      {
+        "titulo": "Finalidades y minimización",
+        "texto": "La finalidad primaria del piloto sería responder una solicitud de orientación y mostrar opciones por zona, rango de edad, tipo de servicio y horario. La compatibilidad se refiere a criterios publicados; no verifica elegibilidad, admisión ni vacantes. El centro elegido determina sus requisitos de inscripción mediante su propio procedimiento.\n\nEl observatorio mantiene como función central producir indicadores territoriales con fuentes públicas agregadas y datos sintéticos. Este escenario excluye reutilizar solicitudes identificables para investigación, publicidad, evaluación laboral o perfiles. No hay finalidades secundarias opcionales con expedientes personales en esta versión. Generar estadísticas a partir de datos personales seguiría siendo tratamiento y requeriría informar y justificar ese uso antes de realizarlo; no basta llamar al resultado «estadístico».",
+        "filas": []
+      },
+      {
+        "titulo": "Inventario único del piloto hipotético",
+        "texto": "\nEstos campos no se captan mediante nuevos formularios en esta entrega. Los criterios aislados pueden no identificar a una persona; vinculados con contacto, folio o combinaciones que permitan identificarla se tratan como datos personales.\n\nSe excluyen nombre del menor, CURP, domicilio exacto, coordenadas familiares, ingreso, nombre del empleador, salario individual, asistencia y permanencia laboral. No se solicita nombre completo para orientar. No hay un campo abierto de «elegibilidad» ni texto libre sobre menores.",
+        "filas": [
+          {
+            "Campo": "Folio",
+            "Clasificación": "Identificador vinculado a una solicitud",
+            "Finalidad": "Tramitar y cerrar la orientación",
+            "Destinatario": "Personal de orientación autorizado",
+            "Conservación propuesta": "Hasta 30 días naturales después del cierre"
+          },
+          {
+            "Campo": "Alcaldía o zona aproximada",
+            "Clasificación": "Dato personal si se vincula a la solicitud",
+            "Finalidad": "Seleccionar opciones territoriales; sin domicilio ni coordenadas familiares",
+            "Destinatario": "Personal de orientación autorizado",
+            "Conservación propuesta": "Hasta 30 días naturales después del cierre"
+          },
+          {
+            "Campo": "Rango de edad, tipo de servicio, días y franja horaria requerida",
+            "Clasificación": "Datos de necesidades de cuidado; especial protección por referirse a menores",
+            "Finalidad": "Comparar criterios con servicios publicados, sin verificar admisión",
+            "Destinatario": "Personal de orientación autorizado",
+            "Conservación propuesta": "Hasta 30 días naturales después del cierre"
+          },
+          {
+            "Campo": "Un medio de contacto, solo si se solicita respuesta",
+            "Clasificación": "Dato personal de contacto de la persona adulta",
+            "Finalidad": "Responder y atender aclaraciones",
+            "Destinatario": "Personal de orientación; proveedor encargado solo bajo instrucciones",
+            "Conservación propuesta": "Hasta 30 días naturales después del cierre"
+          },
+          {
+            "Campo": "Expediente mínimo de derechos ARCO o revocación",
+            "Clasificación": "Datos de identidad y representación, cuando sean indispensables",
+            "Finalidad": "Acreditar legitimación y resolver la solicitud de derechos",
+            "Destinatario": "Enlace de privacidad autorizado",
+            "Conservación propuesta": "Durante el trámite; después solo lo exigido por obligación legal identificada, con bloqueo y fecha de revisión"
+          }
+        ]
+      },
+      {
+        "titulo": "Salud, accesibilidad y representación",
+        "texto": "El Observatorio no recabaría, almacenaría ni transmitiría salud, alergias, diagnósticos o discapacidad. Salud y alergias son datos sensibles cuando se vinculan a una persona identificada o identificable; las necesidades de accesibilidad también pueden revelar esa información. Se publican características de la instalación, como rampa o acceso sin escalones, solo cuando hay evidencia, sin solicitar un diagnóstico familiar.\n\nLa familia contactaría directamente al centro que elija. Su inscripción es un tratamiento independiente bajo el aviso y responsabilidad del centro. Si un centro privado necesita datos sensibles, debe obtener consentimiento expreso y por escrito salvo excepción legal aplicable, mediante firma autógrafa, electrónica u otro mecanismo legal de autenticación, e identificar la excepción si procede. Debe comprobar representación mediante documentación adecuada al trámite (por ejemplo acta de nacimiento y acreditación de identidad o documento de tutela, según el caso). El Observatorio no recibe copias ni expediente clínico. La consulta pública y la orientación descrita no verifican representación de menores ni constituyen inscripción.",
+        "filas": []
+      },
+      {
+        "titulo": "Destinatarios, encargados y empresas",
+        "texto": "El contacto y los criterios de una solicitud no se enviarían a centros ni empleadores: las opciones se entregan a la persona adulta. No se prevén transferencias de expedientes identificables en este diseño. Los centros no son encargados del Observatorio por figurar en el directorio. Un proveedor que procese información por instrucciones del responsable requeriría contrato, acceso mínimo y obligaciones de seguridad, eliminación y confidencialidad; se documentaría como encargado según su función. No se equipara automáticamente una remisión a una transferencia.\n\nLas empresas recibirían exclusivamente indicadores públicos agregados o escenarios sintéticos, sometidos a revisión de riesgo de reidentificación. No se entregan listas familiares, contactos ni cruces con expedientes laborales. Un cambio de destinatarios o tratamiento exige actualizar el diseño y el aviso y resolver el consentimiento o fundamento que corresponda antes de efectuarlo.",
+        "filas": []
+      },
+      {
+        "titulo": "Procedimiento académico ARCO, negativa y revocación",
+        "texto": "El enlace de privacidad recibiría solicitudes de acceso, rectificación, cancelación, oposición o revocación por el canal institucional que el responsable efectivo habilite. No se publica un correo ficticio como si funcionara. El acceso público al aviso no se confunde con un canal para ejercer derechos.\n\n1. Recibir la petición y entregar acuse con folio, fecha, derecho solicitado y medio seguro de respuesta.\n2. Verificar proporcionalmente identidad y, en su caso, representación. Solicitar solo documentos indispensables por un canal seguro, nunca mediante repositorio público. Precisar datos y petición; aplicar los requisitos y prevenciones legales pertinentes.\n3. Registrar la búsqueda y el análisis por el enlace de privacidad, con acceso limitado. Comunicar determinación motivada dentro de un máximo de 20 días desde la recepción; si procede, hacerla efectiva en los 15 días siguientes a esa comunicación. El modelo toma estos plazos de la referencia federal señalada en la retroalimentación (artículo 31); su cómputo y texto vigente deben cotejarse antes de operar. Solo prever una ampliación por un periodo igual cuando exista justificación legal, comunicándola a la persona.\n4. Entregar acceso o corrección de forma segura; ejecutar cancelación o atender oposición según proceda, explicando impedimentos y medios de protección ante la autoridad competente conforme al régimen vigente.\n5. Para revocación, usar el mismo canal y folio; explicar alcance, obligaciones de conservación y tratamientos que deban cesar. No atribuirle efectos retroactivos ni prometer eliminar datos sujetos a obligación legal.\n\nNo se condiciona la consulta del mapa a aceptar investigaciones. No hay tratamientos personales opcionales en este diseño; si se añadieran, se requerirían información y decisión separadas, mecanismo sencillo de negativa y conservación del servicio principal cuando corresponda.\n\nEjemplo puramente sintético: ORI-DEMO-001 se abre con zona «Iztapalapa», rango «2–3 años» y horario «09:00–12:00». Se entregan opciones a la persona adulta y se cierra la orientación. No incluye identidad ni contacto real. Un ejercicio ARCO-DEMO-001 permite ensayar acuse, verificación con documentos simulados, determinación y cierre sin activar un canal real.",
+        "filas": []
+      },
+      {
+        "titulo": "Conservación, cierre, bloqueo y respaldos",
+        "texto": "Propuesta de diseño: contacto y criterios se mantienen mientras se responde y durante 30 días naturales después del cierre, para aclaraciones. Este plazo es una decisión académica basada en esa finalidad, no una obligación legal ni una configuración implementada. Si la persona abandona el trámite, el protocolo propone cerrarlo tras 30 días naturales sin respuesta desde el último contacto; desde el cierre corre el plazo anterior. Informar ese cierre y permitir cancelación cuando proceda.\n\nEl enlace de privacidad autorizaría la eliminación y el rol técnico la ejecutaría al vencer el plazo. Conservar únicamente constancia mínima de folio, categoría de acción, fecha y rol ejecutor, sin contacto ni contenido del expediente. Si existe obligación o controversia que exige conservación, registrar fundamento, campos indispensables, acceso restringido, fecha de revisión y bloqueo; no prolongar todo el expediente indefinidamente. El expediente de derechos sigue su obligación legal aplicable, identificada antes de operar.\n\nLos respaldos del piloto tendrían un ciclo máximo propuesto de 90 días. Tras borrar en el sistema activo, restringir las copias a recuperación, registrar una orden de supresión y reaplicarla antes de habilitar cualquier restauración. Documentar expiración de copias y comprobarla. Estos plazos no describen los registros de Firebase, Streamlit u otros proveedores actuales, cuyo alcance debe verificarse por separado.",
+        "filas": []
+      },
+      {
+        "titulo": "Cambios, contacto y apertura del piloto",
+        "texto": "La sección «Privacidad y uso de datos» de ambas aplicaciones mostrará versión, fecha, alcance de cambios y documentos vigentes descargables. Una modificación que requiera nuevo consentimiento debe resolverse antes del nuevo uso. El responsable real deberá identificar la autoridad competente, los medios de impugnación, domicilio y canal atendido según el régimen vigente. No se inventan contactos ni se presentan canales inexistentes como operativos.\n\nHasta satisfacer esos requisitos, se publica exclusivamente documentación académica y continúan el mapa, directorio y demostraciones existentes. No se abre un piloto a familias reales.",
+        "filas": []
+      },
+      {
+        "titulo": "Privacidad al visitar las aplicaciones actuales",
+        "texto": "El mapa consulta sedes institucionales e indicadores agregados sin registro familiar ni geolocalización del visitante. La búsqueda demostrativa usa criterios contra oferta sintética; no crea reservas. En la versión gratuita, Flutter abre búsqueda y simuladores en el Streamlit existente mediante un enlace que solo contiene la sección. No transfiere filtros, contactos ni cifras en el enlace; los ejemplos se introducen en Streamlit. La integración opcional con una API se conserva para versiones expresamente configuradas; en ese caso envía criterios a `/api/matching` y parámetros a `/api/simular`. El alojamiento y cualquier backend configurado podrían registrar metadatos de solicitudes. No introducir datos personales o empresariales individuales en los simuladores.\n\nEn Streamlit, los filtros y resultados se mantienen en la sesión y `.streamlit/config.toml` fija `gatherUsageStats = false`. Eso solo acredita esa configuración: no desactiva ni audita registros de Community Cloud, infraestructura o terceros. En Flutter Web, Firebase Hosting entrega archivos. La versión gratuita utiliza enlaces a Streamlit para las herramientas Python; la variante con API solo se utiliza si se configura expresamente. El comportamiento de proveedores se debe contrastar con sus políticas y configuración real; este repositorio no permite confirmar ausencia de IP, cookies, registros o analítica ni fijar sus plazos de retención.\n\nNo se verificaron consolas de producción ni políticas vigentes de los proveedores en esta revisión. La red del entorno impidió acceder a destinos ajenos a su lista permitida. El operador debe documentar por plataforma: proveedor y destino del backend, cuentas y formularios activos, registros de acceso/IP, cookies y almacenamiento local, analítica, finalidades, acceso, retención, eliminación y enlaces de contacto. Las políticas documentadas del proveedor y los ajustes observados del proyecto se registran por separado. Pendiente no significa desactivado.",
+        "filas": []
+      },
+      {
+        "titulo": "Referencias directas y alcance de la revisión normativa",
+        "texto": "Las referencias federales siguientes apuntan a textos legislativos, no a portales generales. La referencia local y el alcance de los artículos 20 a 23 se incorporan conforme a la retroalimentación docente. La consulta de textos oficiales vigentes fue bloqueada por la red de este entorno el 30 de noviembre de 2026; no se declara cotejo jurídico independiente ni validación del régimen transitorio. Antes del piloto, contrastar textos, reformas, autoridad y cómputo de plazos.\n\n- Constitución Política de los Estados Unidos Mexicanos: https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf\n- Ley Federal de Protección de Datos Personales en Posesión de los Particulares: https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf\n- Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados: https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf\n- Ley General de los Derechos de Niñas, Niños y Adolescentes: https://www.diputados.gob.mx/LeyesBiblio/pdf/LGDNNA.pdf\n- Ley Federal del Trabajo: https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf\n- Ley de Protección de Datos Personales en Posesión de Sujetos Obligados de la Ciudad de México, decreto publicado el 13 de julio de 2026, referencia facilitada en la retroalimentación: https://paot.org.mx/centro/leyes-normas-htmls/ley-de-protecci-n-3052.html\n- ISO/IEC 27001:2022, ficha de la norma: https://www.iso.org/standard/27001\n- ISO/IEC 27002:2022, ficha de la norma: https://www.iso.org/standard/75652.html\n- ISO/IEC 27701:2025, ficha de la norma: https://www.iso.org/standard/85819.html\n- Firebase, documentación de privacidad a contrastar con configuración del proyecto: https://firebase.google.com/support/privacy\n- Streamlit, documentación de seguridad a contrastar con el alojamiento: https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/trust-and-security\n\nCitar ISO no acredita certificación ni controles implementados. Los enlaces de referencia deben cotejarse antes de presentar una verificación normativa como concluida.",
+        "filas": []
+      }
+    ],
+    "fuente": "docs/privacidad/aviso-v1.1.md",
+    "sha256": "3fb287578506f7914448b2c2528d295c91d1f247b52db4467aa4f761a0887b2a"
+  },
+  "programa": {
+    "secciones": [
+      {
+        "titulo": "Ficha del programa social propuesto",
+        "texto": "",
+        "filas": []
+      },
+      {
+        "titulo": "Identidad y estado",
+        "texto": "**Nombre:** Orientación informada para el cuidado infantil en Iztapalapa.\n\n**Estado:** propuesta académica de factibilidad. La entrega actual utiliza registros sintéticos y fuentes institucionales públicas. No se ejecutó un piloto con familias, no se asignaron plazas reales y no existen convenios atribuidos a actores externos.\n\n**Responsable del escenario:** la asociación civil privada hipotética del aviso 1.1 decidiría las finalidades y medios de la orientación. Ese nombre es una figura de diseño, no una entidad constituida ni un contacto operativo. La participación pública o empresarial es una alternativa de colaboración; no cambia automáticamente el régimen jurídico del responsable.",
+        "filas": []
+      },
+      {
+        "titulo": "Problema y justificación",
+        "texto": "La información de servicios, horarios y disponibilidad está fragmentada. El diagnóstico combina tres piezas separadas: cobertura pública 0–2 de 2023 inferior al promedio de CDMX; volumen de población 0–4 de 2020 elevado en términos absolutos; y ausencia de vacantes fechadas en las 42 sedes de Iztapalapa compiladas por el directorio. No se fusionan estos universos en una estimación de familias desatendidas ni en un índice de prioridad validado. La justificación y cifras se desarrollan en HALLAZGOS_Y_DECISIONES.md.",
+        "filas": []
+      },
+      {
+        "titulo": "Objetivo general",
+        "texto": "Diseñar y evaluar la factibilidad de una orientación comprensible que permita a una persona adulta identificar opciones documentadas y reconocer qué información necesita confirmar directamente con el centro elegido.\n\n**Teoría de cambio propuesta:** información institucional trazable + explicación de límites + orientación por zona, servicio y horario → mejor comprensión de opciones → contacto informado con centros. La última transición y cualquier mejora de acceso, tiempo o empleo requieren una evaluación futura; no se presentan como resultados obtenidos.",
+        "filas": []
+      },
+      {
+        "titulo": "Población y criterios de acceso futuro",
+        "texto": "- Personas adultas cuidadoras que residan en Iztapalapa y busquen orientación sobre servicios infantiles para población de 0 a 5 años. Este rango define el diseño de orientación; no se calcula su tamaño sumando o extrapolando los datos 0–2 y 0–4.\n- Participación voluntaria y orientación gratuita. No se condiciona al empleador, cotización, ingreso, aportación empresarial o diagnóstico de salud.\n- Ante capacidad de orientación insuficiente: registrar orden de recepción, ofrecer un turno transparente y canal alternativo. Revisar barreras de acceso y criterios con la institución antes del piloto. El algoritmo no determina admisión ni prioridad social.\n- La elegibilidad para una inscripción, documentación y capacidad autorizada las determina el centro bajo su propio procedimiento y aviso.\n- No se prometen vacantes, subsidios, confirmación o atención. Publicar información no equivale a verificar institucionalmente un centro para operar convenios.",
+        "filas": []
+      },
+      {
+        "titulo": "Dos fases delimitadas",
+        "texto": "**Fase académica actual, sin captación de familias:** cuatro semanas propuestas de trabajo del equipo, no fechas ejecutadas: (1) revisar fichas y procedencia; (2) ejecutar escenarios sintéticos y documentar límites; (3) recorrer interfaz y privacidad con guiones internos; (4) consolidar hallazgos, costos y evaluación. Los 114 casos de evaluación son escenarios del algoritmo, no 114 personas ni una muestra representativa.\n\n**Fase operativa futura y condicionada:** ejercicio exploratorio de hasta 20 personas adultas voluntarias durante seis semanas, sujeto a responsable efectivo, canal atendido, revisión jurídica, acuerdo de centros cuando proceda y controles probados. Tamaño y duración son decisiones de diseño para acotar carga; no acreditan potencia estadística ni permiten inferir impacto poblacional. No está autorizada la captación por el solo hecho de entregar esta ficha. Los parámetros de propuestas históricas (tres empresas o seis meses) no se presentan como compromisos vigentes.",
+        "filas": []
+      },
+      {
+        "titulo": "Actores y responsabilidades propuestas",
+        "texto": "\nEl reparto financiero hipotético no crea una asociación público-privada formal ni autoriza transferir recursos públicos. Un futuro convenio debe precisar atribuciones, obligaciones, sostenibilidad y vigilancia. El aviso del escenario privado no se aplica automáticamente al tratamiento independiente de una entidad pública.",
+        "filas": [
+          {
+            "Actor": "Equipo académico",
+            "Función delimitada": "Preparación de datos, mantenimiento, escenarios y documentación; Marlon: integración, Karla: datos/GIS y aportación jurídica, Azael: simuladores y análisis empresarial",
+            "Estado": "Aportaciones documentadas; no sustituye responsable legal"
+          },
+          {
+            "Actor": "Asociación hipotética",
+            "Función delimitada": "Orientación y decisiones sobre tratamiento; designar enlace de privacidad y operador",
+            "Estado": "Escenario académico"
+          },
+          {
+            "Actor": "Familias",
+            "Función delimitada": "Consultar opciones y, voluntariamente, contactar directamente al centro",
+            "Estado": "Sin participantes reales incorporados"
+          },
+          {
+            "Actor": "Centros",
+            "Función delimitada": "Publicar o confirmar su información; gestionar por separado admisión y datos indispensables",
+            "Estado": "Sin convenio ni cupos operativos acreditados"
+          },
+          {
+            "Actor": "Institución pública eventual",
+            "Función delimitada": "Planeación y coordinación dentro de atribuciones; evaluar alternativas de infraestructura",
+            "Estado": "Sin acuerdo atribuido"
+          },
+          {
+            "Actor": "Empresas eventuales",
+            "Función delimitada": "Explorar aportaciones y recibir exclusivamente indicadores públicos agregados o escenarios sintéticos",
+            "Estado": "Sin aportaciones ni ahorros observados"
+          }
+        ]
+      },
+      {
+        "titulo": "Actividades y flujo",
+        "texto": "1. Consultar fuentes y registrar periodo, red, sede y campos faltantes; conservar la distinción entre horario, capacidad y vacante fechada.\n2. Ofrecer consulta anónima del mapa y directorio; indicar que la dirección corresponde a instalaciones, no hogares.\n3. Ejecutar ejemplos sintéticos de compatibilidad y explicar sus motivos. En la versión gratuita Flutter abre la interfaz de Streamlit; no necesita una API de pago.\n4. En un futuro piloto autorizado, orientar con zona aproximada, rango de edad y horario; usar un medio de contacto solo si se solicita respuesta.\n5. La persona contacta directamente al centro. El Observatorio no envía expedientes, recaba salud ni confirma inscripción.\n6. Cerrar la orientación y aplicar las reglas propuestas del aviso 1.1: 30 días para aclaraciones después del cierre; bloqueo justificado cuando proceda y respaldos de hasta 90 días como diseño sujeto a validación. No son controles de retención ya desplegados.",
+        "filas": []
+      },
+      {
+        "titulo": "Recursos y sostenibilidad",
+        "texto": "La demostración académica utiliza el repositorio, datos públicos preparados, tiempo del equipo, Firebase Hosting existente y Streamlit Community Cloud. No se vinculó facturación ni se contrató una API de pago; los servicios gratuitos pueden suspenderse por cuota o inactividad. Se necesita mantenimiento y actualización; costo monetario de alojamiento gratuito no significa ausencia de trabajo o recursos.\n\nLa operación real requeriría horas de orientación, canal institucional, formación, controles, respaldo, actualización y seguimiento. Su presupuesto está pendiente y debe separarse del costo de operar un centro de cuidado. Los $14.62 millones indicativos corresponden a un centro tipo, no al presupuesto de este portal ni de una asociación de orientación. Tampoco el reparto entre empresas demuestra disponibilidad de financiamiento.",
+        "filas": []
+      },
+      {
+        "titulo": "Indicadores y evaluación",
+        "texto": "\nPara una evaluación futura: predefinir preguntas, instrumentos, finalidad y minimización; medir factibilidad primero. Un grupo de hasta 20 personas serviría para explorar problemas de operación y comprensión, no para afirmar eficacia causal ni rentabilidad. No abrir formularios reales hasta resolver las condiciones previas.",
+        "filas": [
+          {
+            "Indicador": "Trazabilidad de fichas usadas",
+            "Fórmula / instrumento": "Fichas con fuente, periodo o advertencia explícita / fichas revisadas",
+            "Estado y criterio propuesto": "Meta de diseño 100%; debe auditarse contenido, no solo columnas"
+          },
+          {
+            "Indicador": "Información de vacantes",
+            "Fórmula / instrumento": "Sedes con vacantes y fecha de corte / sedes documentadas",
+            "Estado y criterio propuesto": "Base documental Iztapalapa: 0/42; registrar actualización, no interpretarlo como cero plazas"
+          },
+          {
+            "Indicador": "Restricciones del algoritmo",
+            "Fórmula / instrumento": "Recomendaciones incompatibles o exceso de cupos / recomendaciones",
+            "Estado y criterio propuesto": "Cero violaciones en los casos ejecutados; no prueba centros reales"
+          },
+          {
+            "Indicador": "Sensibilidad al orden",
+            "Fórmula / instrumento": "Ganadores y cardinalidad bajo permutaciones de entradas fijas",
+            "Estado y criterio propuesto": "Reportar diferencias; no prometer igualdad de acceso"
+          },
+          {
+            "Indicador": "Comprensión de límites",
+            "Fórmula / instrumento": "Guion: distinguir horario, capacidad, vacante y recomendación",
+            "Estado y criterio propuesto": "Propuesta futura; no se reportan resultados de personas"
+          },
+          {
+            "Indicador": "Orientación completada",
+            "Fórmula / instrumento": "Solicitudes con respuesta y cierre / solicitudes recibidas",
+            "Estado y criterio propuesto": "Solo para piloto autorizado; resultado actual no disponible"
+          },
+          {
+            "Indicador": "Tiempo de respuesta",
+            "Fórmula / instrumento": "Mediana entre recepción y primera orientación",
+            "Estado y criterio propuesto": "Línea base y meta por acordar con capacidad real"
+          },
+          {
+            "Indicador": "Equidad del acceso",
+            "Fórmula / instrumento": "Revisar barreras y atención por zona con agregación y evaluación de reidentificación",
+            "Estado y criterio propuesto": "No recolectar diagnósticos o empleo individual para este fin"
+          },
+          {
+            "Indicador": "Impacto en cuidado o empleo",
+            "Fórmula / instrumento": "Diseño de evaluación separado con seguimiento y referencia comparable",
+            "Estado y criterio propuesto": "No medido; un antes/después aislado no acredita causalidad"
+          }
+        ]
+      },
+      {
+        "titulo": "Riesgos y decisión de continuidad",
+        "texto": "Riesgos: datos desactualizados, confundir recomendaciones con reservas, exclusión por afiliación empresarial, asignación dependiente del orden, reidentificación por cruces, interrupción del alojamiento y falta de sostenibilidad. Mitigaciones propuestas: fechas y advertencias visibles, acceso no condicionado al empleador, revisión del algoritmo, minimización, canal institucional y plan de actualización.\n\n**Continuar a operación solo si** existe responsable y contacto efectivos, inventario consistente, revisión de fuentes, controles probados y criterios de acceso acordados. **Detener o corregir** ante exposición de datos, disponibilidad no acreditada presentada como real o ausencia de autorización. El equipo no declara cumplimiento jurídico completo, participantes, convenios, centros operativos ni impacto que no ha medido.",
+        "filas": []
+      },
+      {
+        "titulo": "Inclusión y apoyos",
+        "texto": "La orientación propuesta no debe excluir por discapacidad. Conserva su alcance infantil de 0 a 5 años en Iztapalapa; no ofrece un servicio especializado para otras edades. Antes de orientar habría que confirmar con cada centro las edades, accesibilidad y apoyos disponibles, sin prometer admisión o atención que no esté verificada. No se recaban diagnósticos ni expedientes médicos en esta demostración. Las personas con discapacidad pueden requerir apoyos distintos y también ser cuidadoras; no se presupone dependencia.\n\nLa estimación de costos infantiles no incorpora una valoración de adaptaciones o atención especializada. Una ampliación requeriría un diseño y presupuesto propios, con participación de personas con discapacidad.",
+        "filas": []
+      }
+    ],
+    "fuente": "docs/entrega/FICHA_PROGRAMA_SOCIAL.md",
+    "sha256": "14c12aa525185cd8ae065b5ef8c048e06d8e6cd2ec84152bce918845fb9e4123"
+  }
+}

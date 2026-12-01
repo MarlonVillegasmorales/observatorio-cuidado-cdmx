@@ -58,12 +58,16 @@ def mostrar_directorio(grupos, clave):
         st.write(u["red"], "·", u["domicilio"])
         if "apertura" in u:
             st.write(f"Horario {u['apertura']}–{u['cierre']} · {u['periodo_horario']}")
+        if not u.get("apertura"):
+            st.write("Horario: Por confirmar")
+        st.write("Edades atendidas: confirmar directamente con el centro")
         if "apertura_extra" in u:
             st.write(f"Horario extraordinario {u['apertura_extra']}–{u['cierre_extra']}")
         cap = u.get("capacidad_exacta") or (f"{u['capacidad_min']}–{u['capacidad_max']}" if "capacidad_min" in u else f"hasta {u['capacidad_max']}" if "capacidad_max" in u else None)
         if cap:
             st.write(f"Capacidad {cap} · {u['periodo_capacidad']}")
-        st.write(f"Vacantes: {u['vacantes']} · {u['fecha_vacantes']}" if u.get("fecha_vacantes") else "Vacantes: sin dato fechado")
+        if not cap: st.write("Capacidad: Por confirmar")
+        st.write(f"Vacantes: {u['vacantes']} · {u['fecha_vacantes']}" if u.get("fecha_vacantes") else "Vacantes: Por confirmar (sin dato fechado)")
         st.markdown(f"[Fuente del directorio]({u['fuente_url']}) · {u['periodo_fuente']}")
         if "fuente_capacidad_url" in u:
             st.markdown(f"[Fuente de capacidad]({u['fuente_capacidad_url']})")

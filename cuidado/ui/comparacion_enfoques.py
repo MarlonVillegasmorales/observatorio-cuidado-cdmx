@@ -1,60 +1,48 @@
-"""Comparación pública con escenarios preparados, compartidos con Flutter."""
+"""Presentación de escenarios preparados; sin cambiar los cálculos canónicos."""
 import json
 from decimal import Decimal
-
+from cuidado.config import ROOT_DIR
 import pandas as pd
 import streamlit as st
 
-from cuidado.config import ROOT_DIR
+
+def datos_redisenio():
+    return json.loads((ROOT_DIR/'cliente_flutter/assets/data/redisenio.json').read_text())
 
 
-def mostrar_comparacion():
-    d = json.loads((ROOT_DIR/'cliente_flutter/assets/data/comparacion_enfoques.json').read_text())
-    st.subheader(d['titulo'])
-    st.write(d['pregunta'])
-    st.info(d['alcance'])
-    with st.expander('Datos documentados y supuestos de la comparación'):
-        st.write(d['fuente'])
-        st.markdown(f"[Consultar fuente original]({d['url_fuente']}#page=146)")
-        for k in ('justificacion', 'regla_costos', 'regla_financiamiento', 'precision'):
-            st.write(d['supuestos'][k])
-        st.write(d['operador'])
-    nombre = st.selectbox('Escenario de demostración', [s['nombre'] for s in d['escenarios']],
-                          index=1, key='comparacion_escenario')
-    s = next(s for s in d['escenarios'] if s['nombre'] == nombre)
+def mostrar_comparacion(solo_publico=False):
+    d=datos_redisenio();tipo='publico' if solo_publico else 'mixto'
+    st.markdown('<span class="tag-supuesto">Simulación</span>',unsafe_allow_html=True)
+    nombre=st.selectbox('Escenario de demostración',[s['nombre'] for s in d['escenarios']],index=1,key='presupuesto_escenario' if solo_publico else 'comparacion_escenario')
+    st.caption('Importes en MXN al año · M = millones')
+    s=next(s for s in d['escenarios'] if s['nombre']==nombre);v=s['valores'];c=s['cifras'];p=s['presentacion'][tipo]
+    from cuidado.ui.presentacion import datos_clave
+    datos_clave([(s['costo_legible'],'Operación estimada','Centro tipo · 117 lugares'),(f"${Decimal(v[tipo]['financiamiento'])/1_000_000:,.2f} M/año",'Financiamiento hipotético','Presupuesto fijo'),(p['monto'],p['estado'],'Saldo anual simulado')] if solo_publico else [(s['aporte_legible'],'Aportación por empresa','Monto fijo hipotético'),(str(v['empresas']),'Empresas participantes','Sin empresas inscritas'),(p['monto'],p['estado'],'Saldo anual simulado')],supuesto=True)
+    if p['estado']=='Faltante':st.error(p['frase'])
+    else:st.info(p['frase'])
     st.caption(s['resumen'])
-    a, b = st.columns(2)
-    a.metric('Operación anual del mismo servicio', s['cifras']['costo_anual'])
-    b.metric('Costo anual por lugar ocupado', s['cifras']['costo_por_ocupado'])
-    st.caption('La menor ocupación no reduce automáticamente el gasto anual: se mantiene el servicio y la plantilla teórica.')
-    for col, clave, nombre in zip(st.columns(2), ('publico', 'mixto'), ('Enfoque público', 'Alianza público privada')):
-        c = s['cifras'][clave]
-        with col, st.container(border=True):
-            st.subheader(nombre)
-            st.write('Aportación pública anual: '+c['aporte_publico'])
-            st.write('Aportación empresarial anual: '+c['aporte_empresas'])
-            st.write('Financiamiento disponible hipotético: '+c['financiamiento'])
-            st.metric('Faltante por financiar', c['faltante'])
-            st.write('Excedente teórico: '+c['excedente'])
-    st.caption('Aportación anual fija aproximada por empresa: '+s['cifras']['aporte_por_empresa']+'. No hay empresas inscritas ni aportaciones comprometidas.')
-    v=s['valores']
-    grafica=pd.DataFrame({'Millones de pesos MXN':[float(Decimal(v['costo_anual'])/1_000_000),float(Decimal(v['publico']['financiamiento'])/1_000_000),float(Decimal(v['mixto']['financiamiento'])/1_000_000)]},index=['Costo común','Financiamiento público','Financiamiento de la alianza'])
-    st.bar_chart(grafica, horizontal=True)
-    st.write(d['conclusion'])
-    for decision in d['decisiones']:
-        st.write(decision)
-    with st.expander('Qué demuestra y qué falta medir'):
-        for i in d['indicadores']:
-            st.write('**'+i['enfoque']+' — demostrable:** '+i['demostrado'])
-            st.write('**Pendiente:** '+i['pendiente'])
+    etiquetas=['Costo común','Financiamiento público']+([] if solo_publico else ['Financiamiento de la alianza'])
+    valores=[float(Decimal(v['costo_anual'])/1_000_000),float(Decimal(v['publico']['financiamiento'])/1_000_000)]+([] if solo_publico else [float(Decimal(v['mixto']['financiamiento'])/1_000_000)])
+    st.bar_chart(pd.DataFrame({'Millones de MXN/año':valores},index=etiquetas),horizontal=True)
+    st.caption('Barras desde cero, escala común. La colaboración redistribuye quién paga; no demuestra menor costo ni ahorro observado.')
+    with st.expander('Desglose, fuentes y supuestos'):
+        st.write('Operación anual del mismo servicio: '+c['costo_anual'])
+        st.write('Costo anual por lugar ocupado: '+c['costo_por_ocupado'])
+        st.write('Aportación fija por empresa: '+c['aporte_por_empresa'])
+        for enfoque in (['publico'] if solo_publico else ['publico','mixto']):
+            st.write('**'+('Enfoque público' if enfoque=='publico' else 'Alianza público privada')+'**')
+            for campo,label in [('aporte_publico','Aportación pública'),('aporte_empresas','Empresas'),('financiamiento','Financiamiento'),('faltante','Faltante'),('excedente','Excedente teórico')]:st.write(label+': '+c[enfoque][campo])
+        st.write('Costo = referencia × (1 + variación/100). Costo por lugar ocupado = costo / ocupados. Aportación empresarial = aportación fija por empresa × empresas. Faltante = máximo(costo − financiamiento, 0). Excedente = máximo(financiamiento − costo, 0).')
+        st.write(d['fuente']);st.markdown(f"[Fuente original]({d['url_fuente']})")
+        for k in ('justificacion','regla_costos','regla_financiamiento','precision'):st.write(d['supuestos'][k])
         st.warning(d['limites'])
-    with st.expander('Recorrido con solicitudes ficticias'):
-        st.write(d['busqueda']['resumen'])
-        for x in d['busqueda']['ejemplos']:
-            st.write(x['solicitud']+': '+x['explicacion'])
-        st.write(d['busqueda']['orden'])
-        st.caption(d['busqueda']['limite'])
-        st.write('Abre Probar búsqueda desde Inicio para ejecutar la herramienta.')
-    out=ROOT_DIR/'docs/entrega'
-    st.download_button('Descargar ficha de los dos enfoques (PDF)', (out/'DEMOSTRACION_ENFOQUES.pdf').read_bytes(), file_name='DEMOSTRACION_ENFOQUES.pdf', mime='application/pdf')
-    st.download_button('Descargar escenarios y cálculos (CSV)', (out/'ESCENARIOS_ENFOQUES.csv').read_bytes(), file_name='ESCENARIOS_ENFOQUES.csv', mime='text/csv')
+    st.download_button(f"Descargar escenario {s['nombre']} (CSV)",(ROOT_DIR/'docs/entrega'/s['csv']).read_bytes(),file_name=s['csv'],mime='text/csv',key=('csv_publico_' if solo_publico else 'csv_alianza_')+s['id'])
+
+
+def mostrar_evaluacion():
+    b=datos_redisenio()['busqueda']
+    with st.expander('Cómo comprobamos las recomendaciones'):
+        st.caption('Simulación · evaluación reproducible de 114 casos')
+        st.write(b['resumen'])
+        for x in b['ejemplos']:st.write(x['solicitud']+': '+x['explicacion'])
+        st.write(b['orden']);st.caption(b['limite'])

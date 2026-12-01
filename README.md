@@ -100,3 +100,9 @@ Inicio → Comparar los dos enfoques → Proyecto permite elegir Favorable, Cent
 - [Escenarios y cálculos CSV](docs/entrega/ESCENARIOS_ENFOQUES.csv).
 - Supuestos: `data/analisis_cierre/supuestos_comparacion.json`; cálculo canónico: `cuidado/services/comparacion_enfoques.py`.
 - Ambas apps leen el mismo `cliente_flutter/assets/data/comparacion_enfoques.json`. Reconstruir con `.venv/bin/python -m scripts.construir_cierre_academico` y `python scripts/generar_informe_cierre.py`.
+
+### Interfaz por tareas
+
+Proyecto contiene cuatro bloques breves. Los hallazgos están en Comparar; la cobertura, el programa propuesto y el contexto de discapacidad, en Propuesta pública; los perfiles financieros, en Alianza; la evaluación, en Búsqueda demo; y el reparto editable, en Simuladores. El aviso integral se consulta dentro de la app mediante el vínculo permanente Aviso de privacidad. Las descargas del recorrido son CSV del escenario seleccionado.
+
+El [inventario de redistribución](docs/redisenio/INVENTARIO.md) conserva el destino y respaldo de cada bloque; la [validación](docs/redisenio/VALIDACION.json) separa las comprobaciones locales de la publicación. `python -m scripts.preparar_redisenio` reconstruye lecturas y CSV desde las fuentes existentes; también se ejecuta al reconstruir el cierre académico.

@@ -33,7 +33,10 @@ def test_privacidad_desde_inicio_y_regreso_al_mapa():
     assert "2026-11-30" in textos
     assert "no habilita captación de datos reales" in textos
     descargas = app.get("download_button")
-    assert {d.label for d in descargas} == {"Descargar aviso (PDF)", "Descargar informe corregido (PDF)"}
+    assert not descargas
+    assert "Procedimiento académico ARCO, negativa y revocación" in textos
+    app.button(key="volver_privacidad").click().run()
+    assert app.session_state["seccion_activa"] == "Inicio"
     app.button(key="nav_mapa").click().run()
     assert not app.exception
     assert app.session_state["seccion_activa"] == "Mapa"

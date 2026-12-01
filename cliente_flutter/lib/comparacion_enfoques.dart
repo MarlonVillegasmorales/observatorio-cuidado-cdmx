@@ -1,131 +1,195 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
+
+import 'presentacion.dart';
 import 'herramientas_nativas.dart'
     if (dart.library.js_interop) 'herramientas_web.dart';
 
-/// Ambos clientes muestran el mismo cálculo canónico, preparado en Python.
 class ComparacionEnfoques extends StatefulWidget {
-  const ComparacionEnfoques({super.key});
+  const ComparacionEnfoques({super.key, this.soloPublico = false});
+  final bool soloPublico;
   @override
   State<ComparacionEnfoques> createState() => _ComparacionEnfoquesState();
 }
 
 class _ComparacionEnfoquesState extends State<ComparacionEnfoques> {
-  late final Future<Map<String, dynamic>> datos = rootBundle
-      .loadString('assets/data/comparacion_enfoques.json')
-      .then((raw) => jsonDecode(raw) as Map<String, dynamic>);
   String seleccionado = 'central';
-
-  Widget texto(String value) => Padding(
-      padding: const EdgeInsets.only(bottom: 10), child: Text(value));
-
-  Widget tarjeta(String titulo, Map<String, dynamic> c) => Card(
-        child: Padding(padding: const EdgeInsets.all(16), child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(titulo, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 12),
-            texto('Aportación pública anual: ${c['aporte_publico']}'),
-            texto('Aportación empresarial anual: ${c['aporte_empresas']}'),
-            texto('Financiamiento disponible hipotético: ${c['financiamiento']}'),
-            Text('Faltante por financiar: ${c['faltante']}',
-                style: const TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 12),
-            texto('Excedente teórico: ${c['excedente']}'),
-          ],
-        )),
-      );
-
-  Widget documento(String label, String archivo) {
-    final url = 'https://proyecto-cuidado-21dcb.web.app/entrega/$archivo';
-    if (!kIsWeb) return texto('$label: $url');
-    return OutlinedButton.icon(
-        onPressed: () => abrirHerramienta(Uri.base.resolve('entrega/$archivo').toString()),
-        icon: const Icon(Icons.download), label: Text(label));
-  }
-
   @override
-  Widget build(BuildContext context) => FutureBuilder<Map<String, dynamic>>(
-    future: datos,
-    builder: (context, snapshot) {
-      if (snapshot.hasError) {
-        return const Text('No se pudo cargar la comparación. Consulta la ficha de demostración en el informe.');
-      }
-      if (!snapshot.hasData) return const Text('Cargando comparación…');
-      final d = snapshot.data!;
+  Widget build(BuildContext context) => DatosPreparados(
+    builder: (context, d) {
       final escenarios = (d['escenarios'] as List).cast<Map<String, dynamic>>();
       final s = escenarios.firstWhere((s) => s['id'] == seleccionado);
-      final c = s['cifras'] as Map<String, dynamic>;
-      final v = s['valores'] as Map<String, dynamic>;
-      final supuestos = d['supuestos'] as Map<String, dynamic>;
-      final busqueda = d['busqueda'] as Map<String, dynamic>;
-      final montos = [double.parse(v['costo_anual']),
-        double.parse(v['publico']['financiamiento']), double.parse(v['mixto']['financiamiento'])];
-      final maximo = montos.reduce((a, b) => a > b ? a : b);
-      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(d['titulo'], style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 12),
-        texto(d['pregunta']),
-        texto(d['alcance']),
-        ExpansionTile(title: const Text('Datos documentados y supuestos de la comparación'),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          children: [texto(d['fuente']), texto(d['url_fuente']),
-            for (final k in ['justificacion', 'regla_costos', 'regla_financiamiento', 'precision']) texto(supuestos[k]),
-            texto(d['operador'])]),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<String>(
-          initialValue: seleccionado,
-          decoration: const InputDecoration(labelText: 'Escenario de demostración'),
-          isExpanded: true,
-          items: [for (final s in escenarios) DropdownMenuItem(value: s['id'] as String, child: Text(s['nombre']))],
-          onChanged: (value) { if (value != null) setState(() => seleccionado = value); },
-        ),
-        const SizedBox(height: 16),
-        texto(s['resumen']),
-        texto('Operación anual del mismo servicio: ${c['costo_anual']}'),
-        texto('Costo anual por lugar ocupado: ${c['costo_por_ocupado']}'),
-        texto('La menor ocupación no reduce automáticamente el gasto anual: se mantiene el servicio y la plantilla teórica.'),
-        LayoutBuilder(builder: (context, constraints) {
-          final publico = tarjeta('Enfoque público', c['publico']);
-          final mixto = tarjeta('Alianza público privada', c['mixto']);
-          if (constraints.maxWidth < 650) return Column(children: [publico, mixto]);
-          return Row(crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: publico), Expanded(child: mixto)]);
-        }),
-        texto('Aportación anual fija aproximada por empresa: ${c['aporte_por_empresa']}. No hay empresas inscritas ni aportaciones comprometidas.'),
-        const SizedBox(height: 8),
-        for (var i = 0; i < montos.length; i++) Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${['Costo común', 'Financiamiento público', 'Financiamiento de la alianza'][i]}: ${(montos[i]/1000000).toStringAsFixed(2)} millones MXN'),
-            const SizedBox(height: 5),
-            LinearProgressIndicator(value: montos[i]/maximo, minHeight: 10,
-              semanticsLabel: ['Costo común', 'Financiamiento público', 'Financiamiento de la alianza'][i]),
-          ])),
-        texto(d['conclusion']),
-        for (final decision in d['decisiones'] as List) texto(decision),
-        ExpansionTile(title: const Text('Qué demuestra y qué falta medir'),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final i in d['indicadores'] as List) ...[
-              texto('${i['enfoque']} — demostrable: ${i['demostrado']}'),
-              texto('Pendiente: ${i['pendiente']}')],
-            texto(d['limites']),
-          ]),
-        ExpansionTile(title: const Text('Recorrido con solicitudes ficticias'),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          children: [texto(busqueda['resumen']),
-            for (final x in busqueda['ejemplos'] as List) texto('${x['solicitud']}: ${x['explicacion']}'),
-            texto(busqueda['orden']), texto(busqueda['limite']),
-            texto('Abre Probar búsqueda desde Inicio para ejecutar la herramienta.')]),
-        const SizedBox(height: 12),
-        Wrap(spacing: 12, runSpacing: 8, children: [
-          documento('Ficha de los dos enfoques (PDF)', 'DEMOSTRACION_ENFOQUES.pdf'),
-          documento('Escenarios y cálculos (CSV)', 'ESCENARIOS_ENFOQUES.csv'),
-        ]),
-      ]);
+      final v = s['valores'];
+      final c = s['cifras'];
+      final tipo = widget.soloPublico ? 'publico' : 'mixto';
+      final p = s['presentacion'][tipo];
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Etiqueta('Simulación'),
+          DropdownButtonFormField<String>(
+            initialValue: seleccionado,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              labelText: 'Escenario de demostración',
+            ),
+            items: [
+              for (final s in escenarios)
+                DropdownMenuItem(
+                  value: s['id'] as String,
+                  child: Text(s['nombre']),
+                ),
+            ],
+            onChanged: (value) {
+              if (value != null) setState(() => seleccionado = value);
+            },
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Importes en MXN al año · M = millones',
+            style: TextStyle(fontSize: 12),
+          ),
+          GrupoDatos(
+            children: widget.soloPublico
+                ? [
+                    DatoClave(
+                      s['costo_legible'],
+                      'Operación estimada',
+                      'Centro tipo · 117 lugares',
+                      color: ambar,
+                    ),
+                    DatoClave(
+                      '\$${(double.parse(v[tipo]['financiamiento']) / 1000000).toStringAsFixed(2)} M/año',
+                      'Financiamiento hipotético',
+                      'Presupuesto fijo del caso central',
+                      color: ambar,
+                    ),
+                    DatoClave(
+                      p['monto'],
+                      p['estado'],
+                      'Saldo anual simulado',
+                      color: p['estado'] == 'Faltante' ? rojo : ambar,
+                    ),
+                  ]
+                : [
+                    DatoClave(
+                      s['aporte_legible'],
+                      'Aportación por empresa',
+                      'MXN al año · monto fijo hipotético',
+                      color: ambar,
+                    ),
+                    DatoClave(
+                      '${v['empresas']}',
+                      'Empresas participantes',
+                      'Supuesto; sin empresas inscritas',
+                      color: ambar,
+                    ),
+                    DatoClave(
+                      p['monto'],
+                      p['estado'],
+                      'Saldo anual simulado',
+                      color: p['estado'] == 'Faltante' ? rojo : ambar,
+                    ),
+                  ],
+          ),
+          Text(
+            p['frase'],
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: p['estado'] == 'Faltante' ? rojo : ambar,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Gasto: ${v['variacion_pct']}% frente a la referencia. ${s['resumen']}',
+          ),
+          const SizedBox(height: 16),
+          BarrasImportes(
+            labels: widget.soloPublico
+                ? ['Costo común', 'Financiamiento público']
+                : [
+                    'Costo común',
+                    'Financiamiento público',
+                    'Financiamiento de la alianza',
+                  ],
+            values: [
+              double.parse(v['costo_anual']),
+              double.parse(v['publico']['financiamiento']),
+              if (!widget.soloPublico)
+                double.parse(v['mixto']['financiamiento']),
+            ],
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'La colaboración redistribuye quién paga. No demuestra menor costo ni ahorro observado.',
+          ),
+          ExpansionTile(
+            title: const Text('Desglose, fuentes y supuestos'),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Operación anual del mismo servicio: ${c['costo_anual']}\nCosto anual por lugar ocupado: ${c['costo_por_ocupado']}\nAportación fija por empresa: ${c['aporte_por_empresa']}',
+              ),
+              for (final e
+                  in widget.soloPublico ? ['publico'] : ['publico', 'mixto'])
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Text(
+                    '${e == 'publico' ? 'Enfoque público' : 'Alianza público privada'}\nAportación pública: ${c[e]['aporte_publico']}\nEmpresas: ${c[e]['aporte_empresas']}\nFinanciamiento: ${c[e]['financiamiento']}\nFaltante: ${c[e]['faltante']}\nExcedente teórico: ${c[e]['excedente']}',
+                  ),
+                ),
+              const Text(
+                'Costo = referencia × (1 + variación/100). Costo por lugar ocupado = costo / ocupados. Aporte empresarial = aporte fijo por empresa × empresas. Faltante = máximo(costo − financiamiento, 0). Excedente = máximo(financiamiento − costo, 0).',
+              ),
+              Text(d['fuente']),
+              EnlaceFuente(d['url_fuente']),
+              for (final k in [
+                'justificacion',
+                'regla_costos',
+                'regla_financiamiento',
+                'precision',
+              ])
+                Text(d['supuestos'][k]),
+              Text(d['limites']),
+            ],
+          ),
+          if (kIsWeb)
+            OutlinedButton.icon(
+              onPressed: () => abrirHerramienta(
+                Uri.base.resolve('entrega/${s['csv']}').toString(),
+              ),
+              icon: const Icon(Icons.download),
+              label: Text('Descargar escenario ${s['nombre']} (CSV)'),
+            )
+          else
+            Text(
+              'CSV: https://proyecto-cuidado-21dcb.web.app/entrega/${s['csv']}',
+            ),
+        ],
+      );
     },
+  );
+}
+
+class EvaluacionBusqueda extends StatelessWidget {
+  const EvaluacionBusqueda({super.key});
+  @override
+  Widget build(BuildContext context) => DatosPreparados(
+    builder: (context, d) => ExpansionTile(
+      title: const Text('Cómo comprobamos las recomendaciones'),
+      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Etiqueta('Simulación'),
+        Text(d['busqueda']['resumen']),
+        for (final x in d['busqueda']['ejemplos'] as List)
+          Text('${x['solicitud']}: ${x['explicacion']}'),
+        Text(d['busqueda']['orden']),
+        Text(d['busqueda']['limite']),
+        const Text(
+          'Evaluación reproducible: 114 casos, incluidos horarios, radio, capacidad y orden. Una recomendación no confirma disponibilidad real.',
+        ),
+      ],
+    ),
   );
 }

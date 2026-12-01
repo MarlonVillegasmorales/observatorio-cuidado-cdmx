@@ -279,11 +279,11 @@ def mostrar_comparativo_alcaldias() -> None:
     mapa_seleccion = st.session_state.get("mapa_alcaldia_selector", "")
     if "comparativo_seleccion_a" not in st.session_state:
         st.session_state["comparativo_seleccion_a"] = (
-            mapa_seleccion if mapa_seleccion in claves else claves[0]
+            mapa_seleccion if mapa_seleccion in claves else "09007" if "09007" in claves else claves[0]
         )
     if "comparativo_seleccion_b" not in st.session_state:
         st.session_state["comparativo_seleccion_b"] = next(
-            clave for clave in claves if clave != st.session_state["comparativo_seleccion_a"]
+            clave for clave in (["09015"] if "09015" in claves and st.session_state["comparativo_seleccion_a"] != "09015" else claves) if clave != st.session_state["comparativo_seleccion_a"]
         )
     if "comparativo_alcaldia_a" not in st.session_state:
         st.session_state["comparativo_alcaldia_a"] = st.session_state["comparativo_seleccion_a"]
