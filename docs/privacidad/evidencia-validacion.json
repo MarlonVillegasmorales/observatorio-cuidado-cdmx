@@ -54,8 +54,6 @@
     "inspeccion": "Render de aviso página 1 e informe página 5; tablas legibles, sin recortes observados en las páginas inspeccionadas"
   },
   "no_ejecutado": [
-    "Despliegue Firebase Hosting",
-    "Comprobación de documentos de producción",
     "Auditoría de consolas y políticas de alojamiento",
     "Cotejo normativo oficial vigente"
   ],
@@ -91,5 +89,35 @@
     "diagnostico": "Hosting aplicaba la regla general immutable después de reglas de entrada específicas; se observó max-age=31536000 en main.dart.js y max-age=86400 en aviso.json",
     "correccion": "Reglas específicas al final, privacidad no-store y rutas de entrada/documentos versionadas para evitar cachés antiguas",
     "compatibilidad": "Se mantienen nombres estables y originales; alias versionados generados desde las mismas fuentes"
+  },
+  "publicacion": {
+    "codigo": "main: 10f5700 (fuentes y caché de la aplicación)",
+    "firebase": {
+      "url": "https://proyecto-cuidado-21dcb.web.app",
+      "release": "projects/proyecto-cuidado-21dcb/sites/proyecto-cuidado-21dcb/versions/77acbef07262c589",
+      "release_time_utc": "2026-12-01T03:07:16.108Z",
+      "deploy_status": "success",
+      "privacidad": "1.1",
+      "navegador": "Ambos PDF descargados y cotejados con el checkout; Inicio → búsqueda gratuita abre Streamlit con solo seccion=busqueda",
+      "cache": "Cache-Control: no-cache, no-store, must-revalidate confirmado en main.dart.js y aviso-v1.1.json"
+    },
+    "streamlit": {
+      "url": "https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/",
+      "privacidad": "1.1",
+      "descargas": [
+        {
+          "documento": "aviso.pdf",
+          "sha256": "e973b059ce61c6ef03b04300aa6d2737df40bcc69716f025a7b9084827d52042"
+        },
+        {
+          "documento": "informe.pdf",
+          "sha256": "50bbb299b3e7783235a3687f0312c02459f6ad8ea087b34d6ade437b8ef18f07"
+        }
+      ],
+      "busqueda": "recorrido completo",
+      "simuladores": "cálculo correcto"
+    },
+    "seguridad_prueba": "TLS permaneció activo. Chromium usó la CA del proxy ya instalada por el entorno; no se deshabilitó verificación.",
+    "costos": "Sin vincular facturación ni crear backend de pago. APIs Run/Functions continuaron DISABLED tras rechazo por falta de facturación. Hosting y Streamlit existentes; sujetos a cuotas y suspensión gratuitas."
   }
 }

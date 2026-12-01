@@ -45,3 +45,12 @@ Los originales, fuentes Markdown y generador permiten revisar cambios futuros si
 ## Actualización de caché
 
 Se corrigió el orden de las cabeceras de Hosting: las reglas específicas de entradas y privacidad se aplican después de las generales. Bootstrap y código principal usan una URL de actualización; Flutter carga `aviso-v1.1.json` y los PDF versionados para evitar versiones antiguas almacenadas en navegadores. El generador conserva también los nombres estables y los originales. Estas rutas se validan contra el contenido de las fuentes.
+
+## Publicación comprobada
+
+- Firebase Hosting: https://proyecto-cuidado-21dcb.web.app/ — despliegue confirmado; navegador público verificó aviso 1.1, descargas idénticas al checkout y apertura de búsqueda gratuita en Streamlit.
+- Streamlit: https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/ — se despertó la aplicación suspendida por inactividad; en su iframe público se verificaron aviso 1.1, ambos PDF, recorrido completo de búsqueda y cálculo del simulador.
+- Se comprobó que las cabeceras de entradas y privacidad ya exigen revalidación. La evidencia identifica release y hashes. Se mantienen originales y funciones existentes.
+- No se vinculó facturación. Se utilizan los servicios gratuitos existentes; al agotar cuotas o por inactividad pueden pausarse. No se despliega una API de pago ni se usan límites de facturación como sustituto de una cuota gratuita.
+
+Las verificaciones de alojamiento y funcionamiento no resuelven por sí mismas el cotejo jurídico ni la auditoría de registros/analítica; esos pendientes continúan identificados en el informe.
