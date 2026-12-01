@@ -90,11 +90,11 @@ existente y sus comprobaciones están registradas en la evidencia de privacidad.
 
 ### Discapacidad y cuidados
 
-Inicio muestra un contexto histórico de CDMX (ENUT 2019, análisis de Evalúa), separado de los indicadores infantiles. Proyecto muestra tres hallazgos y decisiones. Ambas apps leen `cliente_flutter/assets/data/contexto_cuidados.json`, generado con `.venv/bin/python -m scripts.preparar_contexto_cuidados`. Fuente cotejada y alcance en `data/analisis_cierre/contexto_discapacidad.json`. No se recopilan diagnósticos ni se certifica accesibilidad de centros; el enfoque infantil en Iztapalapa se conserva.
+Propuesta pública muestra un contexto histórico de CDMX (ENUT 2019, análisis de Evalúa), separado de los indicadores infantiles. Comparar muestra tres hallazgos y decisiones. Ambas apps leen `cliente_flutter/assets/data/contexto_cuidados.json`, generado con `.venv/bin/python -m scripts.preparar_contexto_cuidados`. Fuente cotejada y alcance en `data/analisis_cierre/contexto_discapacidad.json`. No se recopilan diagnósticos ni se certifica accesibilidad de centros; el enfoque infantil en Iztapalapa se conserva.
 
 ### Demostración de los dos enfoques
 
-Inicio → Comparar los dos enfoques → Proyecto permite elegir Favorable, Central y Adverso. Se compara el financiamiento del mismo centro tipo de 117 lugares; se mantienen fijos los presupuestos públicos y la aportación por empresa del caso central. Los perfiles son supuestos exploratorios, sin calibración empírica ni probabilidades. No representan compromisos de gasto ni atención real.
+Inicio → Comparar los dos enfoques → Alianza permite elegir Favorable, Central y Adverso. Se compara el financiamiento del mismo centro tipo de 117 lugares; se mantienen fijos los presupuestos públicos y la aportación por empresa del caso central. Los perfiles son supuestos exploratorios, sin calibración empírica ni probabilidades. No representan compromisos de gasto ni atención real.
 
 - [Ficha de demostración y guion](docs/entrega/DEMOSTRACION_ENFOQUES.md) y [PDF](docs/entrega/DEMOSTRACION_ENFOQUES.pdf).
 - [Escenarios y cálculos CSV](docs/entrega/ESCENARIOS_ENFOQUES.csv).

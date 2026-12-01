@@ -36,9 +36,52 @@
     "flutter": "Verificado en navegador de la compilación release: Proyecto, privacidad interna y regreso, tres escenarios, solicitudes del CSV seleccionado, coberturas 5.5%/10.7%, comparación Iztapalapa–Cuauhtémoc y mapa. Anchos 360 y 1440 px."
   },
   "publicacion": {
-    "Firebase": "Pendiente desplegar y verificar",
-    "Streamlit": "Pendiente verificar actualización pública"
+    "Firebase": {
+      "estado": "Publicado y verificado",
+      "url": "https://proyecto-cuidado-21dcb.web.app/",
+      "anchos": [
+        360,
+        1440
+      ],
+      "recorrido": "Proyecto breve, privacidad interna y regreso, tres escenarios y solicitudes de CSV seleccionados, coberturas, comparación y mapa",
+      "archivos": [
+        {
+          "archivo": "main.dart.js",
+          "sha256": "aa1db810365860a793c7feed0788355d2c05db9c0260e01c06e69c6156e39244",
+          "cache": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "archivo": "assets/assets/data/redisenio.json",
+          "sha256": "e783218a98d32a1b74cbf89070fed152be22535e1810cbce137dbe666e3892c2",
+          "cache": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "archivo": "entrega/ESCENARIO_FAVORABLE.csv",
+          "sha256": "9bb4c41080eb56f095d5cb224d82009b397e6ad9fd28613e1fa38d211c53f0e5",
+          "cache": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "archivo": "entrega/ESCENARIO_CENTRAL.csv",
+          "sha256": "d24ba89f87ea6e4335ba5d87681b04a9690f8548d73b4c333e390d50be447d2d",
+          "cache": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "archivo": "entrega/ESCENARIO_ADVERSO.csv",
+          "sha256": "b3d2c4a1e04491a650be300ef9d5220486dae4327673cb34e2474002430c07f8",
+          "cache": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    "Streamlit": {
+      "estado": "No actualizado en la verificación pública",
+      "url": "https://observatorio-cuidado-cdmx-9tklh8utkwwfn6kgsjwtsf.streamlit.app/",
+      "observado": "Proyecto todavía muestra Cierre académico; no se encontró Qué falta comprobar.",
+      "pendiente": "Revisar repositorio/rama de la app y reiniciar su instancia desde la administración del propietario. Código preparado y enviado a main; interfaz local validada."
+    }
   },
   "csv": "Botón con nombre del perfil y clave por escenario, filas exactas Favorable/Central/Adverso; se evita confundir una descarga anterior durante un cambio de selección.",
-  "discrepancias_datos": "Sin discrepancias en los datos requeridos de cobertura y costo: se conservaron los valores y las fuentes cotejadas. Ocupación, aportaciones y empresas siguen siendo supuestos, no resultados de un piloto."
+  "discrepancias_datos": "Sin discrepancias en los datos requeridos de cobertura y costo: se conservaron los valores y las fuentes cotejadas. Ocupación, aportaciones y empresas siguen siendo supuestos, no resultados de un piloto.",
+  "codigo_interfaz": "5b39cc9",
+  "rama_trabajo": "work",
+  "rama_remota": "main"
 }
