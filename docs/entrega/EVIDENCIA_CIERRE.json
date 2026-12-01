@@ -82,6 +82,9 @@
       "2 pruebas de documentos aprobadas",
       "Páginas y enlaces inspeccionados"
     ],
-    "estado_publicacion": "pendiente de verificar el nuevo PDF público"
+    "estado_publicacion": "Firebase: despliegue correcto; informe principal y anexo públicos idénticos a las copias revisadas",
+    "url_informe": "https://proyecto-cuidado-21dcb.web.app/entrega/CIERRE_ACADEMICO.pdf?revision=lectura-clara",
+    "url_anexo": "https://proyecto-cuidado-21dcb.web.app/entrega/ANEXO_TECNICO.pdf",
+    "sha256_pdf_publico": "5aa62453a5f44b4fd107da48f960cafe485178170180f854d2c4825116c6fbae"
   }
 }
