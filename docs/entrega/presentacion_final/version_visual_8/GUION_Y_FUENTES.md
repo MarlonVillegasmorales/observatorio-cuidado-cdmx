@@ -26,17 +26,17 @@ El producto integra mapa y directorio, comparación territorial y simuladores co
 
 Fuente: Fuente: funcionalidades del Observatorio y cierre técnico registrado el 01/12/2026. Demostración académica publicada.
 
-## 5. El enfoque público pone la orientación al servicio de las familias
+## 5. La brecha de cobertura sustenta el enfoque público
 
-Programa propuesto: personas adultas cuidadoras de Iztapalapa que buscan servicios infantiles para población de 0 a 5 años. Orientación voluntaria, gratuita y sin condición de empleador, cotización o aportación empresarial. La persona consulta información y contacta directamente al centro. No se promete inscripción o reserva. La fase con personas no se ha ejecutado; las actividades se presentan como propuesta. Acceso transparente no significa prioridad social resuelta por el algoritmo.
+La cifra publicada es 5.5% en Iztapalapa frente a 10.7% en CDMX, cobertura de CACI públicos de jornada completa para 0–2 años en 2023. La diferencia es 5.2 puntos porcentuales sobre datos redondeados. Se reportan 48 establecimientos, matrícula de 3,164 y población de referencia de 57,907 para Iztapalapa. No es demanda efectiva ni cobertura de todas las modalidades. No se afirma que Iztapalapa tenga la menor cobertura. El hallazgo apoya estudiar su cobertura y organizar información territorial; la orientación no crea por sí sola nuevas plazas. El directorio reúne 42 sedes de otro universo multianual: no compararlas como si fueran una variación histórica de las 48. La propuesta pública es orientación gratuita para personas adultas que buscan cuidado infantil 0–5, sin condición de empleador. Su efecto en acceso todavía no se ha medido.
 
-Fuente: Fuente: Ficha del programa “Orientación informada para el cuidado infantil en Iztapalapa”. Diseño académico.
+Fuente: Fuente: Evalúa, Sistema de Cuidados 2023, p. 99 del informe / 101 del PDF. Población de 0 a 2 años; sin preescolar.
 
-## 6. El enfoque empresarial propone compartir el financiamiento
+## 6. Los costos de contratación justifican evaluar el enfoque empresarial
 
-La alternativa mixta fija 75% del costo central como aporte público y una cuota por empresa equivalente al 25% central repartido entre 40. El reparto visible es la base central, no una ley, convenio o financiamiento obtenido. El servicio de referencia es el mismo: la colaboración cambia quién paga, no reduce por sí sola el costo. El presupuesto del centro, del portal y de orientación son distintos. La asociación privada hipotética que orientaría tampoco equivale automáticamente a un esquema formal APP.
+Grupo BMV publica un costo promedio de contratación de $33,934 en 2025, en su sector financiero. La página 184 reporta 127 vacantes cubiertas, 91 contrataciones externas y 36 movimientos internos. La página 198 reporta Sala de Lactancia como práctica relacionada con necesidades de las mujeres. Son dos antecedentes del mismo informe; no existe una relación causal medida entre ambos. El monto no es un costo universal ni el costo completo de reemplazo. No se extrapola a Iztapalapa y no se sustituye por el costo sintético de $30,800 del simulador. Esto permite fundamentar una evaluación empresarial, no asegurar que el apoyo reducirá bajas o que se recuperará. La herramienta calcula condiciones: beneficio neto hipotético = bajas × reducción supuesta × costo por baja − costo de intervención. El reparto 75/25 es una hipótesis propia de financiamiento del centro y se conserva solo en las notas y en la defensa, no como evidencia real. No hay empresas comprometidas ni rentabilidad observada.
 
-Fuente: Fuente: supuestos de comparación de enfoques del proyecto. Reparto hipotético del costo central de un centro infantil de referencia.
+Fuente: Fuente: Grupo BMV, Informe Anual Integrado 2025. P. 184: costo promedio de contratación; p. 198: Sala de Lactancia.
 
 ## 7. La ciencia de datos permite comparar decisiones
 
@@ -51,6 +51,8 @@ Cierre: «Convertimos información dispersa en una herramienta que se puede cons
 Fuente: Equipo: Marlon · Karla · Azael. Aplicaciones y evidencia del cierre técnico: 01/12/2026.
 
 ## Fuentes para preparar la defensa
+
+Grupo BMV, Informe Anual Integrado 2025, páginas 184 y 198: https://www.bmv.com.mx/docs-pub/informeAnual/Informe%20Anual%20Integrado%20Grupo%20BMV_2025.pdf
 
 Evalúa, Sistema de Cuidados 2023: https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf
 
