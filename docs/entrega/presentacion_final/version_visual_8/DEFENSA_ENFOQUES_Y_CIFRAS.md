@@ -125,4 +125,3 @@ Aplicaciones publicadas y evidencia preservada al 01/12/2026. Información traza
 ### Conclusión de defensa
 
 Podemos justificar el problema, el diseño y las condiciones financieras. Para demostrar que la intervención funciona en familias o empresas se necesitarían resultados propios de acceso, comprensión o bajas laborales. Las fuentes disponibles no acreditan ese impacto.
-

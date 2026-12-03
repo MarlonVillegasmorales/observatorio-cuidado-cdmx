@@ -70,5 +70,5 @@ for i,(title,entries) in enumerate(pages):
   else:story.append(Paragraph(escape(body),styles['DBody']))
   md.extend(['### '+label,'',body,''])
 SimpleDocTemplate(str(OUT/'DEFENSA_ENFOQUES_Y_CIFRAS.pdf'),pagesize=A4,leftMargin=48,rightMargin=48,topMargin=48,bottomMargin=45,title='Defensa de los enfoques y cifras · Observatorio del cuidado',author='Equipo del Observatorio').build(story)
-(OUT/'DEFENSA_ENFOQUES_Y_CIFRAS.md').write_text('\n'.join(md)+'\n')
+(OUT/'DEFENSA_ENFOQUES_Y_CIFRAS.md').write_text('\n'.join(md).rstrip()+'\n')
 print('Generado respaldo de cuatro secciones: DEFENSA_ENFOQUES_Y_CIFRAS.pdf y .md')
