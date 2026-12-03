@@ -1,7 +1,7 @@
 {
   "diapositivas": 9,
   "corte_evidencia": "2026-12-01",
-  "version": "historia-accesible-9-revision-678",
+  "version": "historia-9-renuncias-costos-trazables",
   "cifras_de_referencia": {
     "poblacion_0_4_iztapalapa_2020": 103148,
     "cobertura_0_2_modalidad_publica_2023_pct": 5.5,
@@ -11,13 +11,55 @@
   },
   "ejemplo_empresarial": {
     "tipo": "Escenario ilustrativo; no impacto observado",
-    "contrataciones_evitadas_supuestas": 3,
+    "renuncias_por_cuidado_evitadas_supuestas": 3,
+    "reemplazos_por_renuncia_evitada_supuestos": "1",
     "referencia_bmv_por_contratacion_mxn": "33934",
     "ahorro_bruto_hipotetico_mxn": "101802",
     "aportacion_anual_empresa_mxn": "91402.070692792263807639055",
     "aportacion_mensual_empresa_mxn": "7616.839224399355317303254583",
     "neto_hipotetico_mxn": "10399.929307207736192360945",
-    "condiciones": "Referencia BMV aplicable y completamente evitable; tres contrataciones efectivamente evitadas por el apoyo."
+    "condiciones": "Referencia BMV aplicable y completamente evitable; Tres renuncias por cuidado evitadas y un reemplazo no realizado por cada una; hipótesis no medida."
+  },
+  "sensibilidad_renuncias": [
+    {
+      "renuncias_evitadas_supuestas": 0,
+      "reemplazos_no_realizados_supuestos": 0,
+      "costo_contratacion_evitable_hipotetico": "0",
+      "saldo_neto_hipotetico": "-91402.070692792263807639055"
+    },
+    {
+      "renuncias_evitadas_supuestas": 1,
+      "reemplazos_no_realizados_supuestos": 1,
+      "costo_contratacion_evitable_hipotetico": "33934",
+      "saldo_neto_hipotetico": "-57468.070692792263807639055"
+    },
+    {
+      "renuncias_evitadas_supuestas": 2,
+      "reemplazos_no_realizados_supuestos": 2,
+      "costo_contratacion_evitable_hipotetico": "67868",
+      "saldo_neto_hipotetico": "-23534.070692792263807639055"
+    },
+    {
+      "renuncias_evitadas_supuestas": 3,
+      "reemplazos_no_realizados_supuestos": 3,
+      "costo_contratacion_evitable_hipotetico": "101802",
+      "saldo_neto_hipotetico": "10399.929307207736192360945"
+    },
+    {
+      "renuncias_evitadas_supuestas": 4,
+      "reemplazos_no_realizados_supuestos": 4,
+      "costo_contratacion_evitable_hipotetico": "135736",
+      "saldo_neto_hipotetico": "44333.929307207736192360945"
+    }
+  ],
+  "formula_aportacion": {
+    "base_total_mxn": "562580000.00",
+    "centros": 41,
+    "inpc_base": "137.949",
+    "inpc_objetivo": "147.026",
+    "costo_operativo_actualizado_por_centro_mxn": "14624331.31084676220922224879",
+    "participacion_empresarial_supuesta": "0.25",
+    "empresas_supuestas": 40
   },
   "grafico_cobertura": {
     "figuras": 100,
@@ -36,6 +78,7 @@
     "data/analisis_cierre/fuentes_verificadas.json": "19f990a6ef233d8348298755bfe1174eb8a27a51200814285617048acbaf8bb9",
     "data/analisis_cierre/hallazgos.json": "2c096f95ce9e3d035e8f920e76fdefb84173571d70dfbad2a5ea0e317389ccc9",
     "data/analisis_cierre/costos_calculados.json": "b6f767c98cd3aaaa648416033e5da2f7884dc85a3c21c297dd142d8bd0ebf1d0",
+    "data/analisis_cierre/insumos_costos.json": "e68d67c41aeeee5dcae8e87f02823379350fb53a9d51dedc0e6e5382d6b33e9c",
     "data/processed/mapa_alcaldias/alcaldias.geojson": "e52de06b0710bddf10808e61680fbf80b5e8aa0e1a6a87264f0137b7bd4a1f86",
     "data/auditoria/cotejo_cinco_fichas.json": "b48381871cb8cf40efb56408543bb1e6827a10d5b28bed2748d09accde52d3a8",
     "docs/entrega/FICHA_PROGRAMA_SOCIAL.md": "14c12aa525185cd8ae065b5ef8c048e06d8e6cd2ec84152bce918845fb9e4123",

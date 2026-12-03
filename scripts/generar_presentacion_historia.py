@@ -38,10 +38,16 @@ corporate_total=Decimal(central['mixto']['aporte_empresas'])
 corporate_per_place=corporate_total/Decimal(central['ocupados'])
 assert central['ocupados']==99 and central['empresas']==40
 assert corporate_per_place.quantize(Decimal('.01'))==Decimal('36930.13')
-avoided_hires=3
+avoided_resignations=3
+replacements_per_resignation=Decimal('1')
 reference_per_hire=Decimal(cost_reference)
-illustrative_gross=reference_per_hire*avoided_hires
+illustrative_gross=reference_per_hire*avoided_resignations*replacements_per_resignation
 annual_company_contribution=Decimal(central['aporte_por_empresa'])
+cost_inputs=read('data/analisis_cierre/insumos_costos.json')
+updated_operation=(Decimal(cost_inputs['costo_total_mdp_2024'])*1000000/Decimal(cost_inputs['centros_propuestos'])*Decimal(cost_inputs['inpc_objetivo_oct_2026'])/Decimal(cost_inputs['inpc_base_dic_2024']))
+assert abs(updated_operation-Decimal(central['costo_anual']))<Decimal('.000001')
+assert abs(updated_operation*Decimal('.25')/40-annual_company_contribution)<Decimal('.000001')
+sensitivity=[{'renuncias_evitadas_supuestas':n,'reemplazos_no_realizados_supuestos':n,'costo_contratacion_evitable_hipotetico':str(reference_per_hire*n),'saldo_neto_hipotetico':str(reference_per_hire*n-annual_company_contribution)} for n in range(5)]
 monthly_company_contribution=annual_company_contribution/12
 illustrative_net=illustrative_gross-annual_company_contribution
 assert illustrative_gross==Decimal('101802')
@@ -78,6 +84,20 @@ for row in range(side):
  for col in range(side):
   if modules[row][col]:draw.rectangle(((col+quiet)*scale,(row+quiet)*scale,(col+quiet+1)*scale-1,(row+quiet+1)*scale-1),fill='#'+D)
 qr_image.save(ASSETS/'acceso_observatorio.png')
+fig,ax=plt.subplots(figsize=(7.0,2.9))
+values=[float(Decimal(row['saldo_neto_hipotetico']))/1000 for row in sensitivity]
+colors=['#D9D3E6','#D9D3E6','#D9D3E6','#'+B,'#'+TEAL]
+bars=ax.bar(range(5),values,width=.58,color=colors)
+ax.axhline(0,color='#'+INK,linewidth=1)
+for i,(bar,value) in enumerate(zip(bars,values)):
+ ax.annotate(f'{value:+.1f}',(bar.get_x()+bar.get_width()/2,value),textcoords='offset points',xytext=(0,5 if value>=0 else -14),ha='center',fontsize=12,fontweight='bold',color='#'+INK)
+ax.set_ylim(-120,70);ax.set_yticks([-100,-50,0,50]);ax.set_xticks(range(5))
+ax.set_xlabel('Renuncias por cuidado evitadas al año (supuestas)',fontsize=11)
+ax.set_ylabel('Saldo neto anual\n(miles de MXN)',fontsize=11)
+ax.tick_params(labelsize=11);ax.spines[['top','right','left']].set_visible(False);ax.spines['bottom'].set_color('#D9D3E6')
+ax.grid(axis='y',alpha=.12);ax.set_axisbelow(True)
+fig.tight_layout(pad=.9)
+fig.savefig(ASSETS/'saldo_por_renuncias.png',dpi=260,bbox_inches='tight',transparent=True);plt.close(fig)
 geo=read('data/processed/mapa_alcaldias/alcaldias.geojson')
 fig,ax=plt.subplots(figsize=(5,5))
 for f in geo['features']:
@@ -159,39 +179,41 @@ for x,title,desc in [(.84,'Necesidad\nde cuidado','Zona, edad y horario.'),(4.94
  text(s,x+.24,5.55,2.98,.53,desc,16,M)
 text(s,4.35,4.82,.52,.5,'→',28,B,True);text(s,8.45,4.82,.52,.5,'→',28,B,True)
 
-s=slide('Evitar contrataciones también\npuede evitar costos','Referencia publicada + escenario ilustrativo',
- 'Fuente: Grupo BMV, Informe Anual Integrado 2025, p. 184. Tres contrataciones evitadas es una condición hipotética, no un resultado observado.',
- 'Esta lámina conecta la referencia de contratación con un cálculo ilustrativo. Grupo BMV reporta $33,934 de costo promedio por contratación en 2025, en el sector financiero. Si tres contrataciones de reemplazo se evitaran y ese costo promedio fuera aplicable y completamente evitable, el ahorro bruto hipotético sería 3 × $33,934 = $101,802. No es resultado de BMV ni ahorro de nuestro programa. La fuente publica 127 vacantes cubiertas, 91 contrataciones externas y 36 movimientos internos; el promedio no es costo universal o costo completo de reemplazo. No sabemos cuánto de ese promedio sería marginalmente evitable en una empresa concreta. No se asume una reducción observada de bajas. La sala de lactancia permanece como antecedente en el guion, pero se retira de la pantalla para centrar el argumento. Este ejemplo utiliza BMV, no el costo sintético $30,800 de ESC_001.')
-for x,heading,amount,desc,fill in [(.77,'REFERENCIA PUBLICADA',f'${reference_per_hire:,.0f}','por contratación\nreportada por BMV en 2025.',WHITE),(7.01,'3 CONTRATACIONES EVITADAS',f'${illustrative_gross:,.0f}','Ahorro bruto hipotético.',MINT)]:
- rect(s,x,2.99,5.54,3.0,fill,True)
- text(s,x+.27,3.24,5.0,.4,heading,15,D,True)
- text(s,x+.27,3.95,5.0,.87,amount,48,D,True)
- text(s,x+.3,5.05,4.91,.8,desc,20,INK,True)
-text(s,6.39,4.05,.47,.6,'→',29,B,True)
-text(s,.98,6.34,11.6,.38,'Si el apoyo evita reemplazos, podría evitar sus costos asociados.',18,D,True)
+s=slide('El apoyo al cuidado busca\nprevenir renuncias laborales','Objetivo del programa · Ruta de beneficio hipotética',
+ 'Referencia: Grupo BMV, Informe Anual Integrado 2025, p. 184. El vínculo entre apoyo y renuncias es una hipótesis, no un efecto observado.',
+ 'El objetivo es prevenir renuncias relacionadas con responsabilidades de cuidado. Si el apoyo permite que alguien permanezca en su empleo y la empresa habría reemplazado su salida, podría evitarse un costo de reemplazo. Esa cadena no ha sido medida por el programa. Para ilustrar solamente el componente de contratación usamos $33,934, costo promedio reportado por Grupo BMV en 2025, página 184. No es un costo de renuncia publicado ni costo total de reemplazo; la fuente no atribuye bajas a cuidados ni mide retención por una intervención. Reporta 127 vacantes cubiertas (91 externas y 36 internas), con promedio sectorial financiero. El escenario supone que esa referencia resulta aplicable y completamente evitable y que cada renuncia evitada elimina un reemplazo que habría ocurrido. No se pretende frenar nuevas contrataciones de crecimiento. Los datos de la fuente y los supuestos de la cadena se distinguen.')
+for x,title in [(.83,'Apoyo\nal cuidado'),(4.96,'Renuncia\nevitada'),(9.08,'Reemplazo\nevitado')]:
+ rect(s,x,3.0,3.42,1.45,WHITE,True)
+ text(s,x+.23,3.29,2.98,.95,title,25,D,True)
+text(s,4.37,3.41,.43,.58,'→',28,B,True);text(s,8.49,3.41,.43,.58,'→',28,B,True)
+text(s,.96,4.78,11.3,.4,'SI EL APOYO PERMITE QUE LA PERSONA PERMANEZCA EN SU EMPLEO',14,D,True)
+text(s,.94,5.44,4.55,.9,f'${reference_per_hire:,.0f}',47,D,True)
+text(s,5.72,5.48,6.63,.95,'Referencia publicada por contratación.\nSirve para valorar un posible reemplazo evitado.',20,INK,True)
 
-s=slide('Una aportación podría compensarse\ncon contrataciones evitadas','Ejemplo anual para una empresa · Escenario ilustrativo',
- 'Fuente: referencia BMV y aportación del escenario central del proyecto. Cifras redondeadas; costo supuesto aplicable y completamente evitable.',
- 'Aportación por empresa del escenario central: $91,402.0706928 anuales, aproximadamente $7,616.84 al mes (en pantalla $7,617). Con tres contrataciones evitadas al año y referencia de $33,934 por contratación, el ahorro bruto hipotético es $101,802. Restar la aportación da $10,399.9293072, presentado como $10,400 netos hipotéticos. Se trata de una nueva ilustración condicionada, no un resultado observado ni una predicción del número de contrataciones. Se supone que el costo promedio BMV aplica a la empresa del ejemplo y puede evitarse completamente. La aportación procede del 25% del costo central del centro de referencia dividido entre 40 empresas hipotéticas: $14,624,331.31 × 25% ÷ 40. No es costo por persona ni presupuesto del portal u orientación. El centro tiene 117 lugares teóricos y el perfil central 99 ocupados supuestos. Si no se evita ninguna contratación, el saldo sería −$91,402.07 bajo estas reglas. No hay empresas comprometidas. No se mezcla este ejemplo con los $30,800 por baja de ESC_001.')
-rect(s,.77,3.0,4.85,3.6,B,True)
-text(s,1.08,3.35,4.18,1.06,f'${illustrative_net:,.0f}',58,WHITE,True)
-text(s,1.14,4.74,4.1,.85,'netos hipotéticos\nal año',25,WHITE,True)
-text(s,1.15,5.95,4.08,.4,'Si se evitan 3 contrataciones.',15,WHITE)
-for yy,label,amount in [(3.08,'Ahorro bruto hipotético',illustrative_gross),(4.36,'Aportación anual',annual_company_contribution)]:
- rect(s,5.98,yy,6.57,1.0,WHITE,True)
- text(s,6.19,yy+.15,3.68,.63,label,19,INK,True)
- text(s,10.12,yy+.26,2.2,.5,f'${amount:,.0f}',23,D,True)
-text(s,6.18,5.91,6.1,.48,f'≈ ${monthly_company_contribution:,.0f} mensuales de aportación.',21,D,True)
+s=slide('Así calculamos la aportación\nanual por empresa','Financiamiento del centro de referencia · Escenario central',
+ 'Fuentes: Evalúa, p. 144 / PDF 146; opinión presupuestaria p. 34; INPC, p. 1. Cifras redondeadas; 25% y 40 empresas son supuestos.',
+ 'La cadena de cálculo parte de $562.58 millones anuales para 41 centros propuestos a precios de 2024 (Evalúa, p. 144 / PDF 146; corroboración en opinión presupuestaria p. 34). Por centro son $13,721,463.41. Se actualiza con INPC 147.026 de octubre 2026 / 137.949 de diciembre 2024: factor 1.06579968 y costo actualizado $14,624,331.31 al año. El mes base es convención analítica porque Evalúa solo dice precios 2024; índice general, no específico de cuidado. La propuesta reparte el 25% de ese costo entre 40 empresas hipotéticas: $14,624,331.3108468 × 0.25 / 40 = $91,402.0706928 al año, o $7,616.8392244 mensuales. En pantalla se redondean precios, pero la cuota se calcula con decimales completos. No es costo del portal o del programa de orientación, ni inversión inicial, tarifa aprobada o compromiso de una empresa. La referencia centro tiene 117 lugares, sin construcción; el perfil central supone 99 ocupados. El porcentaje y número de empresas son decisiones exploratorias, no resultados empíricos.')
+for x,value,desc in [(.84,'$14.62 M','Operación anual\npor centro de referencia'),(4.94,'25%','Participación empresarial\nsupuesta'),(9.04,'40','Empresas\nhipotéticas')]:
+ rect(s,x,2.98,3.45,1.65,WHITE,True)
+ text(s,x+.21,3.15,3.03,.67,value,35,D,True)
+ text(s,x+.24,3.95,2.97,.62,desc,16,M)
+text(s,4.39,3.35,.4,.55,'×',27,B,True);text(s,8.49,3.35,.4,.55,'÷',27,B,True)
+text(s,.99,4.88,11.7,.38,'Base: ($562.58 M ÷ 41) × INPC (oct. 2026: 147.026 ÷ dic. 2024: 137.949).',14,M)
+rect(s,.87,5.45,11.58,1.22,S,True)
+text(s,1.12,5.58,10.9,.28,'APORTACIÓN POR EMPRESA · PROPUESTA CALCULADA',12,D,True)
+text(s,1.14,5.99,6.95,.62,f'${annual_company_contribution:,.0f} al año',34,D,True)
+text(s,8.65,6.1,3.5,.5,f'≈ ${monthly_company_contribution:,.0f} al mes',22,D,True)
 
-s=slide('Una colaboración con beneficios\nconcretos para cada parte','Beneficios propuestos · Familias, sector público y empresas',
- 'Fuente: objetivos del programa, funciones y escenarios del proyecto. Colaboración propuesta; no ahorro o impacto observado.',
- 'Familias: consultar opciones de cuidado en una misma plataforma, con ubicación, información documentada y fuentes. El directorio y mapa son funciones existentes; no se garantiza lugar o inscripción. Sector público: propuesta de orientación gratuita y alternativa de colaboración para compartir el financiamiento del centro de referencia, sin atribuir convenios o presupuesto aprobado. Empresas: explorar apoyos al cuidado y comparar su aportación con posibles costos de contratación evitados, bajo condiciones explícitas. No se afirma que el apoyo cause reducción de bajas o ahorro por persona. La ciencia de datos integra fuentes, revisa periodos y calidad y calcula escenarios explicables. El simulador es un respaldo para la exploración, no una prueba de eficacia. Cierre oral: «El programa conecta la necesidad de cuidado con una propuesta de orientación y colaboración financiera».')
-for i,(title,desc,col) in enumerate([('Familias','Opciones de cuidado\nen una misma plataforma,\ncon ubicación y fuentes.',WHITE),('Sector público','Orientación gratuita\ny una alternativa para\ncompartir financiamiento.',S),('Empresas','Comparar su aportación\ncon posibles costos de\ncontratación evitados.',MINT)]):
- x=.74+i*4.04;rect(s,x,3.01,3.75,3.05,col,True)
- circle(s,x+.27,3.24,.28,B if i<2 else TEAL)
- text(s,x+.29,3.91,3.17,.58,title,25,D,True)
- text(s,x+.31,4.75,3.14,1.18,desc,17.5,M)
-text(s,.97,6.38,11.5,.35,'Conectamos el cuidado con orientación y colaboración financiera.',17,D,True)
+s=slide('Prevenir renuncias podría\ncompensar la aportación','Sensibilidad simulada · No es impacto observado',
+ 'Cálculo propio: renuncias evitadas × 1 reemplazo × $33,934 − $91,402.07. Supone referencia aplicable y totalmente evitable; cifras redondeadas.',
+ 'Se exploran de cero a cuatro renuncias por cuidado evitadas al año, sin atribuir probabilidad a cada caso ni afirmar que el programa haya evitado alguna. Por cada una se supone un reemplazo no realizado. Se usa $33,934 como referencia parcial de contratación aplicable y completamente evitable. Saldo = renuncias supuestas × 1 reemplazo × $33,934 − $91,402.0706928 de aporte anual. Con 0: −$91,402.07; con 1: −$57,468.07; con 2: −$23,534.07; con 3: +$10,399.93; con 4: +$44,333.93. Los positivos y negativos muestran sensibilidad, no predicción de impacto. No usamos el costo sintético de $30,800 de ESC_001 ni llamamos $33,934 costo total de una renuncia. Las familias recibirían orientación y opciones documentadas; lo público propone colaboración y orientación gratuita; la empresa explora permanencia laboral y un posible saldo económico. No se confirman convenios, lugares ni retención real. La cuota corresponde al centro de referencia y se distingue del presupuesto pendiente de orientación. El simulador permite explorar condiciones, no valida su efecto.')
+pill(s,.8,2.94,3.72,'Familias: orientación')
+pill(s,4.82,2.94,3.72,'Público: colaboración')
+pill(s,8.84,2.94,3.72,'Empresa: permanencia',MINT,TEAL)
+image(s,.73,3.67,7.0,2.82,ASSETS/'saldo_por_renuncias.png')
+text(s,8.11,3.77,4.35,1.0,f'${illustrative_net:,.0f}',51,D,True)
+text(s,8.2,5.03,4.13,1.05,'netos hipotéticos\ncon 3 renuncias evitadas.',21,INK,True)
+text(s,8.23,6.13,4.02,.5,'Un reemplazo evitado\npor cada renuncia evitada.',14,M)
 
 s=slide('Conectamos información,\ncuidado y decisiones','Observatorio de Economía del Cuidado CDMX',
  'Equipo: Marlon · Karla · Azael. Aplicaciones y evidencia del cierre técnico: 01/12/2026.',
@@ -263,25 +285,36 @@ md += ['## Fuentes para preparar la defensa','',
  '', 'Programa: docs/entrega/FICHA_PROGRAMA_SOCIAL.md. Evidencia de publicación: docs/entrega/cierre_final/VALIDACION.json.',
  '', 'No se atribuyen renuncias crecientes, ahorro causado, convenios, vacantes actuales o participantes. Estas precisiones no se reemplazan por afirmaciones positivas sin evidencia.']
 (OUT/'GUION_Y_FUENTES.md').write_text('\n'.join(md)+'\n')
-paths=['cliente_flutter/lib/main.dart','data/analisis_cierre/contexto_discapacidad.json','cliente_flutter/assets/data/alcaldias.json','cliente_flutter/assets/data/calidad_directorio.json','cliente_flutter/assets/data/comparacion_enfoques.json','data/evaluacion_algoritmo/evaluacion.json','data/analisis_cierre/fuentes_verificadas.json','data/analisis_cierre/hallazgos.json','data/analisis_cierre/costos_calculados.json','data/processed/mapa_alcaldias/alcaldias.geojson','data/auditoria/cotejo_cinco_fichas.json','docs/entrega/FICHA_PROGRAMA_SOCIAL.md','docs/entrega/cierre_final/VALIDACION.json']
-manifest={'diapositivas':9,'corte_evidencia':'2026-12-01','version':'historia-accesible-9-revision-678',
+paths=['cliente_flutter/lib/main.dart','data/analisis_cierre/contexto_discapacidad.json','cliente_flutter/assets/data/alcaldias.json','cliente_flutter/assets/data/calidad_directorio.json','cliente_flutter/assets/data/comparacion_enfoques.json','data/evaluacion_algoritmo/evaluacion.json','data/analisis_cierre/fuentes_verificadas.json','data/analisis_cierre/hallazgos.json','data/analisis_cierre/costos_calculados.json','data/analisis_cierre/insumos_costos.json','data/processed/mapa_alcaldias/alcaldias.geojson','data/auditoria/cotejo_cinco_fichas.json','docs/entrega/FICHA_PROGRAMA_SOCIAL.md','docs/entrega/cierre_final/VALIDACION.json']
+manifest={'diapositivas':9,'corte_evidencia':'2026-12-01','version':'historia-9-renuncias-costos-trazables',
  'cifras_de_referencia':{'poblacion_0_4_iztapalapa_2020':pop['poblacion_0_4'],
                     'cobertura_0_2_modalidad_publica_2023_pct':public_coverage['Iztapalapa_pct'],
                     'directorio_sedes_iztapalapa':quality['sedes'],
                     'referencia_contratacion_bmv_2025_mxn':cost_reference,
                     'aporte_empresarial_anual_central_mxn':str(corporate_total)},
  'ejemplo_empresarial':{'tipo':'Escenario ilustrativo; no impacto observado',
-                        'contrataciones_evitadas_supuestas':avoided_hires,
+                        'renuncias_por_cuidado_evitadas_supuestas':avoided_resignations,
+                         'reemplazos_por_renuncia_evitada_supuestos':str(replacements_per_resignation),
                         'referencia_bmv_por_contratacion_mxn':str(reference_per_hire),
                         'ahorro_bruto_hipotetico_mxn':str(illustrative_gross),
                         'aportacion_anual_empresa_mxn':str(annual_company_contribution),
                         'aportacion_mensual_empresa_mxn':str(monthly_company_contribution),
                         'neto_hipotetico_mxn':str(illustrative_net),
-                        'condiciones':'Referencia BMV aplicable y completamente evitable; tres contrataciones efectivamente evitadas por el apoyo.'},
+                        'condiciones':'Referencia BMV aplicable y completamente evitable; Tres renuncias por cuidado evitadas y un reemplazo no realizado por cada una; hipótesis no medida.'},
+ 'sensibilidad_renuncias':sensitivity,
+ 'formula_aportacion':{'base_total_mxn':str(Decimal(cost_inputs['costo_total_mdp_2024'])*1000000),
+                       'centros':cost_inputs['centros_propuestos'],
+                       'inpc_base':cost_inputs['inpc_base_dic_2024'],
+                       'inpc_objetivo':cost_inputs['inpc_objetivo_oct_2026'],
+                       'costo_operativo_actualizado_por_centro_mxn':str(updated_operation),
+                       'participacion_empresarial_supuesta':'0.25',
+                       'empresas_supuestas':central['empresas']},
  'grafico_cobertura':{'figuras':100,'completas_resaltadas':5,'fraccion_sexta':0.5,
                      'interpretacion':'Matrícula en la modalidad indicada; gris no implica ausencia de cualquier cuidado.'},
  'qr_url':'https://proyecto-cuidado-21dcb.web.app/',
  'sha256_insumos':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in paths}}
 (OUT/'TRAZABILIDAD.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+from respaldo_presentacion_renuncias import generar_respaldo
+generar_respaldo(ROOT,OUT)
 
 print('Generados: PRESENTACION_FINAL_9.pptx, PRESENTACION_FINAL_9.pdf y GUION_Y_FUENTES.md (9 diapositivas).')
