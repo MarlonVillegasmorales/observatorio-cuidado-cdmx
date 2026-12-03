@@ -1,5 +1,7 @@
 # Presentación final del Observatorio
 
+**Versión simplificada recomendada:** [presentación visual de ocho diapositivas](version_visual_8/README.md), con PowerPoint, PDF y guion. Conserva el branding y reduce las cifras a los datos protagonistas de la historia. Los archivos siguientes son la propuesta anterior de doce diapositivas con respaldo.
+
 - [PowerPoint editable](PRESENTACION_FINAL.pptx): 12 diapositivas principales y cinco de respaldo; incluye notas para exponer en cada lámina.
 - [PDF para presentar o compartir](PRESENTACION_FINAL.pdf): las mismas 17 láminas, en formato 16:9.
 - [Estructura, tiempos y guion de defensa](ESTRUCTURA_Y_GUION.md): apertura sugerida, explicación por diapositiva, límites y respuestas al jurado.

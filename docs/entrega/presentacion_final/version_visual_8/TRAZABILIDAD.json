@@ -1,0 +1,17 @@
+{
+  "diapositivas": 8,
+  "corte_evidencia": "2026-12-01",
+  "version": "visual-8",
+  "sha256_insumos": {
+    "cliente_flutter/lib/main.dart": "5580cc5b08fcf96a9b79998bfc155fc2faee602520c87fe74bb6f9c7eafb5c02",
+    "data/analisis_cierre/contexto_discapacidad.json": "029d01ab84dbe79df110629a66aadb0381645e8e44e844f93ba189343df90730",
+    "cliente_flutter/assets/data/alcaldias.json": "1ce5ae7bd142c4cbae877a9745ca5d7d4041b9db36ad6b77704dacf0aa35af12",
+    "cliente_flutter/assets/data/calidad_directorio.json": "7bc1b354a3256e2be796f0c1945416836558f1a62a4c620904c7a3783507b185",
+    "cliente_flutter/assets/data/comparacion_enfoques.json": "8a8daaee496cbcb5a36b69d3bc5fcfd89cc40e352994e48888b63bfbfa3f1a25",
+    "data/evaluacion_algoritmo/evaluacion.json": "ca9b7c32c4884849ef74fc37630e1586a7487313a6233b04ea2c586729b0c82a",
+    "data/processed/mapa_alcaldias/alcaldias.geojson": "e52de06b0710bddf10808e61680fbf80b5e8aa0e1a6a87264f0137b7bd4a1f86",
+    "data/auditoria/cotejo_cinco_fichas.json": "b48381871cb8cf40efb56408543bb1e6827a10d5b28bed2748d09accde52d3a8",
+    "docs/entrega/FICHA_PROGRAMA_SOCIAL.md": "14c12aa525185cd8ae065b5ef8c048e06d8e6cd2ec84152bce918845fb9e4123",
+    "docs/entrega/cierre_final/VALIDACION.json": "f6e1621d69028b455f7a3ded837fe5a0e1d350bfca2a43f8ad4ee61f0e28aa3f"
+  }
+}
