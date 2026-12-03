@@ -1,13 +1,23 @@
 {
   "diapositivas": 9,
   "corte_evidencia": "2026-12-01",
-  "version": "historia-accesible-9",
-  "cifras_visibles": {
+  "version": "historia-accesible-9-revision-678",
+  "cifras_de_referencia": {
     "poblacion_0_4_iztapalapa_2020": 103148,
     "cobertura_0_2_modalidad_publica_2023_pct": 5.5,
     "directorio_sedes_iztapalapa": 42,
     "referencia_contratacion_bmv_2025_mxn": "33934",
     "aporte_empresarial_anual_central_mxn": "3656082.827711690552305562200"
+  },
+  "ejemplo_empresarial": {
+    "tipo": "Escenario ilustrativo; no impacto observado",
+    "contrataciones_evitadas_supuestas": 3,
+    "referencia_bmv_por_contratacion_mxn": "33934",
+    "ahorro_bruto_hipotetico_mxn": "101802",
+    "aportacion_anual_empresa_mxn": "91402.070692792263807639055",
+    "aportacion_mensual_empresa_mxn": "7616.839224399355317303254583",
+    "neto_hipotetico_mxn": "10399.929307207736192360945",
+    "condiciones": "Referencia BMV aplicable y completamente evitable; tres contrataciones efectivamente evitadas por el apoyo."
   },
   "grafico_cobertura": {
     "figuras": 100,

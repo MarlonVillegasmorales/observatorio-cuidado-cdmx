@@ -32,23 +32,23 @@ El programa propone orientación voluntaria y gratuita a personas adultas de Izt
 
 Fuente: Fuente: Ficha del programa “Orientación informada para el cuidado infantil en Iztapalapa”. Actividades propuestas, no piloto ejecutado.
 
-## 6. Contratar personal también tiene un costo
+## 6. Evitar contrataciones también puede evitar costos
 
-Grupo BMV reporta costo promedio por contratación de $33,934 en 2025, junto con 127 vacantes cubiertas (91 externas y 36 movimientos internos). También declara Sala de Lactancia en la página 198. El primer dato acredita una referencia de costo y el segundo una práctica de apoyo relacionada con cuidados. No hay una relación causal medida entre ambos. No generalizar el costo a toda empresa ni llamarlo costo completo de reemplazo. Nuestro programa no ha demostrado reducir bajas. El costo justifica explorar una evaluación económica de apoyos, no prometer retorno. No utilizar $33,934 como ahorro por persona atendida.
+Esta lámina conecta la referencia de contratación con un cálculo ilustrativo. Grupo BMV reporta $33,934 de costo promedio por contratación en 2025, en el sector financiero. Si tres contrataciones de reemplazo se evitaran y ese costo promedio fuera aplicable y completamente evitable, el ahorro bruto hipotético sería 3 × $33,934 = $101,802. No es resultado de BMV ni ahorro de nuestro programa. La fuente publica 127 vacantes cubiertas, 91 contrataciones externas y 36 movimientos internos; el promedio no es costo universal o costo completo de reemplazo. No sabemos cuánto de ese promedio sería marginalmente evitable en una empresa concreta. No se asume una reducción observada de bajas. La sala de lactancia permanece como antecedente en el guion, pero se retira de la pantalla para centrar el argumento. Este ejemplo utiliza BMV, no el costo sintético $30,800 de ESC_001.
 
-Fuente: Fuente: Grupo BMV, Informe Anual Integrado 2025. P. 184: contratación; p. 198: Sala de Lactancia. Sector financiero.
+Fuente: Fuente: Grupo BMV, Informe Anual Integrado 2025, p. 184. Tres contrataciones evitadas es una condición hipotética, no un resultado observado.
 
-## 7. Compartir el financiamiento permite distribuir el esfuerzo
+## 7. Una aportación podría compensarse con contrataciones evitadas
 
-El modelo calcula un costo anual actualizado de $14,624,331.31 para el mismo centro de referencia, 117 lugares teóricos y sin obra. El escenario central financia 75% público y 25% entre 40 empresas: $3,656,082.83 de aporte empresarial anual. En pantalla $3.66 millones redondeados. Se sustituye una parte del financiamiento exclusivamente público del mismo servicio, no se reduce el costo. Son supuestos, no presupuesto aprobado ni firmas comprometidas. Costos del centro, portal y orientación son distintos. La operación se deriva de $562.58 millones/41 centros a precios 2024, actualizados por INPC 147.026/137.949; diciembre 2024 es convención analítica. No incluye inversión inicial. El perfil central asume 99 ocupados, no familias atendidas por el proyecto.
+Aportación por empresa del escenario central: $91,402.0706928 anuales, aproximadamente $7,616.84 al mes (en pantalla $7,617). Con tres contrataciones evitadas al año y referencia de $33,934 por contratación, el ahorro bruto hipotético es $101,802. Restar la aportación da $10,399.9293072, presentado como $10,400 netos hipotéticos. Se trata de una nueva ilustración condicionada, no un resultado observado ni una predicción del número de contrataciones. Se supone que el costo promedio BMV aplica a la empresa del ejemplo y puede evitarse completamente. La aportación procede del 25% del costo central del centro de referencia dividido entre 40 empresas hipotéticas: $14,624,331.31 × 25% ÷ 40. No es costo por persona ni presupuesto del portal u orientación. El centro tiene 117 lugares teóricos y el perfil central 99 ocupados supuestos. Si no se evita ninguna contratación, el saldo sería −$91,402.07 bajo estas reglas. No hay empresas comprometidas. No se mezcla este ejemplo con los $30,800 por baja de ESC_001.
 
-Fuente: Fuente: modelo del proyecto sobre costos Evalúa e INPC. Aportación empresarial hipotética; no recursos obtenidos o comprometidos.
+Fuente: Fuente: referencia BMV y aportación del escenario central del proyecto. Cifras redondeadas; costo supuesto aplicable y completamente evitable.
 
-## 8. Una propuesta con valor distinto para cada parte
+## 8. Una colaboración con beneficios concretos para cada parte
 
-Para familias: información organizada para tomar decisiones y contactar centros. Para sector público: evidencia territorial y alternativas para comparar financiamiento. Para empresas: evaluación de aportaciones y costos potencialmente evitados, condicionada a una medición real del efecto. No decimos ahorro por persona atendida, mejora laboral o disponibilidad asegurada. La ciencia de datos reúne fuentes, agrega datos, revisa calidad, calcula escenarios y evalúa reglas. El simulador es herramienta secundaria de exploración, no prueba de eficacia. Se conserva la evaluación de 114 escenarios sintéticos del algoritmo en el repositorio, sin confundirlos con personas.
+Familias: consultar opciones de cuidado en una misma plataforma, con ubicación, información documentada y fuentes. El directorio y mapa son funciones existentes; no se garantiza lugar o inscripción. Sector público: propuesta de orientación gratuita y alternativa de colaboración para compartir el financiamiento del centro de referencia, sin atribuir convenios o presupuesto aprobado. Empresas: explorar apoyos al cuidado y comparar su aportación con posibles costos de contratación evitados, bajo condiciones explícitas. No se afirma que el apoyo cause reducción de bajas o ahorro por persona. La ciencia de datos integra fuentes, revisa periodos y calidad y calcula escenarios explicables. El simulador es un respaldo para la exploración, no una prueba de eficacia. Cierre oral: «El programa conecta la necesidad de cuidado con una propuesta de orientación y colaboración financiera».
 
-Fuente: Fuente: objetivos del programa y modelos del repositorio. Beneficios propuestos; no impactos sociales o ahorros observados.
+Fuente: Fuente: objetivos del programa, funciones y escenarios del proyecto. Colaboración propuesta; no ahorro o impacto observado.
 
 ## 9. Conectamos información, cuidado y decisiones
 

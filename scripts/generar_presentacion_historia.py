@@ -38,6 +38,14 @@ corporate_total=Decimal(central['mixto']['aporte_empresas'])
 corporate_per_place=corporate_total/Decimal(central['ocupados'])
 assert central['ocupados']==99 and central['empresas']==40
 assert corporate_per_place.quantize(Decimal('.01'))==Decimal('36930.13')
+avoided_hires=3
+reference_per_hire=Decimal(cost_reference)
+illustrative_gross=reference_per_hire*avoided_hires
+annual_company_contribution=Decimal(central['aporte_por_empresa'])
+monthly_company_contribution=annual_company_contribution/12
+illustrative_net=illustrative_gross-annual_company_contribution
+assert illustrative_gross==Decimal('101802')
+assert illustrative_net.quantize(Decimal('.01'))==Decimal('10399.93')
 # Figuras de datos, sin ilustraciones que aparenten representar participantes.
 os.environ.setdefault('MPLCONFIGDIR','/tmp/observatorio-matplotlib')
 import matplotlib
@@ -151,37 +159,39 @@ for x,title,desc in [(.84,'Necesidad\nde cuidado','Zona, edad y horario.'),(4.94
  text(s,x+.24,5.55,2.98,.53,desc,16,M)
 text(s,4.35,4.82,.52,.5,'→',28,B,True);text(s,8.45,4.82,.52,.5,'→',28,B,True)
 
-s=slide('Contratar personal también\ntiene un costo','Enfoque empresarial · Una referencia real',
- 'Fuente: Grupo BMV, Informe Anual Integrado 2025. P. 184: contratación; p. 198: Sala de Lactancia. Sector financiero.',
- 'Grupo BMV reporta costo promedio por contratación de $33,934 en 2025, junto con 127 vacantes cubiertas (91 externas y 36 movimientos internos). También declara Sala de Lactancia en la página 198. El primer dato acredita una referencia de costo y el segundo una práctica de apoyo relacionada con cuidados. No hay una relación causal medida entre ambos. No generalizar el costo a toda empresa ni llamarlo costo completo de reemplazo. Nuestro programa no ha demostrado reducir bajas. El costo justifica explorar una evaluación económica de apoyos, no prometer retorno. No utilizar $33,934 como ahorro por persona atendida.')
-text(s,.84,3.15,6.35,1.15,'$33,934',65,D,True)
-text(s,.94,4.55,5.97,1.18,'por contratación,\nreportados por Grupo BMV\nen 2025.',23,INK,True)
-rect(s,7.43,3.0,5.07,3.1,S,True)
-text(s,7.75,3.31,4.43,.38,'UN APOYO DOCUMENTADO',14,D,True)
-text(s,7.75,4.03,4.42,1.0,'Sala de\nLactancia',30,D,True)
-text(s,7.79,5.32,4.35,.6,'Reportada en el mismo informe.',17,M)
-text(s,.98,6.36,11.5,.38,'Una razón para evaluar apoyos y su posible beneficio laboral.',18,D,True)
+s=slide('Evitar contrataciones también\npuede evitar costos','Referencia publicada + escenario ilustrativo',
+ 'Fuente: Grupo BMV, Informe Anual Integrado 2025, p. 184. Tres contrataciones evitadas es una condición hipotética, no un resultado observado.',
+ 'Esta lámina conecta la referencia de contratación con un cálculo ilustrativo. Grupo BMV reporta $33,934 de costo promedio por contratación en 2025, en el sector financiero. Si tres contrataciones de reemplazo se evitaran y ese costo promedio fuera aplicable y completamente evitable, el ahorro bruto hipotético sería 3 × $33,934 = $101,802. No es resultado de BMV ni ahorro de nuestro programa. La fuente publica 127 vacantes cubiertas, 91 contrataciones externas y 36 movimientos internos; el promedio no es costo universal o costo completo de reemplazo. No sabemos cuánto de ese promedio sería marginalmente evitable en una empresa concreta. No se asume una reducción observada de bajas. La sala de lactancia permanece como antecedente en el guion, pero se retira de la pantalla para centrar el argumento. Este ejemplo utiliza BMV, no el costo sintético $30,800 de ESC_001.')
+for x,heading,amount,desc,fill in [(.77,'REFERENCIA PUBLICADA',f'${reference_per_hire:,.0f}','por contratación\nreportada por BMV en 2025.',WHITE),(7.01,'3 CONTRATACIONES EVITADAS',f'${illustrative_gross:,.0f}','Ahorro bruto hipotético.',MINT)]:
+ rect(s,x,2.99,5.54,3.0,fill,True)
+ text(s,x+.27,3.24,5.0,.4,heading,15,D,True)
+ text(s,x+.27,3.95,5.0,.87,amount,48,D,True)
+ text(s,x+.3,5.05,4.91,.8,desc,20,INK,True)
+text(s,6.39,4.05,.47,.6,'→',29,B,True)
+text(s,.98,6.34,11.6,.38,'Si el apoyo evita reemplazos, podría evitar sus costos asociados.',18,D,True)
 
-s=slide('Compartir el financiamiento\npermite distribuir el esfuerzo','Propuesta calculada · Escenario central',
- 'Fuente: modelo del proyecto sobre costos Evalúa e INPC. Aportación empresarial hipotética; no recursos obtenidos o comprometidos.',
- 'El modelo calcula un costo anual actualizado de $14,624,331.31 para el mismo centro de referencia, 117 lugares teóricos y sin obra. El escenario central financia 75% público y 25% entre 40 empresas: $3,656,082.83 de aporte empresarial anual. En pantalla $3.66 millones redondeados. Se sustituye una parte del financiamiento exclusivamente público del mismo servicio, no se reduce el costo. Son supuestos, no presupuesto aprobado ni firmas comprometidas. Costos del centro, portal y orientación son distintos. La operación se deriva de $562.58 millones/41 centros a precios 2024, actualizados por INPC 147.026/137.949; diciembre 2024 es convención analítica. No incluye inversión inicial. El perfil central asume 99 ocupados, no familias atendidas por el proyecto.')
-text(s,.82,3.05,7.3,1.16,'$3.66 millones',60,D,True)
-text(s,.93,4.52,7.0,1.0,'de participación empresarial\nanual, en el escenario central.',24,INK,True)
-pill(s,.99,6.04,5.55,'FINANCIAMIENTO COMPARTIDO',MINT,TEAL)
-for yy,t,col in [(2.97,'Sector público',B),(4.15,'Empresas',TEAL)]:
- rect(s,8.57,yy,3.65,.89,col,True);text(s,8.8,yy+.25,3.2,.45,t,23,WHITE,True)
-text(s,10.03,5.22,.75,.53,'↓',28,B,True)
-rect(s,8.57,5.91,3.65,.69,WHITE,True);text(s,8.8,6.09,3.2,.4,'Mismo servicio',20,D,True)
+s=slide('Una aportación podría compensarse\ncon contrataciones evitadas','Ejemplo anual para una empresa · Escenario ilustrativo',
+ 'Fuente: referencia BMV y aportación del escenario central del proyecto. Cifras redondeadas; costo supuesto aplicable y completamente evitable.',
+ 'Aportación por empresa del escenario central: $91,402.0706928 anuales, aproximadamente $7,616.84 al mes (en pantalla $7,617). Con tres contrataciones evitadas al año y referencia de $33,934 por contratación, el ahorro bruto hipotético es $101,802. Restar la aportación da $10,399.9293072, presentado como $10,400 netos hipotéticos. Se trata de una nueva ilustración condicionada, no un resultado observado ni una predicción del número de contrataciones. Se supone que el costo promedio BMV aplica a la empresa del ejemplo y puede evitarse completamente. La aportación procede del 25% del costo central del centro de referencia dividido entre 40 empresas hipotéticas: $14,624,331.31 × 25% ÷ 40. No es costo por persona ni presupuesto del portal u orientación. El centro tiene 117 lugares teóricos y el perfil central 99 ocupados supuestos. Si no se evita ninguna contratación, el saldo sería −$91,402.07 bajo estas reglas. No hay empresas comprometidas. No se mezcla este ejemplo con los $30,800 por baja de ESC_001.')
+rect(s,.77,3.0,4.85,3.6,B,True)
+text(s,1.08,3.35,4.18,1.06,f'${illustrative_net:,.0f}',58,WHITE,True)
+text(s,1.14,4.74,4.1,.85,'netos hipotéticos\nal año',25,WHITE,True)
+text(s,1.15,5.95,4.08,.4,'Si se evitan 3 contrataciones.',15,WHITE)
+for yy,label,amount in [(3.08,'Ahorro bruto hipotético',illustrative_gross),(4.36,'Aportación anual',annual_company_contribution)]:
+ rect(s,5.98,yy,6.57,1.0,WHITE,True)
+ text(s,6.19,yy+.15,3.68,.63,label,19,INK,True)
+ text(s,10.12,yy+.26,2.2,.5,f'${amount:,.0f}',23,D,True)
+text(s,6.18,5.91,6.1,.48,f'≈ ${monthly_company_contribution:,.0f} mensuales de aportación.',21,D,True)
 
-s=slide('Una propuesta con valor distinto\npara cada parte','Familias · Sector público · Empresas',
- 'Fuente: objetivos del programa y modelos del repositorio. Beneficios propuestos; no impactos sociales o ahorros observados.',
- 'Para familias: información organizada para tomar decisiones y contactar centros. Para sector público: evidencia territorial y alternativas para comparar financiamiento. Para empresas: evaluación de aportaciones y costos potencialmente evitados, condicionada a una medición real del efecto. No decimos ahorro por persona atendida, mejora laboral o disponibilidad asegurada. La ciencia de datos reúne fuentes, agrega datos, revisa calidad, calcula escenarios y evalúa reglas. El simulador es herramienta secundaria de exploración, no prueba de eficacia. Se conserva la evaluación de 114 escenarios sintéticos del algoritmo en el repositorio, sin confundirlos con personas.')
-for i,(title,desc,col) in enumerate([('Familias','Información\norganizada.',WHITE),('Sector público','Evidencia territorial\ny financiamiento.',S),('Empresas','Evaluación de aportes\ny costos potenciales.',MINT)]):
- x=.74+i*4.04;rect(s,x,3.01,3.75,2.9,col,True)
- circle(s,x+.27,3.28,.28,B if i<2 else TEAL)
- text(s,x+.29,4.02,3.17,.8,title,25,D,True)
- text(s,x+.32,5.04,3.12,.7,desc,18,M)
-text(s,.97,6.28,11.5,.4,'Ciencia de datos y simulador: apoyo para comparar decisiones.',17,M)
+s=slide('Una colaboración con beneficios\nconcretos para cada parte','Beneficios propuestos · Familias, sector público y empresas',
+ 'Fuente: objetivos del programa, funciones y escenarios del proyecto. Colaboración propuesta; no ahorro o impacto observado.',
+ 'Familias: consultar opciones de cuidado en una misma plataforma, con ubicación, información documentada y fuentes. El directorio y mapa son funciones existentes; no se garantiza lugar o inscripción. Sector público: propuesta de orientación gratuita y alternativa de colaboración para compartir el financiamiento del centro de referencia, sin atribuir convenios o presupuesto aprobado. Empresas: explorar apoyos al cuidado y comparar su aportación con posibles costos de contratación evitados, bajo condiciones explícitas. No se afirma que el apoyo cause reducción de bajas o ahorro por persona. La ciencia de datos integra fuentes, revisa periodos y calidad y calcula escenarios explicables. El simulador es un respaldo para la exploración, no una prueba de eficacia. Cierre oral: «El programa conecta la necesidad de cuidado con una propuesta de orientación y colaboración financiera».')
+for i,(title,desc,col) in enumerate([('Familias','Opciones de cuidado\nen una misma plataforma,\ncon ubicación y fuentes.',WHITE),('Sector público','Orientación gratuita\ny una alternativa para\ncompartir financiamiento.',S),('Empresas','Comparar su aportación\ncon posibles costos de\ncontratación evitados.',MINT)]):
+ x=.74+i*4.04;rect(s,x,3.01,3.75,3.05,col,True)
+ circle(s,x+.27,3.24,.28,B if i<2 else TEAL)
+ text(s,x+.29,3.91,3.17,.58,title,25,D,True)
+ text(s,x+.31,4.75,3.14,1.18,desc,17.5,M)
+text(s,.97,6.38,11.5,.35,'Conectamos el cuidado con orientación y colaboración financiera.',17,D,True)
 
 s=slide('Conectamos información,\ncuidado y decisiones','Observatorio de Economía del Cuidado CDMX',
  'Equipo: Marlon · Karla · Azael. Aplicaciones y evidencia del cierre técnico: 01/12/2026.',
@@ -254,12 +264,20 @@ md += ['## Fuentes para preparar la defensa','',
  '', 'No se atribuyen renuncias crecientes, ahorro causado, convenios, vacantes actuales o participantes. Estas precisiones no se reemplazan por afirmaciones positivas sin evidencia.']
 (OUT/'GUION_Y_FUENTES.md').write_text('\n'.join(md)+'\n')
 paths=['cliente_flutter/lib/main.dart','data/analisis_cierre/contexto_discapacidad.json','cliente_flutter/assets/data/alcaldias.json','cliente_flutter/assets/data/calidad_directorio.json','cliente_flutter/assets/data/comparacion_enfoques.json','data/evaluacion_algoritmo/evaluacion.json','data/analisis_cierre/fuentes_verificadas.json','data/analisis_cierre/hallazgos.json','data/analisis_cierre/costos_calculados.json','data/processed/mapa_alcaldias/alcaldias.geojson','data/auditoria/cotejo_cinco_fichas.json','docs/entrega/FICHA_PROGRAMA_SOCIAL.md','docs/entrega/cierre_final/VALIDACION.json']
-manifest={'diapositivas':9,'corte_evidencia':'2026-12-01','version':'historia-accesible-9',
- 'cifras_visibles':{'poblacion_0_4_iztapalapa_2020':pop['poblacion_0_4'],
+manifest={'diapositivas':9,'corte_evidencia':'2026-12-01','version':'historia-accesible-9-revision-678',
+ 'cifras_de_referencia':{'poblacion_0_4_iztapalapa_2020':pop['poblacion_0_4'],
                     'cobertura_0_2_modalidad_publica_2023_pct':public_coverage['Iztapalapa_pct'],
                     'directorio_sedes_iztapalapa':quality['sedes'],
                     'referencia_contratacion_bmv_2025_mxn':cost_reference,
                     'aporte_empresarial_anual_central_mxn':str(corporate_total)},
+ 'ejemplo_empresarial':{'tipo':'Escenario ilustrativo; no impacto observado',
+                        'contrataciones_evitadas_supuestas':avoided_hires,
+                        'referencia_bmv_por_contratacion_mxn':str(reference_per_hire),
+                        'ahorro_bruto_hipotetico_mxn':str(illustrative_gross),
+                        'aportacion_anual_empresa_mxn':str(annual_company_contribution),
+                        'aportacion_mensual_empresa_mxn':str(monthly_company_contribution),
+                        'neto_hipotetico_mxn':str(illustrative_net),
+                        'condiciones':'Referencia BMV aplicable y completamente evitable; tres contrataciones efectivamente evitadas por el apoyo.'},
  'grafico_cobertura':{'figuras':100,'completas_resaltadas':5,'fraccion_sexta':0.5,
                      'interpretacion':'Matrícula en la modalidad indicada; gris no implica ausencia de cualquier cuidado.'},
  'qr_url':'https://proyecto-cuidado-21dcb.web.app/',
