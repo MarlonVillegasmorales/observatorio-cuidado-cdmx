@@ -1,5 +1,7 @@
 # Presentación final del Observatorio
 
+**Versión actual centrada en el valor del programa:** [ocho diapositivas con diseño de la app](version_valor_programa/README.md). Incluye referencia empresarial real, financiamiento compartido y aportación por lugar ocupado, con sus unidades y alcance. Esta es la versión más reciente.
+
 **Versión simplificada recomendada:** [presentación visual de ocho diapositivas](version_visual_8/README.md), con PowerPoint, PDF y guion. Conserva el branding y reduce las cifras a los datos protagonistas de la historia. Los archivos siguientes son la propuesta anterior de doce diapositivas con respaldo.
 
 - [PowerPoint editable](PRESENTACION_FINAL.pptx): 12 diapositivas principales y cinco de respaldo; incluye notas para exponer en cada lámina.
