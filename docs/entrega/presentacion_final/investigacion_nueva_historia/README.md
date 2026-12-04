@@ -1,0 +1,16 @@
+# Investigación y estructura para la nueva historia
+
+- [Estructura propuesta de doce láminas](ESTRUCTURA_PROPUESTA.md)
+- [Fuentes, cifras, denominadores y límites](FUENTES_Y_HALLAZGOS.json)
+- [Escenarios exploratorios, CSV](ESCENARIOS_ATRIBUCION_CUIDADOS.csv)
+- [Supuestos y escenarios, JSON](ESCENARIOS_ATRIBUCION_CUIDADOS.json)
+
+Esta fase investiga y propone la estructura. No genera una presentación nueva ni modifica las anteriores o las aplicaciones.
+
+Se descargaron y cotejaron dos fuentes INEGI: ENASIC 2022 y Censos Económicos 2024, resultados de CDMX. Sus originales están en `fuentes/`. Tras habilitar `www.ifc.org`, se revisaron el informe de casos de políticas familiares, el caso Coppel y su comunicado. Los archivos de trabajo de IFC se conservan fuera de Git en `/workspace/observatorio-artifacts/investigacion-presentacion`; el registro conserva URL y SHA-256 para reproducir la consulta.
+
+Los nuevos datos permiten ampliar la narrativa: aproximadamente 23.8 millones de mujeres cuidadoras; 5.6 millones de personas del grupo discapacidad/dependencia ENASIC; aproximadamente 2.25 millones de mujeres cuidadoras principales de ese grupo; conflictos de horarios; y el antecedente Gentera–Advenio con permanencia posterior a maternidad reportada. Cada población, año y cálculo está registrado. La cifra de nueve de cada diez salidas por cuidado corresponde a composición por sexo, citada por IFC a IMCO 2023; no es porcentaje de renuncias atribuibles a cuidado.
+
+Los porcentajes de atribución de salidas (10/20/30%), las 30 salidas de mujeres y el efecto de 50% del ejemplo empresarial son **supuestos de sensibilidad**, sin calibración empírica. Se muestran escenarios negativos y positivos. No son datos de Iztapalapa o una empresa observada ni una estimación estadística del efecto del programa.
+
+Se revisó visualmente la tabla de cuidadoras principales de ENASIC (p. 26), y las páginas de alcance y permanencia de Gentera en IFC (PDF pp. 21–22). La discrepancia de población entre el título y narrativa del cuadro ENASIC p. 33 se registró y ese porcentaje no se usa. Las fórmulas de cuidadoras y de los tres escenarios se comprobaron, al igual que las huellas de los documentos originales descargados.

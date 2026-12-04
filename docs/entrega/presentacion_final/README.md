@@ -1,5 +1,7 @@
 # Presentación final del Observatorio
 
+**Nueva historia en preparación:** [investigación y estructura propuesta](investigacion_nueva_historia/README.md). Incorpora ENASIC, discapacidad, vínculo cuidado–empleo, planeación de centros y el caso Gentera verificado en IFC. Todavía no se han generado diapositivas de esta propuesta.
+
 **Versión actual:** [historia de nueve diapositivas con pregunta inicial y gráficos accesibles](version_historia_9/README.md). Incluye mapa, gráfico de 100 figuras, propuesta pública, enfoque empresarial, colaboración financiera y QR. PowerPoint, PDF y guion disponibles.
 
 **Versión anterior centrada en el valor del programa:** [ocho diapositivas con diseño de la app](version_valor_programa/README.md). Incluye referencia empresarial real, financiamiento compartido y aportación por lugar ocupado, con sus unidades y alcance.

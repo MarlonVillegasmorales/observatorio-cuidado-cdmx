@@ -1,0 +1,198 @@
+{
+  "fuentes_nuevas": [
+    {
+      "id": "enasics",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2023/ENASIC/ENASIC_23.pdf",
+      "archivo": "fuentes/ENASIC_2022_578_23.pdf",
+      "sha256": "9033b0600612a46fb76a9f736a8afba878d6de298fc1b23312b4a16be47f9b1a",
+      "estado": "PDF original descargado; texto cotejado. Páginas 26 y 33 ENASIC revisadas visualmente."
+    },
+    {
+      "id": "ce_cdmx",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/ce/CE_2024_Def_CdMx.pdf",
+      "archivo": "fuentes/CENSOS_ECONOMICOS_2024_CDMX.pdf",
+      "sha256": "6f9d87e28ed4b30805ec070ac7929cca8eefa41be7350758decdb66f00244425",
+      "estado": "PDF original descargado; texto cotejado. Páginas 26 y 33 ENASIC revisadas visualmente."
+    },
+    {
+      "id": "ifc_familias",
+      "url": "https://www.ifc.org/content/dam/ifc/doc/2025/family-friendly-policies-in-the-private-sector-in-mexico-en.pdf",
+      "sha256": "71c9a4a49f5575b3c3f18cddc6253c41e1f1194410c0e43290e5d87df6713f3d",
+      "estado": "Original descargado y cotejado en esta sesión tras habilitar IFC. Páginas 21–22 del informe general revisadas visualmente.",
+      "copia_de_trabajo_fuera_del_repo": "/workspace/observatorio-artifacts/investigacion-presentacion/ifc_familias.pdf"
+    },
+    {
+      "id": "ifc_coppel_estudio",
+      "url": "https://www.ifc.org/content/dam/ifc/doc/2024/mexico2equal-coppel-case-study-SP.pdf",
+      "sha256": "3b9b0d885ce32248b7d3e2d140175a5a500dcb2de6a7fb966ecb824020975e83",
+      "estado": "Original descargado y cotejado en esta sesión tras habilitar IFC. Páginas 21–22 del informe general revisadas visualmente.",
+      "copia_de_trabajo_fuera_del_repo": "/workspace/observatorio-artifacts/investigacion-presentacion/ifc_coppel_estudio.pdf"
+    },
+    {
+      "id": "ifc_coppel_prensa",
+      "url": "https://www.ifc.org/es/pressroom/2025/ifc-and-grupo-coppel-study",
+      "sha256": "d4804c2cdae4fc4a59db6aedecb5b64ebe8765ef0cba0678a3c3941ab26369b9",
+      "estado": "Original descargado y cotejado en esta sesión tras habilitar IFC. Páginas 21–22 del informe general revisadas visualmente.",
+      "copia_de_trabajo_fuera_del_repo": "/workspace/observatorio-artifacts/investigacion-presentacion/ifc_coppel.html"
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "C1",
+      "fuente": "enasics",
+      "pagina": 1,
+      "dato": "31.7 millones de personas cuidadoras de 15 años o más; 75.1% mujeres",
+      "territorio": "México",
+      "periodo": 2022,
+      "tipo": "dato publicado",
+      "limite": "No cuenta exclusivamente madres o mujeres ocupadas."
+    },
+    {
+      "id": "C2",
+      "fuente": "enasics",
+      "pagina": 1,
+      "dato": "31.7 millones × 75.1% ≈ 23.8 millones de mujeres cuidadoras",
+      "territorio": "México",
+      "periodo": 2022,
+      "tipo": "cálculo propio con insumos redondeados",
+      "formula": "31700000 * 0.751 = 23806700",
+      "limite": "Aproximación, no estimación de CDMX ni de Iztapalapa; incluye 15–17 años."
+    },
+    {
+      "id": "D1",
+      "fuente": "enasics",
+      "pagina": 14,
+      "dato": "5.6 millones de personas con discapacidad o dependencia dentro de la población objetivo de la encuesta",
+      "territorio": "México",
+      "periodo": 2022,
+      "tipo": "dato publicado",
+      "limite": "Definición específica ENASIC; no equivale a toda prevalencia de discapacidad. No se presupone dependencia de toda persona con discapacidad."
+    },
+    {
+      "id": "D2",
+      "fuente": "enasics",
+      "pagina": 26,
+      "dato": "2.8 millones de personas cuidadoras principales de personas con discapacidad o dependencia; 80.3% mujeres",
+      "territorio": "México",
+      "periodo": 2022,
+      "tipo": "dato publicado",
+      "limite": "Personas cuidadoras principales del hogar, no personas atendidas por el proyecto ni hogares."
+    },
+    {
+      "id": "D3",
+      "fuente": "enasics",
+      "pagina": 26,
+      "dato": "2.8 millones × 80.3% ≈ 2.25 millones de mujeres cuidadoras principales de personas con discapacidad o dependencia",
+      "territorio": "México",
+      "periodo": 2022,
+      "tipo": "cálculo propio con insumos redondeados",
+      "formula": "2800000 * 0.803 = 2248400",
+      "limite": "No sumar a los 23.8 millones: es un grupo que puede formar parte del total."
+    },
+    {
+      "id": "L1",
+      "fuente": "enasics",
+      "pagina": 31,
+      "dato": "65.0% deseaba cambiar de horario para dedicar más tiempo al cuidado",
+      "territorio": "México",
+      "periodo": 2022,
+      "poblacion": "Mujeres ocupadas de 15–60 años que cuidan infantes o personas con discapacidad/dependencia y desean cambiar de horario",
+      "tipo": "dato publicado",
+      "limite": "No significa 65% de renuncias, de trabajadoras o de todas las cuidadoras. No usar como porcentaje atribuible de bajas."
+    },
+    {
+      "id": "L2",
+      "fuente": "ce_cdmx",
+      "pagina": 5,
+      "dato": "Mujeres: 47.0% del personal ocupado en comercio minorista; 48.2% en hoteles y restaurantes",
+      "territorio": "CDMX",
+      "periodo": 2023,
+      "tipo": "dato publicado",
+      "limite": "No mide rotación ni renuncias por cuidado; no trasladar mecánicamente a Iztapalapa."
+    },
+    {
+      "id": "T1",
+      "fuente": "registro previo Evalúa, SHA en fuentes_verificadas.json",
+      "pagina_informe": 144,
+      "pagina_pdf": 146,
+      "dato": "41 nuevos centros propuestos en zonas prioritarias de Iztapalapa; población potencial 67,146 de 0–5 años; costo operativo 562.58 millones/año, precios 2024, sin obra",
+      "tipo": "propuesta técnica de la fuente",
+      "limite": "No son centros construidos, predios autorizados, presupuesto aprobado ni ubicaciones óptimas calculadas por nuestro equipo."
+    },
+    {
+      "id": "T2",
+      "fuente": "registro previo Evalúa, SHA en fuentes_verificadas.json",
+      "pagina_informe": "142–143",
+      "pagina_pdf": "144–145",
+      "dato": "Método territorial de la fuente: IDS bajo/muy bajo, proximidad de 500 m, ausencia de CACI público/preescolar de tiempo completo y población infantil",
+      "tipo": "metodología publicada de antecedente",
+      "limite": "No es validación de nuestra aplicación ni decisión de suelo/equipamiento actual."
+    },
+    {
+      "id": "L3",
+      "fuente": "ifc_familias",
+      "pagina_pdf": "3–4",
+      "pagina_informe": "1–2",
+      "dato": "9 de cada 10 personas que dejan el mercado laboral por cuidados son mujeres, atribuido por IFC a IMCO 2023",
+      "territorio": "México",
+      "tipo": "estimación citada por fuente secundaria institucional",
+      "limite": "No es 90% de las mujeres, de las renuncias o de las salidas de una empresa. No es tasa de rotación; fuente primaria IMCO no recotejada. No usar como porcentaje atribuible de bajas."
+    },
+    {
+      "id": "P1",
+      "fuente": "ifc_familias",
+      "pagina_pdf": "20–21",
+      "pagina_informe": "18–19",
+      "dato": "Gentera y Advenio: alianza desde 2013; 20 lugares gratuitos diarios para personal CEAS, uso gratuito hasta tres veces por semana; 54 personas progenitoras y 62 niñas/niños en 2024",
+      "tipo": "caso operativo documentado",
+      "limite": "No cubre toda la plantilla de campo; no es el mismo esquema 75/25 propuesto por nosotros."
+    },
+    {
+      "id": "P2",
+      "fuente": "ifc_familias",
+      "pagina_pdf": 21,
+      "pagina_informe": 19,
+      "dato": "Gentera invirtió aproximadamente 1.7 millones MXN en el centro Advenio en 2023",
+      "tipo": "inversión reportada",
+      "limite": "No dividir entre 62 niñas/niños de 2024 para estimar costo por persona: cambian los años y la base."
+    },
+    {
+      "id": "P3",
+      "fuente": "ifc_familias",
+      "pagina_pdf": 22,
+      "pagina_informe": 20,
+      "dato": "Casi 90% regresaba después de maternidad; de quienes regresaban, 95% permanecía por al menos 12 meses. IFC cita informe de sostenibilidad Gentera 2023",
+      "tipo": "indicador corporativo reportado en caso de estudio",
+      "limite": "El 95% es condicional al regreso, no de todas las madres ni de usuarias del centro. No es reducción causal atribuida exclusivamente a guardería ni eficacia de nuestro proyecto; no trasladarlo como efecto del modelo."
+    },
+    {
+      "id": "P4",
+      "fuente": "ifc_coppel_estudio",
+      "pagina_pdf": 3,
+      "dato": "En ciclo escolar 2023–2024, Coppel apoyó a 7,424 hijas/hijos con 50% de matrícula; 37,806 kits escolares; 94 mujeres accedieron a salas de lactancia",
+      "tipo": "alcance reportado de beneficios",
+      "limite": "No demuestra ahorro o efecto causal en rotación; no mezclar matrícula, kits y personas para un total de beneficiarios únicos."
+    }
+  ],
+  "no_demostrado": [
+    "Tasa de rotación femenina actual de Iztapalapa",
+    "Proporción de renuncias femeninas causada por cuidado",
+    "Reducción de bajas causada por el Observatorio",
+    "Impacto de centros nuevos en retención",
+    "Retorno causal aislado de guardería en Gentera o de las políticas Coppel; hay operación y permanencia reportadas, no evaluación causal del proyecto."
+  ],
+  "cautelas_de_fuente": [
+    {
+      "fuente": "enasics",
+      "paginas": "4, 32–33",
+      "dato_excluido": "68.4% y 78.4%",
+      "razon": "La narrativa y el título del cuadro 12 discrepan respecto de la población; se excluyen del argumento y de estimaciones de renuncias."
+    }
+  ],
+  "acceso_casos_empresariales": {
+    "IFC": "Acceso habilitado y comprobado: dos PDF originales y comunicado descargados.",
+    "Gentera": "Verificado en el estudio IFC, páginas PDF 20–22.",
+    "Coppel": "Verificado en estudio de 10 páginas (PDF p. 3, 4, 7, 8) y comunicado 17/02/2025.",
+    "IMSS": "Consultas ensayadas no aportaron contenido sustantivo; no se utilizan como nueva evidencia."
+  }
+}

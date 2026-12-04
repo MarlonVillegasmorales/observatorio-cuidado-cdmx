@@ -1,0 +1,4 @@
+salidas_femeninas_totales_supuestas,fraccion_por_cuidado_supuesta,salidas_por_cuidado_supuestas,costo_referencia_por_contratacion,costo_reemplazo_parcial_hipotetico,reduccion_supuesta,renuncias_evitadas_esperadas_supuestas,costo_evitable_bruto_hipotetico,aportacion_anual_supuesta,saldo_neto_hipotetico,tipo
+30,0.10,3.00,33934,101802.00,0.50,1.5000,50901.0000,91402.070692792263807639055,-40501.070692792263807639055,Sensibilidad exploratoria; no estimación calibrada ni dato observado
+30,0.20,6.00,33934,203604.00,0.50,3.0000,101802.0000,91402.070692792263807639055,10399.929307207736192360945,Sensibilidad exploratoria; no estimación calibrada ni dato observado
+30,0.30,9.00,33934,305406.00,0.50,4.5000,152703.0000,91402.070692792263807639055,61300.929307207736192360945,Sensibilidad exploratoria; no estimación calibrada ni dato observado

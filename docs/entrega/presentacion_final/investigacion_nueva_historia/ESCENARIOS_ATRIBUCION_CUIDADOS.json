@@ -1,0 +1,44 @@
+{
+  "alcance": "Empresa hipotética. 30 salidas femeninas, 10/20/30% atribuibles a cuidado y reducción 50% son supuestos elegidos para sensibilidad; no tienen calibración empírica. No son probabilidades o intervalos de confianza. El costo BMV es parcial, sectorial, y se supone aplicable y completamente evitable.",
+  "escenarios": [
+    {
+      "salidas_femeninas_totales_supuestas": "30",
+      "fraccion_por_cuidado_supuesta": "0.10",
+      "salidas_por_cuidado_supuestas": "3.00",
+      "costo_referencia_por_contratacion": "33934",
+      "costo_reemplazo_parcial_hipotetico": "101802.00",
+      "reduccion_supuesta": "0.50",
+      "renuncias_evitadas_esperadas_supuestas": "1.5000",
+      "costo_evitable_bruto_hipotetico": "50901.0000",
+      "aportacion_anual_supuesta": "91402.070692792263807639055",
+      "saldo_neto_hipotetico": "-40501.070692792263807639055",
+      "tipo": "Sensibilidad exploratoria; no estimación calibrada ni dato observado"
+    },
+    {
+      "salidas_femeninas_totales_supuestas": "30",
+      "fraccion_por_cuidado_supuesta": "0.20",
+      "salidas_por_cuidado_supuestas": "6.00",
+      "costo_referencia_por_contratacion": "33934",
+      "costo_reemplazo_parcial_hipotetico": "203604.00",
+      "reduccion_supuesta": "0.50",
+      "renuncias_evitadas_esperadas_supuestas": "3.0000",
+      "costo_evitable_bruto_hipotetico": "101802.0000",
+      "aportacion_anual_supuesta": "91402.070692792263807639055",
+      "saldo_neto_hipotetico": "10399.929307207736192360945",
+      "tipo": "Sensibilidad exploratoria; no estimación calibrada ni dato observado"
+    },
+    {
+      "salidas_femeninas_totales_supuestas": "30",
+      "fraccion_por_cuidado_supuesta": "0.30",
+      "salidas_por_cuidado_supuestas": "9.00",
+      "costo_referencia_por_contratacion": "33934",
+      "costo_reemplazo_parcial_hipotetico": "305406.00",
+      "reduccion_supuesta": "0.50",
+      "renuncias_evitadas_esperadas_supuestas": "4.5000",
+      "costo_evitable_bruto_hipotetico": "152703.0000",
+      "aportacion_anual_supuesta": "91402.070692792263807639055",
+      "saldo_neto_hipotetico": "61300.929307207736192360945",
+      "tipo": "Sensibilidad exploratoria; no estimación calibrada ni dato observado"
+    }
+  ]
+}
