@@ -1,0 +1,14 @@
+{
+  "pdf_paginas": 12,
+  "pptx_laminas": 12,
+  "respaldo_paginas": 4,
+  "notas_completas": true,
+  "texto_dentro_de_pagina": true,
+  "enlaces_pdf_cierre": 2,
+  "revision_visual": "Contact sheet completo y láminas de costo y sensibilidad a tamaño completo; render del PDF. PowerPoint no disponible para revisión visual nativa.",
+  "sha256": {
+    "PRESENTACION_FINAL_12.pdf": "6b3cc907be4a3e38bf92fd4f717e145d8460d953ea58e5ed1ad1851b44952455",
+    "PRESENTACION_FINAL_12.pptx": "fb94872d6840f062272e162b2ea66844ac67445d3881472db9a47788494caac3",
+    "RESPALDO_DATOS_Y_CALCULOS.pdf": "44c1ac6ff7fe1fded2179d27c8c11f48480144e05c63119023e237d6366dd699"
+  }
+}

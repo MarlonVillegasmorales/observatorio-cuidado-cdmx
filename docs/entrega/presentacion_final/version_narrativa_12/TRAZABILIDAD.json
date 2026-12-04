@@ -1,0 +1,97 @@
+{
+  "diapositivas": 12,
+  "version": "narrativa-12-datos-mexicanos",
+  "marca": {
+    "morado": "7036C4",
+    "verde": "075E55",
+    "fondo": "F6F3FC"
+  },
+  "datos_enasic": {
+    "cuidadores_15_mas_millones": "31.7",
+    "mujeres_pct": "75.1",
+    "mujeres_estimadas": "23806700.000",
+    "poblacion_discapacidad_dependencia_millones": "5.6",
+    "cuidadores_principales_millones": "2.8",
+    "mujeres_principales_pct": "80.3",
+    "mujeres_principales_estimadas": "2248400.000"
+  },
+  "ejemplo": {
+    "plantilla_femenina_supuesta": 450,
+    "tasa_voluntaria_referencia_bmv": "0.066",
+    "salidas_referencia_sin_redondear": "29.7",
+    "salidas_ejercicio_redondeadas": 30,
+    "fraccion_cuidado_supuesta": "0.20",
+    "casos_cuidado_supuestos": 6,
+    "reduccion_optimista_supuesta": "0.50",
+    "casos_evitados_supuestos": 3,
+    "reemplazos_por_caso_supuestos": 1,
+    "costo_referencia_por_contratacion": "33934",
+    "costo_seis_reemplazos_hipoteticos": "203604",
+    "bruto_evitable": "101802",
+    "aportacion_anual": "91402.070692792263807639055",
+    "aportacion_mensual": "7616.839224399355317303254583",
+    "saldo_neto_hipotetico": "10399.929307207736192360945"
+  },
+  "formula_centro": {
+    "base_mxn": "562580000",
+    "centros": 41,
+    "inpc_base": "137.949",
+    "inpc_objetivo": "147.026",
+    "costo_operativo_actualizado": "14624331.31084676220922224879",
+    "construccion_incluida": false,
+    "fraccion_empresarial_supuesta": "0.25",
+    "empresas_supuestas": 40
+  },
+  "sensibilidad": [
+    {
+      "renuncias_evitadas_supuestas": 0,
+      "reemplazos_no_realizados_supuestos": 0,
+      "costo_contratacion_evitable_hipotetico": "0",
+      "saldo_neto_hipotetico": "-91402.070692792263807639055"
+    },
+    {
+      "renuncias_evitadas_supuestas": 1,
+      "reemplazos_no_realizados_supuestos": 1,
+      "costo_contratacion_evitable_hipotetico": "33934",
+      "saldo_neto_hipotetico": "-57468.070692792263807639055"
+    },
+    {
+      "renuncias_evitadas_supuestas": 2,
+      "reemplazos_no_realizados_supuestos": 2,
+      "costo_contratacion_evitable_hipotetico": "67868",
+      "saldo_neto_hipotetico": "-23534.070692792263807639055"
+    },
+    {
+      "renuncias_evitadas_supuestas": 3,
+      "reemplazos_no_realizados_supuestos": 3,
+      "costo_contratacion_evitable_hipotetico": "101802",
+      "saldo_neto_hipotetico": "10399.929307207736192360945"
+    },
+    {
+      "renuncias_evitadas_supuestas": 4,
+      "reemplazos_no_realizados_supuestos": 4,
+      "costo_contratacion_evitable_hipotetico": "135736",
+      "saldo_neto_hipotetico": "44333.929307207736192360945"
+    }
+  ],
+  "fuentes": {
+    "ENASIC": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2023/ENASIC/ENASIC_23.pdf",
+    "IMCO": "https://imco.org.mx/nueve-de-cada-10-personas-que-dejan-el-mercado-laboral-por-realizar-cuidados-son-mujeres/",
+    "BMV": "https://www.bmv.com.mx/docs-pub/informeAnual/Informe%20Anual%20Integrado%20Grupo%20BMV_2025.pdf",
+    "Evalua": "https://www.evalua.cdmx.gob.mx/storage/app/media/2024/se/ee/cuidados/evaluacion-cuidados-vf.pdf",
+    "Gentera_IFC": "https://www.ifc.org/content/dam/ifc/doc/2025/family-friendly-policies-in-the-private-sector-in-mexico-en.pdf",
+    "Altex_IFC": "https://www.ifc.org/content/dam/ifc/doc/mgrt/202206-ifc-grupo-altex-mexico-childcare-es.pdf"
+  },
+  "criterios": [
+    "95% Gentera: entre mujeres que volvieron después de maternidad, permanencia al menos 12 meses; no efecto causal de guardería.",
+    "40% Altex: declaración de 46 usuarios encuestados en 2021; no reducción de renuncias.",
+    "20% por cuidado y 50% de efecto son hipótesis.",
+    "No piloto social ejecutado; no ahorros observados."
+  ],
+  "sha256_insumos": {
+    "data/analisis_cierre/insumos_costos.json": "e68d67c41aeeee5dcae8e87f02823379350fb53a9d51dedc0e6e5382d6b33e9c",
+    "cliente_flutter/assets/data/comparacion_enfoques.json": "8a8daaee496cbcb5a36b69d3bc5fcfd89cc40e352994e48888b63bfbfa3f1a25",
+    "docs/entrega/presentacion_final/investigacion_nueva_historia/evidencia_mexico/FUENTES_MEXICO_ADICIONALES.json": "774dc91a2e2042c3054d53d8c48971f514007bc520b7efccdb3f16dfe62ea033",
+    "docs/entrega/presentacion_final/investigacion_nueva_historia/FUENTES_Y_HALLAZGOS.json": "af771330b6eb3b41f406c16efd40e5b9b0da1ddb9b55585431dd82a0b86f7cc6"
+  }
+}

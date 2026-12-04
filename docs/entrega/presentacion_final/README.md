@@ -1,12 +1,14 @@
 # Presentación final del Observatorio
 
-**Nueva historia en preparación:** [investigación y estructura propuesta](investigacion_nueva_historia/README.md). Incorpora ENASIC, discapacidad, vínculo cuidado–empleo, planeación de centros y el caso Gentera verificado en IFC. Todavía no se han generado diapositivas de esta propuesta.
+**Versión recomendada para la entrega:** [narrativa de doce diapositivas](version_narrativa_12/README.md), con pregunta inicial, ENASIC, discapacidad, vínculo con empleo, propuestas pública y privada, escenarios económicos y antecedentes mexicanos Gentera y Altex. Incluye PDF, PowerPoint editable, guion, respaldo de cálculos y CSV.
 
-**Versión actual:** [historia de nueve diapositivas con pregunta inicial y gráficos accesibles](version_historia_9/README.md). Incluye mapa, gráfico de 100 figuras, propuesta pública, enfoque empresarial, colaboración financiera y QR. PowerPoint, PDF y guion disponibles.
+**Investigación de respaldo:** [fuentes y estructura](investigacion_nueva_historia/README.md). Los datos publicados y los escenarios hipotéticos se identifican por separado.
+
+**Versión previa:** [historia de nueve diapositivas](version_historia_9/README.md), conservada para consulta.
 
 **Versión anterior centrada en el valor del programa:** [ocho diapositivas con diseño de la app](version_valor_programa/README.md). Incluye referencia empresarial real, financiamiento compartido y aportación por lugar ocupado, con sus unidades y alcance.
 
-**Versión simplificada anterior:** [presentación visual de ocho diapositivas](version_visual_8/README.md), con PowerPoint, PDF y guion. Conserva el branding y reduce las cifras a los datos protagonistas de la historia. Los archivos siguientes son la propuesta inicial de doce diapositivas con respaldo.
+**Versión simplificada anterior:** [presentación visual de ocho diapositivas](version_visual_8/README.md), con PowerPoint, PDF y guion. Conserva el branding y reduce las cifras a los datos protagonistas de la historia. El resto de este índice describe la propuesta inicial de doce diapositivas con respaldo.
 
 - [PowerPoint editable](PRESENTACION_FINAL.pptx): 12 diapositivas principales y cinco de respaldo; incluye notas para exponer en cada lámina.
 - [PDF para presentar o compartir](PRESENTACION_FINAL.pdf): las mismas 17 láminas, en formato 16:9.
