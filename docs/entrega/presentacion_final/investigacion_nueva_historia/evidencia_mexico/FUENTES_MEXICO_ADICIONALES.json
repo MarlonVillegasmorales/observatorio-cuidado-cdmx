@@ -1,0 +1,135 @@
+{
+  "fuentes": [
+    {
+      "id": "bmv_2025",
+      "url": "https://www.bmv.com.mx/docs-pub/informeAnual/Informe%20Anual%20Integrado%20Grupo%20BMV_2025.pdf",
+      "sha256": "4c0f69bf8336850d230f92aa48b326ebcfb920ff871f5bfb334c5518c7612e99",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-mexico/bmv-informe.pdf"
+    },
+    {
+      "id": "ifc_altex_2022",
+      "url": "https://www.ifc.org/content/dam/ifc/doc/mgrt/202206-ifc-grupo-altex-mexico-childcare-es.pdf",
+      "sha256": "898cef0113a3acaab8c80e6ce3a99d0442088ecabfa4fb5b23135b92da9557c7",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-mexico/altex_estudio_es.pdf"
+    },
+    {
+      "id": "ifc_mexico2023",
+      "url": "https://www.ifc.org/content/dam/ifc/doc/2023/lac-en-bu-squeda-de-la-igualdad-de-genero.pdf",
+      "sha256": "297b725f4b294e915d734e8d0ce76c45d89b71a848d3ae0aad5b9e352c86079a",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-mexico/ifc_igualdad_mexico2023.pdf"
+    },
+    {
+      "id": "hipocampus_roi",
+      "url": "https://www.hipocampus.mx/roi",
+      "sha256": "4bdbdd5c9f4876ab4fdb51d0d7e03b2eb8a300f1f73dc8f452066947179fcb3a",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-mexico/hipocampus_roi.html"
+    },
+    {
+      "id": "hipocampus_empresas",
+      "url": "https://www.hipocampus.mx/empresas",
+      "sha256": "a69373ff05a7bc4337a8e233504e4fb6293f47b3299f9ce60a798e6d17ea283a",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-mexico/hipocampus_empresas.html"
+    },
+    {
+      "id": "imco_mujeres2024",
+      "url": "https://imco.org.mx/wp-content/uploads/2024/10/Documento_Mujeres-en-las-empresas-2024.pdf",
+      "sha256": "b64633368b578d5380b5d4c5b6765febb5b43d38e568c617ba3f63bcacc242f4",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-mexico/imco_informe_mujeres2024.pdf"
+    },
+    {
+      "id": "banxico_acceso_genero",
+      "url": "https://www.banxico.org.mx/publicaciones-y-prensa/reportes-sobre-las-economias-regionales/recuadros/%7B7C4780AE-91B4-BEF4-4148-BD9CE0AF80E2%7D.pdf",
+      "sha256": "3933aab1f8f48e8c30a2d6920400f275fd264c5b2bca464d677f8e1ab6c13570",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-mexico/banxico_genero_acceso.pdf"
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "MX1",
+      "fuente": "bmv_2025",
+      "pagina_pdf": 184,
+      "pagina_impresa": 184,
+      "periodo": 2025,
+      "territorio": "CDMX; grupo financiero BMV",
+      "dato": "Rotación femenina total 10.7%; femenina voluntaria 6.6%. Masculina total 10.6%; voluntaria 5.6%.",
+      "tipo": "indicador corporativo publicado",
+      "uso": "Benchmark de rotación voluntaria de mujeres en empresa financiera comparable, ligado a una plantilla de tamaño explícito.",
+      "limite": "No es promedio de CDMX, todas las empresas o Iztapalapa. No informa motivos de salida o cuota de renuncias por cuidado."
+    },
+    {
+      "id": "MX2",
+      "fuente": "bmv_2025",
+      "pagina_pdf": "181–184",
+      "periodo": 2025,
+      "dato": "544 personas en plantilla al cierre; 44% mujeres; tabla por nivel suma 242 mujeres. Costo promedio de contratación $33,934.",
+      "tipo": "información corporativa publicada",
+      "limite": "La plantilla al cierre no necesariamente es el denominador promedio de la tasa anual. No reconstruir número exacto de bajas femeninas multiplicando sin esa precisión. No convertir costo parcial de contratación en costo total de una renuncia."
+    },
+    {
+      "id": "MX3",
+      "fuente": "ifc_altex_2022",
+      "pagina_pdf": 10,
+      "pagina_impresa": 10,
+      "periodo_encuesta": 2021,
+      "muestra": "46 padres y madres usuarios de centros de Altex",
+      "dato": "40% declaró haber rechazado otra oportunidad para no perder el servicio; 97% dijo que aumentaba su probabilidad de permanecer; 98% dijo que ayudó a equilibrar trabajo y familia.",
+      "tipo": "encuesta a usuarios, autorreporte, no muestra representativa nacional",
+      "uso": "Evidencia mexicana de valor percibido y conducta declarada relacionada con permanencia.",
+      "limite": "40% no es reducción anual de renuncias. 97% no es tasa observada de permanencia. La población son usuarios que permanecían, no quienes habían renunciado. No se publica seguimiento comparativo o efecto causal."
+    },
+    {
+      "id": "MX4",
+      "fuente": "ifc_altex_2022",
+      "pagina_pdf": 8,
+      "dato": "Centros en San Cristóbal y Celaya (Guanajuato), Zamora y Maravatío (Michoacán) y Martínez de la Torre (Veracruz).",
+      "tipo": "caso operativo en estados mexicanos",
+      "limite": "No estimador representativo por estado ni validación de un centro en Iztapalapa."
+    },
+    {
+      "id": "MX5",
+      "fuente": "ifc_altex_2022",
+      "pagina_pdf": 9,
+      "dato": "Rotación descendente desde al menos 2019 y debajo de 7% en promedio, en ubicaciones con centros.",
+      "tipo": "tendencia reportada por empresa",
+      "limite": "El párrafo no precisa una frecuencia equivalente a anual o mensual; no se anualiza. La propia fuente advierte que el descenso no puede atribuirse solo a guarderías."
+    },
+    {
+      "id": "MX6",
+      "fuente": "ifc_altex_2022",
+      "pagina_pdf": 11,
+      "dato": "En algunas plantas, entre 30% y 45% de madres primerizas seguía trabajando un año después de licencia por maternidad. Alrededor de 50% del personal era temporal; ingreso a centros a partir de un año de edad.",
+      "tipo": "reporte corporativo de un subgrupo",
+      "uso": "Muestra diferencias por contexto y una brecha de edad cubierta por el servicio.",
+      "limite": "No atribuir 55–70% de no permanencia exclusivamente a cuidado: temporalidad, preferencias y otras causas. No comparar como efecto causal con Gentera."
+    },
+    {
+      "id": "MX7",
+      "fuente": "hipocampus_roi",
+      "pagina": "web sin numeración",
+      "fecha_dato": "No visible",
+      "dato": "La calculadora publica que los servicios pueden reducir la rotación hasta 60% y el ausentismo hasta 30%. Cita estudios internos e indicadores de industria y una encuesta propia a colaboradores de más de 20 empresas.",
+      "tipo": "afirmación comercial y supuesto de calculadora del proveedor",
+      "uso": "Referencia comercial mexicana para un escenario optimista, claramente clasificado.",
+      "limite": "No se publica protocolo, tamaños desagregados, periodo, comparación o estimación causal para ese 60%. No es eficacia central o promedio validado; referencias incluyen fuentes internacionales."
+    },
+    {
+      "id": "MX8",
+      "fuente": "hipocampus_empresas",
+      "dato": "Sitio del operador reporta 56% de beneficiarios que rechazó una oferta para conservar el servicio; 97% menciona mayor probabilidad de permanecer.",
+      "tipo": "indicadores del proveedor sin ficha metodológica visible",
+      "limite": "No mezclar con el 40% de la encuesta Altex de 2021 para calcular mejora: cambian muestra y periodo. Se prefiere para presentar el caso IFC con n=46 y año explícito."
+    },
+    {
+      "id": "MX9",
+      "fuente": "ifc_mexico2023",
+      "pagina_pdf": 29,
+      "pagina_impresa": 24,
+      "dato": "El informe cita un aumento de 18% de participación laboral de mujeres asociado a Estancias Infantiles (Ángeles et al. 2011).",
+      "tipo": "evaluación mexicana citada en fuente secundaria",
+      "uso": "Antecedente a rastrear para la justificación pública.",
+      "limite": "La evaluación original no fue cotejada y no se verificó si la cifra debe expresarse como cambio relativo o puntos porcentuales. No usar 18% como reducción de renuncias o para calcular ahorro privado."
+    }
+  ],
+  "recomendacion": "El benchmark de rotación voluntaria femenina BMV 6.6% permite dimensionar un ejercicio con plantilla explícita; Altex aporta conducta declarada de retención en México; la cifra hasta 60% de Hipocampus solo orienta un escenario comercial alto. El 20% de bajas por cuidado sigue sin estimación compatible, no debe atribuirse a estas fuentes.",
+  "seguridad_y_acceso": "No se cambió la configuración de certificados. El auto-review rechazó registrar una CA persistente en Chrome; la investigación se completó con descargas HTTPS verificadas. El resultado de búsqueda de Google pidió JavaScript y no se usó como evidencia."
+}

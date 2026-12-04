@@ -4,6 +4,8 @@ Borrador de estructura; no modifica las presentaciones existentes ni las aplicac
 
 **Revisión de los supuestos:** consultar [la investigación posterior de referencias mexicanas e internacionales](REVISION_DE_SUPUESTOS.md). El 50% del ejercicio original queda como hipótesis optimista no calibrada. Los antecedentes de Nalt y Martur permiten explorar otros efectos, sin trasladarlos como eficacia demostrada de nuestro programa.
 
+**Ampliación mexicana:** [BMV y Altex–Hipocampus](evidencia_mexico/HALLAZGOS_Y_USO_EN_EL_MODELO.md) aportan una referencia de rotación voluntaria femenina de CDMX y conducta declarada de permanencia de usuarios en otros estados. El operador publica hasta 60% de posible reducción en su calculadora: referencia comercial, no estimación causal para usar como efecto esperado.
+
 ## Mensaje central
 
 El cuidado sostiene la vida cotidiana y condiciona la organización laboral de muchas mujeres. El Observatorio hace visible quién cuida, dónde se concentra la población y qué servicios están documentados. Con esa información propone orientación y planeación territorial desde lo público, y una colaboración empresarial cuyo equilibrio puede calcularse. El efecto sobre renuncias es una hipótesis a evaluar, no un resultado ya medido.
@@ -52,6 +54,8 @@ Contexto sectorial secundario o de respaldo: cerca de la mitad del personal de c
 Referencia publicada: $33,934 por contratación, Grupo BMV 2025, página 184. No es costo total de renuncia ni tarifa universal. El ejemplo supone que se requiere un reemplazo y ese costo resulta aplicable y completamente evitable.
 
 Ejercicio hipotético original, pendiente de calibración: 30 salidas de mujeres al año; 20% relacionadas con cuidado → 6; costo parcial de contratación asociado: 6 × $33,934 = $203,604. Los 30 y el 20% son supuestos, no mediciones ni una estimación calibrada de Iztapalapa. No todos los tipos de salida son renuncias: en este ejercicio se define explícitamente que las salidas atribuibles a cuidado son renuncias voluntarias que exigirían reemplazo.
+
+La ampliación permite dimensionar las 30 salidas: una plantilla promedio hipotética de 450 mujeres × benchmark de rotación voluntaria femenina de 6.6% de Grupo BMV (2025) = 29.7, aproximadamente 30. La plantilla sigue siendo elegida y transferir una tasa del sector financiero exige comparabilidad. Redondear a 30 facilita el ejemplo, pero no convierte las seis renuncias por cuidado en una medición. El 20% permanece sin respaldo compatible.
 
 Visual: tarjetas con etiquetas **referencia publicada**, **supuesto de empresa** y **resultado calculado**. Presentar como “lo que costaría bajo este escenario”, no “lo que están perdiendo las empresas”. La tabla de sensibilidad va en respaldo.
 

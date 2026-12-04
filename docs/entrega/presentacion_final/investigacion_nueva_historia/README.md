@@ -1,5 +1,6 @@
 # Investigación y estructura para la nueva historia
 
+- [Evidencia mexicana adicional: CDMX y Altex–Hipocampus en otros estados](evidencia_mexico/README.md)
 - [Estructura propuesta de doce láminas](ESTRUCTURA_PROPUESTA.md)
 - [Revisión de supuestos con nuevas referencias](REVISION_DE_SUPUESTOS.md)
 - [Evidencia de calibración y límites](EVIDENCIA_CALIBRACION.json)
@@ -17,5 +18,7 @@ Los nuevos datos permiten ampliar la narrativa: aproximadamente 23.8 millones de
 Los porcentajes de atribución de salidas (10/20/30%), las 30 salidas de mujeres y el efecto de 50% del ejemplo empresarial son **supuestos de sensibilidad**, sin calibración empírica. Se muestran escenarios negativos y positivos. No son datos de Iztapalapa o una empresa observada ni una estimación estadística del efecto del programa.
 
 La revisión posterior consultó directamente IMCO, Data México y IFC 2017. Localizó antecedentes de un tercio de reducción de rotación en Nalt (Vietnam) y una atribución gerencial aproximada de 15% en Martur (Turquía). Sirven para escenarios exploratorios, con diferencias de población y sin atribución causal validada para nuestro programa. No se recomienda 50% como efecto central respaldado. Con seis renuncias supuestas y reducción de un tercio, el saldo del componente de contratación sería −$23,534.07. Se distingue este resultado del umbral de tres renuncias evitadas que compensaría la cuota bajo los supuestos elegidos.
+
+La ampliación mexicana halló una referencia femenina voluntaria de 6.6% en Grupo BMV, datos de una encuesta a 46 usuarios de Altex–Hipocampus y una afirmación comercial del operador de hasta 60% de reducción de rotación. Esta última permite identificar la procedencia de un escenario alto, pero no demuestra una eficacia de 50% ni lo convierte en valor central. Ver población, periodo y límites en la carpeta `evidencia_mexico`.
 
 Se revisó visualmente la tabla de cuidadoras principales de ENASIC (p. 26), y las páginas de alcance y permanencia de Gentera en IFC (PDF pp. 21–22). La discrepancia de población entre el título y narrativa del cuadro ENASIC p. 33 se registró y ese porcentaje no se usa. Las fórmulas de cuidadoras y de los tres escenarios se comprobaron, al igual que las huellas de los documentos originales descargados.
