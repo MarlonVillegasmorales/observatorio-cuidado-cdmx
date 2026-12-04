@@ -1,0 +1,5 @@
+escenario,renuncias_por_cuidado_base_supuestas,reduccion_relativa_modelada,renuncias_evitadas_esperadas,referencia_bmv_mxn,costo_evitable_bruto_hipotetico,aportacion_anual_mxn,saldo_neto_hipotetico,alcance
+Efecto cero,6,0,0,33934,0,91402.070692792263807639055,-91402.070692792263807639055,Escenario sin efecto
+"Referencia Martur, uso exploratorio",6,0.15,0.90,33934,30540.60,91402.070692792263807639055,-60861.470692792263807639055,Referencia externa; aplicarla al grupo es supuesto
+"Referencia Nalt, uso exploratorio",6,0.3333333333333333333333333333,2.000000000000000000000000000,33934,67868.00000000000000000000000,91402.070692792263807639055,-23534.07069279226380763905500,Referencia externa; aplicarla al grupo es supuesto
+"Optimista anterior, sin respaldo comparable localizado",6,0.50,3.00,33934,101802.00,91402.070692792263807639055,10399.929307207736192360945,Supuesto optimista no calibrado

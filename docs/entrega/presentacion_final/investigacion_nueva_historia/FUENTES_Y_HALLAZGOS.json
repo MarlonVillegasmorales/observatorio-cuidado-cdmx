@@ -135,8 +135,9 @@
       "pagina_informe": "1–2",
       "dato": "9 de cada 10 personas que dejan el mercado laboral por cuidados son mujeres, atribuido por IFC a IMCO 2023",
       "territorio": "México",
-      "tipo": "estimación citada por fuente secundaria institucional",
-      "limite": "No es 90% de las mujeres, de las renuncias o de las salidas de una empresa. No es tasa de rotación; fuente primaria IMCO no recotejada. No usar como porcentaje atribuible de bajas."
+      "tipo": "Estimación de IMCO 2023 consultada directamente, también citada por IFC",
+      "limite": "No es 90% de las mujeres, de las renuncias o de las salidas de una empresa. No es tasa de rotación; no se reconstruyó el estimador o microdatos subyacentes. No usar como porcentaje atribuible de bajas.",
+      "fuente_primaria_de_la_nota": "https://imco.org.mx/nueve-de-cada-10-personas-que-dejan-el-mercado-laboral-por-realizar-cuidados-son-mujeres/"
     },
     {
       "id": "P1",

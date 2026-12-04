@@ -2,6 +2,8 @@
 
 Borrador de estructura; no modifica las presentaciones existentes ni las aplicaciones. Los datos nuevos proceden de fuentes originales INEGI descargadas y cotejadas. Los casos empresariales Gentera y Coppel se verificaron en los originales de IFC tras habilitar el acceso. No se generan aún diapositivas.
 
+**Revisión de los supuestos:** consultar [la investigación posterior de referencias mexicanas e internacionales](REVISION_DE_SUPUESTOS.md). El 50% del ejercicio original queda como hipótesis optimista no calibrada. Los antecedentes de Nalt y Martur permiten explorar otros efectos, sin trasladarlos como eficacia demostrada de nuestro programa.
+
 ## Mensaje central
 
 El cuidado sostiene la vida cotidiana y condiciona la organización laboral de muchas mujeres. El Observatorio hace visible quién cuida, dónde se concentra la población y qué servicios están documentados. Con esa información propone orientación y planeación territorial desde lo público, y una colaboración empresarial cuyo equilibrio puede calcularse. El efecto sobre renuncias es una hipótesis a evaluar, no un resultado ya medido.
@@ -12,7 +14,7 @@ El cuidado sostiene la vida cotidiana y condiciona la organización laboral de m
 - La misma encuesta estima **5.6 millones de personas con discapacidad o dependencia** dentro de su población objetivo. Es la definición específica de la encuesta; no toda discapacidad implica dependencia. Fuente: página 14.
 - **2.8 millones de personas cuidadoras principales** de ese grupo; 80.3% mujeres. Cálculo: 2.8 millones × 80.3% ≈ **2.25 millones de mujeres cuidadoras principales**. Fuente: página 26. No sumar a los 23.8 millones, porque puede formar parte de ese total. Ambos resultados derivados usan cifras fuente redondeadas y no incluyen intervalos de confianza.
 - Entre las **mujeres ocupadas de 15–60 años que cuidan infantes o personas con discapacidad/dependencia y desean cambiar de horario**, **65.0%** lo deseaba para dedicar más tiempo al cuidado. Fuente: página 31. Es evidencia de tensión de horarios, no una tasa de renuncias.
-- IFC cita a IMCO 2023: **9 de cada 10 personas que dejan el mercado laboral por cuidados son mujeres**, informe páginas 1–2 / PDF 3–4. Describe la composición por sexo de ese grupo, no el porcentaje de renuncias atribuible a cuidado. La fuente primaria IMCO no fue recotejada.
+- IFC cita a IMCO 2023: **9 de cada 10 personas que dejan el mercado laboral por cuidados son mujeres**, informe páginas 1–2 / PDF 3–4. Describe la composición por sexo de ese grupo, no el porcentaje de renuncias atribuible a cuidado. La nota original de IMCO se consultó en la revisión posterior; no se reconstruyeron sus microdatos o estimador.
 - Censos Económicos 2024, datos 2023: las mujeres eran **47.0%** del personal en comercio minorista y **48.2%** en hoteles y restaurantes de CDMX. Fuente: página 5. No son tasas de rotación.
 
 No se verificó una tasa de rotación femenina de Iztapalapa ni un porcentaje de renuncias femeninas atribuible a cuidado. Las tasas sectoriales históricas del repositorio son nacionales y de ambos sexos; no se transforman en tasas de mujeres. Tampoco se utiliza 65% de cambios de horario como si fuera proporción de renuncias.
@@ -49,7 +51,7 @@ Contexto sectorial secundario o de respaldo: cerca de la mitad del personal de c
 
 Referencia publicada: $33,934 por contratación, Grupo BMV 2025, página 184. No es costo total de renuncia ni tarifa universal. El ejemplo supone que se requiere un reemplazo y ese costo resulta aplicable y completamente evitable.
 
-Empresa hipotética, escenario central: 30 salidas de mujeres al año; 20% relacionadas con cuidado → 6; costo parcial de contratación asociado: 6 × $33,934 = $203,604. Los 30 y el 20% son supuestos, no mediciones ni una estimación calibrada de Iztapalapa. No todos los tipos de salida son renuncias: en este ejercicio se define explícitamente que las salidas atribuibles a cuidado son renuncias voluntarias que exigirían reemplazo.
+Ejercicio hipotético original, pendiente de calibración: 30 salidas de mujeres al año; 20% relacionadas con cuidado → 6; costo parcial de contratación asociado: 6 × $33,934 = $203,604. Los 30 y el 20% son supuestos, no mediciones ni una estimación calibrada de Iztapalapa. No todos los tipos de salida son renuncias: en este ejercicio se define explícitamente que las salidas atribuibles a cuidado son renuncias voluntarias que exigirían reemplazo.
 
 Visual: tarjetas con etiquetas **referencia publicada**, **supuesto de empresa** y **resultado calculado**. Presentar como “lo que costaría bajo este escenario”, no “lo que están perdiendo las empresas”. La tabla de sensibilidad va en respaldo.
 
@@ -85,9 +87,9 @@ Visual: reparto simple con una cifra por empresa; fuentes y fórmula completa en
 
 ### 10. El ahorro depende de las renuncias que realmente se eviten
 
-Retomar la empresa hipotética: 6 renuncias por cuidado. Si el apoyo redujera 50% (supuesto), se evitarían 3. Costo de contratación evitable: 3 × $33,934 = $101,802; menos aportación anual $91,402.07 = $10,399.93 netos hipotéticos.
+Retomar la empresa hipotética: 6 renuncias por cuidado. La nueva investigación localizó un antecedente de un tercio de reducción de rotación general en Nalt (Vietnam), no específicamente de renuncias de mujeres por cuidado. Si se transfiriera como hipótesis a estos seis casos, se evitarían dos: $67,868 de costo de contratación evitable menos $91,402.07 de aporte da −$23,534.07. El escenario anterior de reducción de 50% (tres evitadas y $10,399.93 netos) queda como optimista sin respaldo comparable localizado, no como resultado central empírico.
 
-Mostrar también el escenario de efecto cero o sensibilidad para evitar sugerir garantía. El 50% no es eficacia publicada del programa. Tres renuncias es una condición suficiente bajo el costo elegido, no un resultado predicho. La referencia BMV es sectorial y parcial; se supone completamente evitable.
+Mostrar efecto cero y sensibilidad para evitar sugerir garantía. Tres renuncias evitadas es el umbral entero que compensaría la cuota bajo el costo elegido, no un resultado predicho. La referencia BMV es sectorial y parcial; se supone completamente evitable. Martur aporta otro antecedente, de aproximadamente 15% según atribución de su gerencia. Esos casos no son intervalo de confianza ni calibración local. La base de 30 salidas y el 20% siguen sin respaldo empírico compatible.
 
 Visual: gráfico de saldos que incluya negativo, equilibrio y positivo. No presentar las fracciones de persona esperadas como personas observadas.
 
@@ -109,7 +111,7 @@ Familias: orientación y opciones documentadas. Gobierno: información territori
 
 ## Cómo hacemos estimaciones sin fabricar una estadística
 
-Los escenarios de empresa son un análisis de sensibilidad, **no una estimación calibrada o probabilidad de éxito**. Tres parámetros elegidos por el equipo deben quedar visibles o explicados en el respaldo: 30 salidas femeninas/año; 10%, 20% o 30% atribuibles a cuidado; reducción hipotética del 50% mediante el apoyo. No proceden de ENASIC. La fuente sí aporta el costo de contratación de referencia; el costo del centro deriva de Evalúa e INPC.
+La tabla que sigue conserva el escenario original de 50% únicamente como comparación optimista; los escenarios informados por antecedentes de 15% y un tercio están en REVISION_DE_SUPUESTOS.md. Los escenarios de empresa son un análisis de sensibilidad, **no una estimación calibrada o probabilidad de éxito**. Tres parámetros elegidos por el equipo deben quedar visibles o explicados en el respaldo: 30 salidas femeninas/año; 10%, 20% o 30% atribuibles a cuidado; reducción hipotética del 50% mediante el apoyo. No proceden de ENASIC. La fuente sí aporta el costo de contratación de referencia; el costo del centro deriva de Evalúa e INPC.
 
 | Supuesto de salidas por cuidado | Renuncias por cuidado supuestas | Costo parcial asociado | Renuncias evitadas esperadas si el efecto fuera 50% | Saldo después de aportación |
 | --- | --- | --- | --- | --- |

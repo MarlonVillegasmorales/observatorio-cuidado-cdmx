@@ -1,0 +1,90 @@
+{
+  "fuentes": [
+    {
+      "id": "imco_cuidados",
+      "url": "https://imco.org.mx/nueve-de-cada-10-personas-que-dejan-el-mercado-laboral-por-realizar-cuidados-son-mujeres/",
+      "sha256": "1ec0562c98a45d5867e4d59637eb13597e7ab012ae5e04cdba5eac71339969bf",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-presentacion/imco_cuidados.html",
+      "estado": "Original consultado, contenido extraído y cotejado."
+    },
+    {
+      "id": "rotacion_comercio",
+      "url": "https://www.economia.gob.mx/datamexico/es/profile/industry/retail-trade",
+      "sha256": "dcf810b634b75e61fe20168bdbcc6e6c70e3ae0cdf10d25b58c7e540826e720f",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-presentacion/rotacion_comercio.html",
+      "estado": "Original consultado, contenido extraído y cotejado."
+    },
+    {
+      "id": "rotacion_hoteles",
+      "url": "https://www.economia.gob.mx/datamexico/es/profile/industry/accommodation-and-food-services",
+      "sha256": "fa324f5f634900ef9af9833495856dd0648603efa8092eba8a7fb020722892e9",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-presentacion/rotacion_hoteles.html",
+      "estado": "Original consultado, contenido extraído y cotejado."
+    },
+    {
+      "id": "ifc_tackling",
+      "url": "https://www.ifc.org/content/dam/ifc/doc/mgrt/01817-wb-childcare-report-finalweb3.pdf",
+      "sha256": "58595bc030362dc00ccf23f9d1e0ba0417c442e97afeffdb182443de6b742070",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-presentacion/ifc_tackling_pdf.pdf",
+      "estado": "Original consultado, contenido extraído y cotejado."
+    },
+    {
+      "id": "ifc_guia_es",
+      "url": "https://www.ifc.org/content/dam/ifc/doc/mgrt/2019-childcareguide-spanish.pdf",
+      "sha256": "74092b6ec04a90371560b92e39050c00f9cda24c76374c5d8fd1c7ec02196bae",
+      "copia_de_trabajo": "/workspace/observatorio-artifacts/investigacion-presentacion/ifc_guia_es.pdf",
+      "estado": "Original consultado, contenido extraído y cotejado."
+    }
+  ],
+  "evidencia": [
+    {
+      "parametro": "Porcentaje de salidas por cuidado",
+      "fuente": "imco_cuidados",
+      "dato": "Nueve de cada diez personas que dejan el mercado laboral por cuidados son mujeres",
+      "limite": "Composición por sexo condicionada al motivo; no proporción de bajas de mujeres debida al cuidado. No valida el 20%."
+    },
+    {
+      "parametro": "Contexto de rotación",
+      "fuente": "rotacion_comercio",
+      "dato": "Comercio al por menor: 25.1% (11–50 personas) y 30.6% (51–250), referencia al Censo Económico 2019",
+      "limite": "Nacional, histórico, ambos sexos. La etiqueta rotación del portal no se convierte automáticamente en conteo anual de salidas voluntarias femeninas."
+    },
+    {
+      "parametro": "Contexto de rotación",
+      "fuente": "rotacion_hoteles",
+      "dato": "Alojamiento/alimentos/bebidas: 27.2% (11–50 personas) y 39.4% (51–250), referencia al Censo Económico 2019",
+      "limite": "Mismas precauciones: no tasa específica de mujeres, cuidados o Iztapalapa actual."
+    },
+    {
+      "parametro": "Efecto de apoyos de cuidado",
+      "fuente": "ifc_tackling",
+      "pagina_informe": 25,
+      "pagina_pdf": 27,
+      "dato": "Nalt Enterprise, Vietnam: caída de un tercio en rotación del personal tras introducir guardería; IFC 2017 cita IFC 2013",
+      "tipo": "caso empresarial publicado, evidencia secundaria",
+      "limite": "Rotación de personal, no renuncias por cuidado de mujeres. No es experimento causal ni efecto esperado de nuestra intervención. Aplicarlo a seis renuncias por cuidado es una hipótesis de transferencia."
+    },
+    {
+      "parametro": "Efecto de apoyos de cuidado",
+      "fuente": "ifc_tackling",
+      "pagina_informe": 156,
+      "pagina_pdf": 158,
+      "dato": "Martur, Turquía: gerencia atribuye aproximadamente 15% de reducción de rotación a apoyos de cuidado. La tasa mensual total bajó de 4.4% (primer semestre 2013) a 1.25% (primer semestre 2017).",
+      "tipo": "estimación de atribución de la gerencia",
+      "limite": "La caída total cercana a 70% no es efecto aislado del cuidado. Un cuarto de 70% y aproximadamente 15% no se sustituyen por una precisión causal. Tasa mensual no equivale a anual."
+    },
+    {
+      "parametro": "Motivo de salida laboral",
+      "fuente": "ifc_tackling",
+      "pagina_informe": 147,
+      "pagina_pdf": 149,
+      "dato": "Turquía: 71% de mujeres encuestadas que habían tenido empleo remunerado y lo dejaron lo atribuyeron a cuidado infantil; IFC cita estudio Banco Mundial 2015",
+      "tipo": "encuesta internacional citada en fuente secundaria",
+      "limite": "Población y entorno distintos. No justifica tomar 71% ni llamar conservador al 20% en CDMX. Fuente primaria de ese estudio no recotejada aquí."
+    }
+  ],
+  "conclusion": "No se localizaron en las fuentes revisadas parámetros locales compatibles para sustituir 30 salidas femeninas o 20% de atribución a cuidados. Casos internacionales orientan escenarios de intervención, sin validarlos para Iztapalapa. El 50% no se recomienda como valor central con base empírica.",
+  "umbral_renuncias_evitadas_esperadas": "2.693524803818950427525168120",
+  "umbral_entero": 3,
+  "precaucion": "Sin plantilla y registros comparables, no puede afirmarse que habrá 30 salidas o seis renuncias por cuidado. No equivale a prueba de retorno."
+}
