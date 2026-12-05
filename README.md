@@ -32,6 +32,7 @@ arquitectura y las responsabilidades están en
 
 ## Entrega y publicación
 
+- [Guía visual de estudio y defensa individual](docs/entrega/guia_estudio_final/README.md): 20 infografías, 31 preguntas y kit sin conexión.
 - [Cierre académico en lenguaje claro (PDF)](docs/entrega/CIERRE_ACADEMICO.pdf) y [texto editable](docs/entrega/CIERRE_ACADEMICO.md).
 - [Anexo técnico separado (PDF)](docs/entrega/ANEXO_TECNICO.pdf): códigos, archivos, cálculos y métodos para una revisión especializada.
 - [Tres hallazgos y decisiones](docs/entrega/HALLAZGOS_Y_DECISIONES.md).

@@ -1,0 +1,20 @@
+{
+  "infografias_pdf": 20,
+  "imagenes_png": 20,
+  "preguntas_interactivas": 31,
+  "zip_archivos": 23,
+  "verificaciones": [
+    "PDF sin texto fuera de página",
+    "Revisión visual del conjunto y ficha económica",
+    "Respuestas desplegables en Chromium",
+    "20 imágenes locales cargadas",
+    "Sin desbordamiento horizontal a 390 px",
+    "ZIP íntegro"
+  ],
+  "alcance": "Material de estudio basado en fuentes del repositorio. No acredita participación individual, revisión personal previa ni impacto del programa.",
+  "sha256": {
+    "GUIA_VISUAL_ESTUDIO.pdf": "30aaabb3f8fc75d65b49b1819fca120d4f008ddfea8d3430f7aeebe712eb8c14",
+    "REPASO_INTERACTIVO.html": "a8b50537ce11bdb4b1d6f2b5f2fa46f23b8e1babbe8ff8f3eae761149204c692",
+    "KIT_ESTUDIO_OFFLINE.zip": "2cc6d5efc16e3c74d62c3a0b03f9ef3ba1af3c6a0213d88a8dc782d016416d6c"
+  }
+}
